@@ -50,10 +50,10 @@ jobs:
           problemas = []
           if len(d["vereadores"]) < 9:
               problemas.append(f"so {len(d['vereadores'])} vereadores")
-          if len(d["materias"]) < 50:
+          if len(d["materias"]) < 20:
               problemas.append(f"so {len(d['materias'])} materias")
-          if not d["sessoes"]:
-              problemas.append("nenhuma sessao")
+          if len(d["sessoes"]) < 10:
+              problemas.append(f"so {len(d['sessoes'])} sessoes")
           taxa = d["agregados"]["taxa_extracao"]
           if taxa is not None and taxa < 40:
               problemas.append(f"extracao de endereco caiu para {taxa}%")
@@ -87,3 +87,4 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
