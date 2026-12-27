@@ -1,0 +1,89 @@
+name: Coleta semanal
+
+# Toda sexta-feira as 17:31 no horario de Brasilia (20:31 UTC).
+# O minuto 31 e de proposito: tarefas marcadas na hora cheia disputam fila
+# com o mundo inteiro e atrasam.
+on:
+  schedule:
+    - cron: "31 20 * * 5"
+  workflow_dispatch:        # permite rodar na mao pelo botao do GitHub
+
+permissions:
+  contents: write           # para comitar o dado novo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install requests lxml
+
+      - name: Coletar da Camara
+        run: python coletor.py --anos 2025 2026 --incremental
+
+      - name: Derivar
+        run: python derivar.py
+
+      - name: Montar o site
+        run: python montar.py
+
+      - name: Conferir que a coleta nao veio vazia
+        # Guarda-chuva contra quebra silenciosa de layout: se o site da Camara
+        # mudar e o parser parar de achar nada, o job falha em vez de publicar
+        # uma pagina vazia por cima de uma que funcionava.
+        run: |
+          python - <<'PY'
+          import json, sys
+          d = json.load(open("dados.json"))
+          problemas = []
+          if len(d["vereadores"]) < 9:
+              problemas.append(f"so {len(d['vereadores'])} vereadores")
+          if len(d["materias"]) < 50:
+              problemas.append(f"so {len(d['materias'])} materias")
+          if not d["sessoes"]:
+              problemas.append("nenhuma sessao")
+          taxa = d["agregados"]["taxa_extracao"]
+          if taxa is not None and taxa < 40:
+              problemas.append(f"extracao de endereco caiu para {taxa}%")
+          if problemas:
+              sys.exit("coleta suspeita, nada sera publicado: " + "; ".join(problemas))
+          print("coleta ok:", len(d["materias"]), "materias,", len(d["sessoes"]), "sessoes")
+          PY
+
+      - name: Comitar dado novo
+        run: |
+          git config user.name  "radar-aguai-bot"
+          git config user.email "actions@github.com"
+          git add dados_brutos.json dados.json site/ bruto/ || true
+          if git diff --staged --quiet; then
+            echo "nada mudou nesta semana"
+          else
+            git commit -m "coleta de $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: coletar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
