@@ -166,3 +166,40 @@ Nenhum dos três é preenchido por estimativa.
 O crachá aponta `<img src>` para a foto oficial no servidor da própria Câmara.
 Nenhuma imagem é copiada para dentro deste repositório. Se a foto não carregar,
 o crachá cai para as iniciais do nome, sem buraco no layout.
+
+## A busca de matérias, resolvida em 27/12/2026
+
+Levou três rodadas falhas. O endpoint é:
+
+```
+/Docs/materias/index_frame.php
+    ?t=<codigo do tipo>   51=indicação, 52=moção, 57=requerimento, 0=projeto de lei…
+    &autor=n              n = todos
+    &num=                 número da matéria, vazio = todas
+    &a=<ano>              0 = todos os anos
+    &s=n                  situação; n = todas
+    &p=                   texto livre
+    &o=d                  ordem; d = mais recente
+    &pag=<n>              página, começando em 1
+    &numLinhas=<n>        registros por página
+```
+
+Três armadilhas, todas já contornadas no `coletor.py`:
+
+1. **Os seletores ficam fora de qualquer `<form>`.** O único `<form>` da página é
+   a busca do topo do site. Procurar os campos dentro de um formulário devolve
+   lista vazia — foi o primeiro erro.
+2. **Faltar `pag` ou `numLinhas` quebra o PHP.** Ele monta o `LIMIT` com valor
+   vazio: ora devolve "nenhum registro", ora estoura em erro 500. Foi o que fez
+   parecer que os parâmetros estavam errados quando só estavam incompletos.
+3. **Os códigos de tipo não são adivinháveis** e já mudaram de leitura entre
+   duas inspeções. O coletor lê o mapa do próprio `<select id="t">` a cada
+   coleta, em vez de guardar os números.
+
+A paginação é pelo parâmetro `pag`. Não tente seguir o link "próxima": ele
+aponta para `/Docs/materias/2`, que devolve 404.
+
+O que a linha de resultado **não** traz: a data da matéria. Por isso `data_br`
+fica nulo e a lista não mostra dia. Para ter data seria preciso abrir a página
+de tramitação de cada matéria, uma a uma — mais de mil requisições por semana.
+Não vale o custo enquanto a data não for pedida.

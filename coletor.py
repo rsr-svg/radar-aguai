@@ -110,13 +110,29 @@ class Camara:
     # numerico lido do proprio <select id="t">. Como nao da para saber de fora
     # qual combinacao o PHP aceita (com s=n ele devolve 500), tentamos algumas
     # formas e ficamos com a primeira que traz registros.
+    # A chamada completa, lida do JavaScript da propria pagina em 27/12/2026:
+    #   index_frame.php?t=&autor=&num=&a=&s=&p=&o=&pag=&numLinhas=&z=
+    # Faltar "pag" ou "numLinhas" faz o PHP calcular o LIMIT com valor vazio:
+    # ora devolve zero registros, ora estoura em erro 500. Era isso que
+    # derrubava a coleta de materias. As outras formas ficam como rede, caso a
+    # Camara mude a assinatura.
+    # as mesmas palavras do seletor "Situacao" da pagina de busca
+    RE_SITUACAO = re.compile(
+        r"\b(Tramitando|Rejeitado|Aprovado|Tranf\.\s*Norma|Respondido|"
+        r"Encaminhado|Retirado|Prejudicado|Arquivado|Vetado)\b")
+
+    PRIMEIRA_PAGINA = 1
+    LINHAS_POR_PAGINA = 100
     FORMAS = [
+        {"autor": "n", "num": "", "s": "n", "p": "", "o": "d",
+         "pag": 1, "numLinhas": LINHAS_POR_PAGINA},
+        {"autor": "n", "num": "", "s": "n", "p": "", "o": "d",
+         "pag": 0, "numLinhas": LINHAS_POR_PAGINA},
+        {"autor": "n", "num": "", "s": "n", "p": "", "o": "c",
+         "pag": 1, "numLinhas": 20},
+        {"autor": "n", "num": "", "p": "", "o": "d", "pag": 1, "numLinhas": 20},
         {"autor": "n", "num": "", "p": ""},
-        {"autor": "n", "num": ""},
-        {"autor": "n"},
         {},
-        {"autor": "n", "num": "", "s": "", "p": ""},
-        {"autor": "n", "num": "", "s": "", "p": "", "o": ""},
     ]
 
     # Ficha de cada vereador -------------------------------------------
@@ -360,9 +376,15 @@ class Camara:
             alvo = dict(codigos)
 
         # descobre a forma da chamada usando o primeiro par que tiver registros
+        # Descobrir a forma com um tipo que certamente tem registros: indicacao
+        # e o que a Camara mais produz. Comecar por um tipo vazio faria o teste
+        # concluir "nao funciona" quando na verdade so nao havia o que trazer.
+        def cheio_primeiro(item):
+            return "indicac" not in sem_acento(item[0]).lower()
+
         forma = None
         for ano in anos:
-            for nome, codigo in alvo.items():
+            for nome, codigo in sorted(alvo.items(), key=cheio_primeiro):
                 forma = self.descobrir_forma(codigo, ano)
                 if forma is not None:
                     break
@@ -376,36 +398,34 @@ class Camara:
         achadas = {}
         for ano in anos:
             for nome, codigo in alvo.items():
-                params = {"t": codigo, "a": ano, **forma}
                 cab = {"Referer": BASE + "/Docs/materias/",
                        "X-Requested-With": "XMLHttpRequest"}
-                try:
-                    doc = self.pegar("/Docs/materias/index_frame.php",
-                                     params=params, headers=cab)
-                except requests.HTTPError as e:
-                    print(f"  {nome} {ano}: HTTP {e.response.status_code}", flush=True)
-                    continue
-                total = self._total(doc) or len(
-                    doc.xpath("//a[contains(@href,'_SISCAM/?arq=')]"))
-                print(f"  {nome} {ano}: {total} registro(s)", flush=True)
-
-                pagina = 1
-                vistos_antes = -1
-                while True:
-                    for m in self._linhas(doc, nome, ano):
-                        achadas[m["id"]] = m
-                    if len(achadas) == vistos_antes:
-                        break          # a pagina seguinte repetiu: chegamos ao fim
-                    vistos_antes = len(achadas)
-                    pagina += 1
-                    if not self._proxima(doc, pagina):
-                        break
+                # A paginacao e pelo parametro "pag", nao por link de "proxima":
+                # /Docs/materias/2 devolve 404. Andamos ate a pagina nao trazer
+                # nada novo.
+                pag = forma.get("pag", self.PRIMEIRA_PAGINA)
+                primeira, trazidas = pag, 0
+                while pag < primeira + 200:          # trava contra laco infinito
+                    params = {"t": codigo, "a": ano, **forma, "pag": pag}
                     try:
                         doc = self.pegar("/Docs/materias/index_frame.php",
-                                         params={**params, "pag": pagina}, headers=cab)
+                                         params=params, headers=cab)
                     except requests.HTTPError as e:
-                        print(f"    aviso: parei na pagina {pagina} ({e})", flush=True)
+                        print(f"  {nome} {ano} pag {pag}: HTTP "
+                              f"{e.response.status_code}", flush=True)
                         break
+                    novas = 0
+                    for m in self._linhas(doc, nome, ano):
+                        if m["id"] not in achadas:
+                            novas += 1
+                        achadas[m["id"]] = m
+                    if not novas:
+                        break      # pagina vazia ou repetida: acabou este tipo
+                    trazidas += novas
+                    pag += 1
+                if trazidas:
+                    print(f"  {nome} {ano}: {trazidas} registro(s)", flush=True)
+        print(f"  total: {len(achadas)} materia(s)", flush=True)
         return list(achadas.values())
 
     @staticmethod
@@ -471,6 +491,16 @@ class Camara:
             ementa = ""
             if cabeca:
                 ementa = re.split(r"\s*Autor:", cabeca.group(4))[0].strip()
+            # A situacao fica numa coluna irma da propositura. Procuramos uma
+            # das palavras que o proprio seletor da Camara usa, para nao
+            # confundir com texto solto da ementa.
+            situacao = None
+            linha = bloco.getparent() if bloco is not None else None
+            if linha is not None:
+                achou = Camara.RE_SITUACAO.search(linha.text_content())
+                if achou:
+                    situacao = achou.group(1)
+
             saida.append({
                 "id": int(m.group(1)),
                 "tipo": tipo,
@@ -478,7 +508,7 @@ class Camara:
                 "ano": int(m.group(3)),
                 "ementa": " ".join(ementa.split()),
                 "autor_nome": autor.group(1).strip() if autor else None,
-                "situacao": None,
+                "situacao": situacao,
             })
         return saida
 
