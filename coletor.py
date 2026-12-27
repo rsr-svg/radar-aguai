@@ -125,8 +125,9 @@ class Camara:
                 campos[nome] = vals[0] if vals else ""
             else:
                 campos[nome] = el.get("value", "")
-        return (f.get("action") or "/Docs/materias/",
-                (f.get("method") or "get").lower(), campos, opcoes)
+        # mesma armadilha das sessoes: o action pode vir relativo
+        acao = urljoin(BASE + "/Docs/materias/", f.get("action") or "")
+        return acao, (f.get("method") or "get").lower(), campos, opcoes
 
     def materias(self, anos, tipos=TIPOS_QUE_IMPORTAM):
         acao, metodo, base_campos, opcoes = self.formulario_materias()
@@ -160,7 +161,14 @@ class Camara:
                     prox = self._proxima(doc, pagina)
                     if not prox:
                         break
-                    doc = self.pegar(prox)
+                    try:
+                        # a pagina 2 vem como href="2", relativo a /Docs/materias/
+                        doc = self.pegar(urljoin(acao.rstrip("/") + "/", prox))
+                    except requests.HTTPError as e:
+                        # uma pagina que nao responde nao pode derrubar a coleta
+                        # inteira: fica o que ja veio, com o aviso no log
+                        print(f"    aviso: parei na pagina {pagina} ({e})", flush=True)
+                        break
         return list(achadas.values())
 
     @staticmethod
@@ -243,6 +251,10 @@ class Camara:
 
         A tabela chega por AJAX, entao o endereco esta no JavaScript da pagina.
         Procuramos no fonte em vez de fixar um palpite.
+
+        Atencao ao caminho: os nomes no JavaScript sao relativos a /Sessoes/,
+        nao a raiz do site. Resolver contra a raiz da 404 - foi o primeiro erro
+        que este coletor cometeu em producao.
         """
         doc = self.pegar("/Sessoes/")
         fonte = LH.tostring(doc, encoding="unicode")
@@ -251,8 +263,9 @@ class Camara:
         for c in sorted(candidatos):
             if "presenc" in c.lower() or "_od" in c or "_exp" in c:
                 continue
-            return c
-        return None
+            return urljoin(BASE + "/Sessoes/", c)
+        # Confirmado no site em 27/12/2026; so serve de rede de seguranca.
+        return BASE + "/Sessoes/index_frame.php"
 
     def sessoes(self, anos):
         alvo = self.endpoint_sessoes()
@@ -335,11 +348,17 @@ def main():
     vereadores = {}
     conhecidas = {s["id"]: s for s in anterior.get("sessoes", [])}
 
+    falhas = []
     for s in sessoes:
         if args.incremental and conhecidas.get(s["id"], {}).get("presentes"):
             s.update(conhecidas[s["id"]])
             continue
-        presentes, nomes = c.presenca(s["id"])
+        try:
+            presentes, nomes = c.presenca(s["id"])
+        except requests.HTTPError as e:
+            falhas.append(f"presenca da sessao {s['id']}: {e}")
+            s["presentes"] = []
+            continue
         s["presentes"] = presentes
         s["np_declarado"] = None
         vereadores.update(nomes)
@@ -348,7 +367,10 @@ def main():
     print("votacoes...", flush=True)
     votacoes = []
     for s in sessoes:
-        votacoes.extend(c.ordem_do_dia(s["id"]))
+        try:
+            votacoes.extend(c.ordem_do_dia(s["id"]))
+        except requests.HTTPError as e:
+            falhas.append(f"ordem do dia da sessao {s['id']}: {e}")
     print(f"  {len(votacoes)} votacao(oes)", flush=True)
 
     print("materias...", flush=True)
@@ -378,6 +400,10 @@ def main():
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"-> {SAIDA.name}: {len(saida['vereadores'])} vereadores, "
           f"{len(saida['sessoes'])} sessoes, {len(saida['materias'])} materias")
+    if falhas:
+        print(f"\n{len(falhas)} parte(s) nao vieram (a coleta seguiu sem elas):")
+        for f in falhas[:20]:
+            print("  -", f)
 
 
 if __name__ == "__main__":
