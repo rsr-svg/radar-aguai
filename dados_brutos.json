@@ -1,62 +1,256 @@
 {
  "_nota": "Coletado automaticamente do site da Camara Municipal de Aguai.",
- "coletado_em": "2026-12-27T22:01:57",
+ "coletado_em": "2026-12-27T22:13:45",
  "fonte": "https://aguai.sp.leg.br/",
  "vereadores": [
   {
    "id": 119,
-   "nome": "Juan Landiva Espogino"
+   "nome": "Juan Landiva Espogino",
+   "partido": "PSDB",
+   "votos_eleicao": 425,
+   "nome_campanha": "Juan Landiva",
+   "profissao": "Empresário",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/119/119.jpg"
   },
   {
    "id": 124,
-   "nome": "Edmundo Marti Gonzalez Junior"
+   "nome": "Edmundo Marti Gonzalez Junior",
+   "partido": "PSDB",
+   "votos_eleicao": 298,
+   "nome_campanha": "Edinho Marti",
+   "profissao": "Representante Comercial",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/124/124.jpg"
   },
   {
    "id": 126,
-   "nome": "Clayton Paulo Ribeiro"
+   "nome": "Clayton Paulo Ribeiro",
+   "votos_eleicao": 487,
+   "nome_campanha": "Kleitinho LanHouse Eletricista",
+   "profissao": "Operador de Aparelhos de Produção Industrial",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/126/126.jpg"
   },
   {
    "id": 127,
-   "nome": "Henrique Nascimento Pozer"
+   "nome": "Henrique Nascimento Pozer",
+   "partido": "MDB",
+   "votos_eleicao": 955,
+   "nome_campanha": "Henrique Pozer",
+   "profissao": "Médico Veterinário",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/127/127.jpg"
   },
   {
    "id": 131,
-   "nome": "Fernando Henrique Maschio Junqueira"
+   "nome": "Fernando Henrique Maschio Junqueira",
+   "partido": "PSD",
+   "votos_eleicao": 443,
+   "nome_campanha": "Fernando Junqueira",
+   "profissao": "Advogado",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/131/131.jpg"
   },
   {
    "id": 134,
-   "nome": "Valter Juscelino De Barros"
+   "nome": "Valter Juscelino De Barros",
+   "partido": "REPUBLICANOS",
+   "votos_eleicao": 223,
+   "nome_campanha": "Valter da BF",
+   "profissao": "Mecânico de Manutenção",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/134/134.jpg"
   },
   {
    "id": 135,
-   "nome": "Rafael Garcia Campos"
+   "nome": "Rafael Garcia Campos",
+   "partido": "PL",
+   "votos_eleicao": 328,
+   "nome_campanha": "Rafael Garcia",
+   "profissao": "Outros",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/135/135.jpg"
   },
   {
    "id": 136,
-   "nome": "Diego Buson Souza Oliveira"
+   "nome": "Diego Buson Souza Oliveira",
+   "partido": "PSDB",
+   "votos_eleicao": 325,
+   "nome_campanha": "Diego Buson Judo",
+   "profissao": "Professor de judô",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/136/136.jpg"
   },
   {
    "id": 137,
-   "nome": "Henrique De Camargo Settanni"
+   "nome": "Henrique De Camargo Settanni",
+   "partido": "PL",
+   "votos_eleicao": 322,
+   "nome_campanha": "Henrique Settanni",
+   "profissao": "Cabo do Corpo de Bombeiros de São Paulo",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/137/137.jpg"
   },
   {
    "id": 138,
-   "nome": "Armando Geraldo Gaspar"
+   "nome": "Armando Geraldo Gaspar",
+   "partido": "PODE",
+   "votos_eleicao": 311,
+   "nome_campanha": "Armandão da Academia",
+   "profissao": "Educador Físico - Personal Trainer",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/138/138.jpg"
   },
   {
    "id": 139,
-   "nome": "Edson Gaspar Carvalho"
+   "nome": "Edson Gaspar Carvalho",
+   "partido": "PODE",
+   "votos_eleicao": 298,
+   "nome_campanha": "Edinho Carvalho",
+   "profissao": "Idade: 54 anos",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/139/139.jpg"
   },
   {
    "id": 140,
-   "nome": "Pedro Aldy Uchoa Biazzo"
+   "nome": "Pedro Aldy Uchoa Biazzo",
+   "partido": "MDB",
+   "votos_eleicao": 298,
+   "nome_campanha": "Aldy Bilzinho",
+   "profissao": "Administrador",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/140/140.jpg"
   },
   {
    "id": 141,
-   "nome": "Enoque Rodrigues Da Costa"
+   "nome": "Enoque Rodrigues Da Costa",
+   "partido": "PP",
+   "votos_eleicao": 186,
+   "nome_campanha": "Enoque",
+   "profissao": "Vendedor de Comércio Varejista",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/141/141.jpg"
   }
  ],
- "fichas": [],
+ "fichas": [
+  {
+   "id": 119,
+   "partido": "PSDB",
+   "votos_eleicao": 425,
+   "nome_campanha": "Juan Landiva",
+   "profissao": "Empresário",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/119/119.jpg"
+  },
+  {
+   "id": 124,
+   "partido": "PSDB",
+   "votos_eleicao": 298,
+   "nome_campanha": "Edinho Marti",
+   "profissao": "Representante Comercial",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/124/124.jpg"
+  },
+  {
+   "id": 126,
+   "votos_eleicao": 487,
+   "nome_campanha": "Kleitinho LanHouse Eletricista",
+   "profissao": "Operador de Aparelhos de Produção Industrial",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/126/126.jpg"
+  },
+  {
+   "id": 127,
+   "partido": "MDB",
+   "votos_eleicao": 955,
+   "nome_campanha": "Henrique Pozer",
+   "profissao": "Médico Veterinário",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/127/127.jpg"
+  },
+  {
+   "id": 131,
+   "partido": "PSD",
+   "votos_eleicao": 443,
+   "nome_campanha": "Fernando Junqueira",
+   "profissao": "Advogado",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/131/131.jpg"
+  },
+  {
+   "id": 134,
+   "partido": "REPUBLICANOS",
+   "votos_eleicao": 223,
+   "nome_campanha": "Valter da BF",
+   "profissao": "Mecânico de Manutenção",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/134/134.jpg"
+  },
+  {
+   "id": 135,
+   "partido": "PL",
+   "votos_eleicao": 328,
+   "nome_campanha": "Rafael Garcia",
+   "profissao": "Outros",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/135/135.jpg"
+  },
+  {
+   "id": 136,
+   "partido": "PSDB",
+   "votos_eleicao": 325,
+   "nome_campanha": "Diego Buson Judo",
+   "profissao": "Professor de judô",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/136/136.jpg"
+  },
+  {
+   "id": 137,
+   "partido": "PL",
+   "votos_eleicao": 322,
+   "nome_campanha": "Henrique Settanni",
+   "profissao": "Cabo do Corpo de Bombeiros de São Paulo",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/137/137.jpg"
+  },
+  {
+   "id": 138,
+   "partido": "PODE",
+   "votos_eleicao": 311,
+   "nome_campanha": "Armandão da Academia",
+   "profissao": "Educador Físico - Personal Trainer",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/138/138.jpg"
+  },
+  {
+   "id": 139,
+   "partido": "PODE",
+   "votos_eleicao": 298,
+   "nome_campanha": "Edinho Carvalho",
+   "profissao": "Idade: 54 anos",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/139/139.jpg"
+  },
+  {
+   "id": 140,
+   "partido": "MDB",
+   "votos_eleicao": 298,
+   "nome_campanha": "Aldy Bilzinho",
+   "profissao": "Administrador",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/140/140.jpg"
+  },
+  {
+   "id": 141,
+   "partido": "PP",
+   "votos_eleicao": 186,
+   "nome_campanha": "Enoque",
+   "profissao": "Vendedor de Comércio Varejista",
+   "nome_legal": "Buscar no site",
+   "foto": "https://aguai.sp.leg.br/Vereadores/_fotos/141/141.jpg"
+  }
+ ],
  "sessoes": [
   {
    "id": 1656,
