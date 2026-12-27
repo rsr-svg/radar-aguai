@@ -41,6 +41,12 @@ except ImportError:
 
 BASE = "https://aguai.sp.leg.br"
 CONTATO = "radar-aguai (projeto cidadao de transparencia; contato: SEU-EMAIL-AQUI)"
+
+# Quantas janelas de detalhe de materia abrir por execucao (data + voto
+# nominal, uma requisicao cada). Com PAUSA de 1s, 1200 sao cerca de 20
+# minutos. A primeira coleta se completa em poucos dias e depois sobra
+# orcamento de sobra para as materias novas do dia.
+ORCAMENTO_DETALHE = 1200
 PAUSA = 1.0
 
 AQUI = pathlib.Path(__file__).parent
@@ -599,8 +605,62 @@ class Camara:
                 nomes[vid] = " ".join(a.text_content().split())
         return sorted(set(ids)), nomes
 
+    # -- detalhe de cada materia --------------------------------------
+    #
+    # A janela de detalhe de uma materia tem abas com endereco proprio:
+    #   /Docs/materias/doc_janela.php?id=<id>        -> cabecalho e abas
+    #   /Docs/materias/pagAbas/votacao.php?id=<id>   -> voto de cada vereador
+    #   /Docs/materias/pagAbas/autores.php?id=<id>   -> autores
+    # E dali que saem a data e o voto nominal, que a linha da busca nao traz.
+    VOTO = {"favoravel": "sim", "contrario": "nao",
+            "abstencao": "abstencao", "ausente": "ausente"}
+
+    def data_materia(self, mid):
+        """Data de criacao, em ISO. None se a janela nao trouxer."""
+        doc = self.pegar("/Docs/materias/doc_janela.php", params={"id": mid})
+        # o link da aba Tramitacao carrega dataCriacao=DD/MM/AAAA, que e mais
+        # seguro de ler do que o texto do cabecalho
+        for href in doc.xpath("//a/@href"):
+            m = re.search(r"dataCriacao=(\d{2})/(\d{2})/(\d{4})", href)
+            if m:
+                return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+        return None
+
+    def votos_nominais(self, mid):
+        """[{turno, vereador_id, voto}] - voto de cada vereador na materia."""
+        doc = self.pegar("/Docs/materias/pagAbas/votacao.php", params={"id": mid})
+        saida = []
+        for a in doc.xpath("//a[contains(@href,'vereador.php?id=')]"):
+            alvo = re.search(r"vereador\.php\?id=(\d+)", a.get("href", ""))
+            if not alvo:
+                continue
+            linha = a.getparent()
+            if linha is None:
+                continue
+            # o voto vem no alt da imagem ("Favorável" / "Contrário")
+            rotulos = [img.get("alt") or img.get("title") or ""
+                       for img in linha.xpath(".//img")]
+            voto = None
+            for r in rotulos:
+                voto = self.VOTO.get(sem_acento(r).strip().lower())
+                if voto:
+                    break
+            # o turno e a primeira celula da linha; "1", "2" ou vazio.
+            # Lemos a celula em si: no texto corrido da linha ela cola no nome
+            # ("1Juan Landiva") e nao da para separar com segurança.
+            celulas = linha.xpath("./*")
+            cru = " ".join(celulas[0].text_content().split()) if celulas else ""
+            turno = re.match(r"^(\d)$", cru)
+            saida.append({
+                "materia_id": mid,
+                "vereador_id": int(alvo.group(1)),
+                "voto": voto,
+                "turno": int(turno.group(1)) if turno else None,
+            })
+        return saida
+
     def ordem_do_dia(self, sessao_id):
-        """Materias votadas e placar. Aguai nao publica voto nominal."""
+        """Materias votadas e placar agregado de cada votacao."""
         doc = self.pegar("/Sessoes/index_frame_od.php", params={"i": sessao_id})
         saida = []
         for a in doc.xpath("//a[contains(@href,'openMateria')]"):
@@ -729,20 +789,86 @@ def main():
         if m["autor_id"] is None:
             m["autor_externo"] = nome      # Executivo, Mesa Diretora, ex-vereador
 
-    saida = {
-        "_nota": "Coletado automaticamente do site da Camara Municipal de Aguai.",
-        "coletado_em": datetime.now().isoformat(timespec="seconds"),
-        "fonte": BASE + "/",
-        "vereadores": [dict({"id": i, "nome": n},
-                            **{k: v for k, v in
-                               next((f for f in fichas if f["id"] == i), {}).items()
-                               if k != "id"})
-                       for i, n in sorted(vereadores.items())],
-        "fichas": fichas,
-        "sessoes": sorted(sessoes, key=lambda s: s["data"], reverse=True),
-        "materias": sorted(materias, key=lambda m: (m["ano"], m["numero"]), reverse=True),
-        "votacoes": votacoes,
-    }
+    # --- data e voto nominal de cada materia --------------------------
+    #
+    # Sao duas requisicoes por materia, e sao mais de mil materias. Fazer tudo
+    # de uma vez seria meia hora de coleta e, se a conexao caisse no meio,
+    # tudo perdido. Entao: orcamento por execucao e gravacao parcial a cada
+    # 100 itens. A primeira coleta se completa em poucos dias; depois so
+    # entram as materias novas do dia.
+    print("datas e votos nominais...", flush=True)
+    votadas = {v["materia_id"] for v in votacoes if v.get("materia_id")}
+    votos_nominais = {str(k): v for k, v in
+                      (anterior.get("votos_nominais") or {}).items()}
+    datas_antes = {m["id"]: m.get("data") for m in anterior.get("materias", [])
+                   if m.get("data")}
+    for m in materias:
+        if not m.get("data") and datas_antes.get(m["id"]):
+            m["data"] = datas_antes[m["id"]]
+
+    def montar_saida():
+        return {
+            "_nota": "Coletado automaticamente do site da Camara Municipal de Aguai.",
+            "coletado_em": datetime.now().isoformat(timespec="seconds"),
+            "fonte": BASE + "/",
+            "vereadores": [dict({"id": i, "nome": n},
+                                **{k: v for k, v in
+                                   next((f for f in fichas if f["id"] == i), {}).items()
+                                   if k != "id"})
+                           for i, n in sorted(vereadores.items())],
+            "fichas": fichas,
+            "sessoes": sorted(sessoes, key=lambda s: s["data"], reverse=True),
+            "materias": sorted(materias, key=lambda m: (m["ano"], m["numero"]),
+                               reverse=True),
+            "votacoes": votacoes,
+            "votos_nominais": votos_nominais,
+        }
+
+    def gravar_parcial():
+        # Se a conexao cair no meio de uma coleta longa, o que ja veio fica
+        # salvo e a proxima execucao continua de onde parou.
+        SAIDA.write_text(json.dumps(montar_saida(), ensure_ascii=False, indent=1),
+                         encoding="utf-8")
+
+    orcamento, feitos = ORCAMENTO_DETALHE, 0
+    sem_data = [m for m in materias if not m.get("data")]
+    sem_voto = [i for i in sorted(votadas) if str(i) not in votos_nominais]
+    print(f"  faltam {len(sem_data)} data(s) e {len(sem_voto)} votacao(oes) nominal(is)",
+          flush=True)
+
+    for m in sem_data:
+        if orcamento <= 0:
+            break
+        try:
+            m["data"] = c.data_materia(m["id"])
+        except requests.RequestException as e:
+            falhas.append(f"data da materia {m['id']}: {e}")
+        orcamento -= 1
+        feitos += 1
+        if feitos % 100 == 0:
+            gravar_parcial()
+            print(f"    {feitos} buscadas (parcial gravada)", flush=True)
+
+    for mid in sem_voto:
+        if orcamento <= 0:
+            break
+        try:
+            votos_nominais[str(mid)] = c.votos_nominais(mid)
+        except requests.RequestException as e:
+            falhas.append(f"voto nominal da materia {mid}: {e}")
+        orcamento -= 1
+        feitos += 1
+        if feitos % 100 == 0:
+            gravar_parcial()
+            print(f"    {feitos} buscadas (parcial gravada)", flush=True)
+
+    com_data = sum(1 for m in materias if m.get("data"))
+    print(f"  {com_data}/{len(materias)} materias com data, "
+          f"{len(votos_nominais)}/{len(votadas)} votacoes com voto nominal", flush=True)
+    if orcamento <= 0:
+        print("  orcamento desta execucao esgotado; o resto entra amanha", flush=True)
+
+    saida = montar_saida()
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"-> {SAIDA.name}: {len(saida['vereadores'])} vereadores, "
           f"{len(saida['sessoes'])} sessoes, {len(saida['materias'])} materias")

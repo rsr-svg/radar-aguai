@@ -796,13 +796,20 @@ function cracha(v){
                   {className:'iniciais',textContent:'${esc(iniciais(v.nome))}'}))">`
     : `<span class="iniciais">${esc(iniciais(v.nome))}</span>`;
 
-  const votou = v.votos && (v.votos.sim != null)
+  const vt = v.votos;
+  const contra = vt ? (vt.nao || 0) + (vt.abstencao || 0) : 0;
+  const votou = vt && vt.sim != null
     ? `<div class="voto-dois">
-         <div class="voto-sim"><b>${num(v.votos.sim)}</b><span>vezes sim</span></div>
-         <div class="voto-nao"><b>${num(v.votos.nao)}</b><span>vezes não</span></div>
-       </div>`
-    : `<div class="sem-voto">A Câmara publica só o placar da votação (por exemplo “12 X 0”),
-         não o voto de cada vereador. Enquanto for assim, este espaço fica vazio em todos os crachás.</div>`;
+         <div class="voto-sim"><b>${num(vt.sim)}</b><span>vezes sim</span></div>
+         <div class="voto-nao"><b>${num(contra)}</b><span>${
+            vt.abstencao ? 'não ou abstenção' : 'vezes não'}</span></div>
+       </div>
+       ${(vt.contrarias || []).length
+         ? `<p style="margin:10px 0 0"><button class="elo" data-contrarias="${v.id}"
+              >Ver quando não votou sim →</button></p>` : ''}`
+    : `<div class="sem-voto">O voto de cada vereador ainda não foi coletado para este
+         vereador. O robô busca as votações aos poucos, para não sobrecarregar o site
+         da Câmara.</div>`;
 
   return `<article class="cracha">
     <div class="topo" style="background:${tom}">

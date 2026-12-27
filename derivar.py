@@ -299,6 +299,8 @@ def derivar(bruto):
             # mas mocoes e decretos podem ter varios. A pagina ja espera a lista.
             autores=[m["autor_id"]] if m.get("autor_id") is not None else [],
             data_br=data_br(m.get("data")),
+            # "Indicação 619/2025" - como a materia e citada na lista
+            rotulo=f"{m['tipo'].capitalize()} {m['numero']}/{m['ano']}",
             url=f"https://aguai.sp.leg.br/Docs/materias/{m['id']}",
             pdf=f"https://aguai.sp.leg.br/_SISCAM/?arq={m['id']}."
                 f"{m['tipo'].lower().replace(' ', '')}.{m['ano']}.{m['numero']}.pdf",
@@ -381,6 +383,38 @@ def derivar(bruto):
     com_placar = [v for v in votos if v.get("nao") is not None]
     unanimes = sum(1 for v in com_placar if v["nao"] == 0)
 
+    # --- voto nominal ---------------------------------------------
+    #
+    # bruto["votos_nominais"] e {id da materia: [{vereador_id, voto, turno}]}.
+    # Viramos isso em {id do vereador: {sim, nao, abstencao, contrarias}},
+    # onde "contrarias" lista as materias em que ele nao votou sim - e o que
+    # o cracha mostra no "ver quando nao votou sim".
+    votos_de = {}
+    por_materia = {m["id"]: m for m in materias}
+    for mid, linhas in (bruto.get("votos_nominais") or {}).items():
+        for linha in linhas:
+            vid = linha.get("vereador_id")
+            voto = linha.get("voto")
+            if vid is None or not voto:
+                continue
+            d = votos_de.setdefault(vid, {"sim": 0, "nao": 0, "abstencao": 0,
+                                          "ausente": 0, "contrarias": []})
+            d[voto] = d.get(voto, 0) + 1
+            if voto in ("nao", "abstencao"):
+                m = por_materia.get(int(mid))
+                d["contrarias"].append({
+                    "id": int(mid),
+                    "voto": voto,
+                    "turno": linha.get("turno"),
+                    "rotulo": m.get("rotulo") if m else None,
+                    "ementa": m.get("ementa") if m else None,
+                    "data_br": m.get("data_br") if m else None,
+                    "url": m.get("url") if m else
+                           f"https://aguai.sp.leg.br/Docs/materias/{mid}",
+                })
+    for d in votos_de.values():
+        d["contrarias"].sort(key=lambda x: x["id"], reverse=True)
+
     # --- fechamento dos vereadores --------------------------------
     saida_vereadores = []
     for vid, v in sorted(vereadores.items(), key=lambda kv: kv[1]["nome"]):
@@ -397,6 +431,7 @@ def derivar(bruto):
             # aponta para la; nada e copiado para dentro deste projeto.
             "foto": v.get("foto"),
             "votos_eleicao": v.get("votos_eleicao"),
+            "votos": votos_de.get(vid),
             "url": f"https://aguai.sp.leg.br/Vereadores/vereador.php?id={vid}",
             "presencas": v["presencas"],
             "sessoes": poss,
