@@ -1,0 +1,1443 @@
+{
+ "meta": {
+  "cidade": "Aguai",
+  "uf": "SP",
+  "camara": "Camara Municipal de Aguai",
+  "fonte": "https://aguai.sp.leg.br/",
+  "coletado_em": "2026-12-27",
+  "derivado_em": "2026-12-27",
+  "amostra": true,
+  "aviso": "Amostra real coletada do site da Camara Municipal de Aguai em 27/12/2026. Nao e a base completa: serve para o site funcionar e para validar o pipeline. Rode coletor.py para a base inteira.",
+  "vereadores": 13,
+  "sem_voto_nominal": true
+ },
+ "vereadores": [
+  {
+   "id": 138,
+   "nome": "Armando Geraldo Gaspar",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=138",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {
+    "pedido": 5
+   },
+   "total_propostas": 5,
+   "reiteracoes": 3,
+   "bairros_top": [
+    [
+     "jardim nova america",
+     1
+    ],
+    [
+     "vila bom gosto",
+     1
+    ],
+    [
+     "jardim aeroporto",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 126,
+   "nome": "Clayton Paulo Ribeiro",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=126",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 136,
+   "nome": "Diego Buson Souza Oliveira",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=136",
+   "presencas": 9,
+   "sessoes": 10,
+   "presenca_pct": 90,
+   "ausencias": [
+    {
+     "sessao_id": 1629,
+     "data": "2026-08-24",
+     "numero": 28
+    }
+   ],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 124,
+   "nome": "Edmundo Marti Gonzalez Junior",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=124",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {
+    "pedido": 1
+   },
+   "total_propostas": 1,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 139,
+   "nome": "Edson Gaspar Carvalho",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=139",
+   "presencas": 9,
+   "sessoes": 10,
+   "presenca_pct": 90,
+   "ausencias": [
+    {
+     "sessao_id": 1633,
+     "data": "2026-09-14",
+     "numero": 31
+    }
+   ],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 141,
+   "nome": "Enoque Rodrigues da Costa",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=141",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 131,
+   "nome": "Fernando Henrique Maschio Junqueira",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=131",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 127,
+   "nome": "Henrique Nascimento Pozer",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=127",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 137,
+   "nome": "Henrique de Camargo Settanni",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=137",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {
+    "pedido": 8
+   },
+   "total_propostas": 8,
+   "reiteracoes": 5,
+   "bairros_top": [
+    [
+     "vila bom gosto",
+     1
+    ],
+    [
+     "jardim dos alpes",
+     1
+    ],
+    [
+     "parque interlagos",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 119,
+   "nome": "Juan Landiva Espogino",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=119",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 140,
+   "nome": "Pedro Aldy Uchoa Biazzo",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=140",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {
+    "pedido": 2
+   },
+   "total_propostas": 2,
+   "reiteracoes": 0,
+   "bairros_top": []
+  },
+  {
+   "id": 135,
+   "nome": "Rafael Garcia Campos",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=135",
+   "presencas": 6,
+   "sessoes": 10,
+   "presenca_pct": 60,
+   "ausencias": [
+    {
+     "sessao_id": 1638,
+     "data": "2026-10-05",
+     "numero": 34
+    },
+    {
+     "sessao_id": 1633,
+     "data": "2026-09-14",
+     "numero": 31
+    },
+    {
+     "sessao_id": 1629,
+     "data": "2026-08-24",
+     "numero": 28
+    },
+    {
+     "sessao_id": 1627,
+     "data": "2026-08-10",
+     "numero": 26
+    }
+   ],
+   "propostas": {
+    "pedido": 4
+   },
+   "total_propostas": 4,
+   "reiteracoes": 0,
+   "bairros_top": [
+    [
+     "parque interlagos",
+     1
+    ],
+    [
+     "jardim rosas",
+     1
+    ],
+    [
+     "jardim rosas ii",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 134,
+   "nome": "Valter Juscelino de Barros",
+   "partido": null,
+   "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=134",
+   "presencas": 10,
+   "sessoes": 10,
+   "presenca_pct": 100,
+   "ausencias": [],
+   "propostas": {},
+   "total_propostas": 0,
+   "reiteracoes": 0,
+   "bairros_top": []
+  }
+ ],
+ "sessoes": [
+  {
+   "id": 1654,
+   "data": "2026-12-21",
+   "tipo": "Sessao Ordinaria",
+   "numero": 45,
+   "np_declarado": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": []
+  },
+  {
+   "id": 1648,
+   "data": "2026-11-30",
+   "tipo": "Sessao Ordinaria",
+   "numero": 42,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": []
+  },
+  {
+   "id": 1643,
+   "data": "2026-11-03",
+   "tipo": "Sessao Ordinaria",
+   "numero": 38,
+   "np_declarado": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": []
+  },
+  {
+   "id": 1641,
+   "data": "2026-10-19",
+   "tipo": "Sessao Ordinaria",
+   "numero": 36,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": []
+  },
+  {
+   "id": 1638,
+   "data": "2026-10-05",
+   "tipo": "Sessao Ordinaria",
+   "numero": 34,
+   "np_declarado": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": [
+    135
+   ]
+  },
+  {
+   "id": 1633,
+   "data": "2026-09-14",
+   "tipo": "Sessao Ordinaria",
+   "numero": 31,
+   "np_declarado": 11,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": [
+    135,
+    139
+   ]
+  },
+  {
+   "id": 1629,
+   "data": "2026-08-24",
+   "tipo": "Sessao Ordinaria",
+   "numero": 28,
+   "np_declarado": 11,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": [
+    135,
+    136
+   ]
+  },
+  {
+   "id": 1627,
+   "data": "2026-08-10",
+   "tipo": "Sessao Ordinaria",
+   "numero": 26,
+   "np_declarado": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": [
+    135
+   ]
+  },
+  {
+   "id": 1624,
+   "data": "2026-07-13",
+   "tipo": "Sessao Ordinaria",
+   "numero": 24,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": []
+  },
+  {
+   "id": 1587,
+   "data": "2025-12-22",
+   "tipo": "Sessao Ordinaria",
+   "numero": 43,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "registrada": true,
+   "ausentes": []
+  }
+ ],
+ "materias": [
+  {
+   "id": 63293,
+   "tipo": "INDICACAO",
+   "numero": 619,
+   "ano": 2025,
+   "autor_id": 140,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a instalação de espelhos nos banheiros do Complexo Educacional de Ensino Integral de Aguaí (CEMEIA)",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "educacao",
+   "tema_rotulo": "Educacao",
+   "vias": [],
+   "bairros": [],
+   "referencias": [
+    "CEMEIA"
+   ],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63293",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63293.indicacao.2025.619.pdf"
+  },
+  {
+   "id": 63285,
+   "tipo": "INDICACAO",
+   "numero": 618,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Solicita a reinstalação de placa de “PARE” e a execução de sinalização horizontal no cruzamento da Rua Francisco Lotufo com a Rua José Rodrigues de Freitas, no bairro Vila Bom Gosto, visando à segurança viária",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vias": [
+    "Rua Francisco Lotufo",
+    "Rua José Rodrigues de Freitas"
+   ],
+   "bairros": [
+    "Vila Bom Gosto"
+   ],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63285",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63285.indicacao.2025.618.pdf"
+  },
+  {
+   "id": 63283,
+   "tipo": "INDICACAO",
+   "numero": 617,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Poder Executivo Municipal a realização de estudos, bem como a construção e implantação de rampas de acessibilidade nas proximidades dos pontos de ônibus do transporte circular localizados nos condomínios Jardim Rosas I e Jardim Rosas II",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "mobilidade",
+   "tema_rotulo": "Transporte e acessibilidade",
+   "vias": [],
+   "bairros": [
+    "Jardim Rosas",
+    "Jardim Rosas II"
+   ],
+   "referencias": [
+    "Jardim Rosas I"
+   ],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63283",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63283.indicacao.2025.617.pdf"
+  },
+  {
+   "id": 63282,
+   "tipo": "INDICACAO",
+   "numero": 616,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Excelentíssimo Senhor Prefeito Municipal a denominação de logradouro ou prédio público com o nome da Ex-Vereador Elizandra Melo Panchieri",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63282",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63282.indicacao.2025.616.pdf"
+  },
+  {
+   "id": 63281,
+   "tipo": "INDICACAO",
+   "numero": 615,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Solicita criação da Secretaria Municipal de Igualdade Racial e do Conselho Municipal de Promoção da Igualdade Racial",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63281",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63281.indicacao.2025.615.pdf"
+  },
+  {
+   "id": 63280,
+   "tipo": "INDICACAO",
+   "numero": 614,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Sugere ao Poder Executivo Municipal a abertura de espaço para o comércio local, com vistas à instalação e construção de restaurante às margens do Parque Interlagos, na área da represa municipal, com o objetivo de fomentar o turismo, a economia e a geração de empregos no Município de Aguaí.",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "lazer",
+   "tema_rotulo": "Pracas, esporte e lazer",
+   "vias": [],
+   "bairros": [
+    "Parque Interlagos"
+   ],
+   "referencias": [
+    "Represa Municipal"
+   ],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63280",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63280.indicacao.2025.614.pdf"
+  },
+  {
+   "id": 63279,
+   "tipo": "INDICACAO",
+   "numero": 613,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "ambiente",
+   "tema_rotulo": "Meio ambiente",
+   "vias": [],
+   "bairros": [
+    "Jardim Aeroporto"
+   ],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63279",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63279.indicacao.2025.613.pdf"
+  },
+  {
+   "id": 63278,
+   "tipo": "INDICACAO",
+   "numero": 612,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vias": [
+    "Rua Major Braga"
+   ],
+   "bairros": [
+    "Vila Bom Gosto"
+   ],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63278",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63278.indicacao.2025.612.pdf"
+  },
+  {
+   "id": 63277,
+   "tipo": "INDICACAO",
+   "numero": 611,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vias": [],
+   "bairros": [],
+   "referencias": [
+    "Mina do Curtume",
+    "Memorial 9 de Julho"
+   ],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63277",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63277.indicacao.2025.611.pdf"
+  },
+  {
+   "id": 63264,
+   "tipo": "INDICACAO",
+   "numero": 610,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a realização de limpeza e manutenção das calçadas da Rua Antônieta Destro, no Jardim Nova América",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "limpeza",
+   "tema_rotulo": "Limpeza e poda",
+   "vias": [
+    "Rua Antônieta Destro"
+   ],
+   "bairros": [
+    "Jardim Nova América"
+   ],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63264",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63264.indicacao.2025.610.pdf"
+  },
+  {
+   "id": 63263,
+   "tipo": "INDICACAO",
+   "numero": 609,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a construção de um Mural Memorial da Rota dos Goiases localizado ao lado da Igreja Matriz",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vias": [],
+   "bairros": [],
+   "referencias": [
+    "Igreja Matriz"
+   ],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63263",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63263.indicacao.2025.609.pdf"
+  },
+  {
+   "id": 63250,
+   "tipo": "INDICACAO",
+   "numero": 608,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Senhor Prefeito Municipal a realização imediata e periódica da limpeza, desobstrução e manutenção do sistema de drenagem de águas pluviais do município, incluindo bueiros, galerias e demais dispositivos, com prioridade para a região central e, de forma gradativa, para todos os bairros, especialmente aqueles com histórico de alagamentos",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "drenagem",
+   "tema_rotulo": "Drenagem e agua de chuva",
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63250",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63250.indicacao.2025.608.pdf"
+  },
+  {
+   "id": 63249,
+   "tipo": "INDICACAO",
+   "numero": 607,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Senhor Prefeito Municipal a divulgação e a fixação de placas informativas, em todos os pontos de parada do município, contendo os horários e trajetos do transporte urbano gratuito, conforme lista oficial disponibilizada pela Administração",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63249",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63249.indicacao.2025.607.pdf"
+  },
+  {
+   "id": 63248,
+   "tipo": "INDICACAO",
+   "numero": 606,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vias": [
+    "Estrada Vicinal Júlio Duarte"
+   ],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63248",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63248.indicacao.2025.606.pdf"
+  },
+  {
+   "id": 63247,
+   "tipo": "INDICACAO",
+   "numero": 605,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos.",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "lazer",
+   "tema_rotulo": "Pracas, esporte e lazer",
+   "vias": [],
+   "bairros": [
+    "Parque Interlagos"
+   ],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63247",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63247.indicacao.2025.605.pdf"
+  },
+  {
+   "id": 63246,
+   "tipo": "INDICACAO",
+   "numero": 604,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”.",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vias": [
+    "Rua Capitão Silva Borges",
+    "Rua Consolação"
+   ],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63246",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63246.indicacao.2025.604.pdf"
+  },
+  {
+   "id": 63245,
+   "tipo": "INDICACAO",
+   "numero": 603,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar.",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vias": [
+    "Rua Braziliano de Oliveira Valim"
+   ],
+   "bairros": [
+    "Jardim dos Alpes"
+   ],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63245",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63245.indicacao.2025.603.pdf"
+  },
+  {
+   "id": 63244,
+   "tipo": "INDICACAO",
+   "numero": 602,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vias": [
+    "Avenida Miguel Biazzo"
+   ],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": true,
+   "reiteracao": true,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63244",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63244.indicacao.2025.602.pdf"
+  },
+  {
+   "id": 63243,
+   "tipo": "INDICACAO",
+   "numero": 601,
+   "ano": 2025,
+   "autor_id": 140,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a instalação de ventiladores na área de espera da Farmácia Municipal, visando ao conforto e ao bem-estar dos usuários",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "saude",
+   "tema_rotulo": "Saude",
+   "vias": [],
+   "bairros": [],
+   "referencias": [
+    "Farmacia Municipal"
+   ],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63243",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63243.indicacao.2025.601.pdf"
+  },
+  {
+   "id": 63200,
+   "tipo": "INDICACAO",
+   "numero": 594,
+   "ano": 2025,
+   "autor_id": 124,
+   "situacao": "Encaminhado",
+   "ementa": "Solicita a instalação cobertura na área externa do Laboratório Clínico Municipal",
+   "balde": "pedido",
+   "balde_rotulo": "Pedidos ao Executivo",
+   "tema": "saude",
+   "tema_rotulo": "Saude",
+   "vias": [],
+   "bairros": [],
+   "referencias": [
+    "Laboratorio Clinico Municipal"
+   ],
+   "tem_lugar": true,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63200",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63200.indicacao.2025.594.pdf"
+  },
+  {
+   "id": 63224,
+   "tipo": "PROJETO DE LEI ORDINARIA",
+   "numero": 118,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "Autoriza o executivo municipal realizar abertura de crédito adicional suplementar no valor de R$ 26.203,22.",
+   "balde": "lei",
+   "balde_rotulo": "Propostas de lei",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63224",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63224.projetodeleiordinaria.2025.118.pdf"
+  },
+  {
+   "id": 63222,
+   "tipo": "PROJETO DE LEI ORDINARIA",
+   "numero": 117,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "Autoriza o executivo municipal realizar abertura de crédito adicional especial no valor de R$ 950.000,00.",
+   "balde": "lei",
+   "balde_rotulo": "Propostas de lei",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63222",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63222.projetodeleiordinaria.2025.117.pdf"
+  },
+  {
+   "id": 63228,
+   "tipo": "MOCAO",
+   "numero": 97,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento do Sr. Jorge Komei Nakazono.",
+   "balde": "homenagem",
+   "balde_rotulo": "Homenagens",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63228",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63228.mocao.2025.97.pdf"
+  },
+  {
+   "id": 63226,
+   "tipo": "MOCAO",
+   "numero": 96,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento da Sra. Irene de Abreu Berger.",
+   "balde": "homenagem",
+   "balde_rotulo": "Homenagens",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63226",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63226.mocao.2025.96.pdf"
+  },
+  {
+   "id": 63221,
+   "tipo": "MOCAO",
+   "numero": 95,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento do Sr. Luiz Otávio Brandt Valim.",
+   "balde": "homenagem",
+   "balde_rotulo": "Homenagens",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63221",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63221.mocao.2025.95.pdf"
+  },
+  {
+   "id": 63186,
+   "tipo": "MOCAO",
+   "numero": 94,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De aplausos - Ao atleta Marcello Franck pela destacada participação na 1ª Copa de Powerlifting de São José do Rio Preto.",
+   "balde": "homenagem",
+   "balde_rotulo": "Homenagens",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63186",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63186.mocao.2025.94.pdf"
+  },
+  {
+   "id": 63184,
+   "tipo": "MOCAO",
+   "numero": 93,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De aplausos - Ao Militar do Corpo de Bombeiros Leandro Augusto, ao gestor pedagógico Renato Ribeiro e à equipe da Fundación MAPFRE, pela viabilização do projeto educativo “Na Pista Certa” no município de Aguaí.",
+   "balde": "homenagem",
+   "balde_rotulo": "Homenagens",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/63184",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63184.mocao.2025.93.pdf"
+  },
+  {
+   "id": 62945,
+   "tipo": "PROJETO DE RESOLUCAO",
+   "numero": 5,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "Institui, no âmbito municipal, a honraria “Medalha Sargento Agnaldo Mariano dos Santos” e o Diploma de Honra ao Mérito ao militar das Forças Armadas residente ou nascido em Aguaí, e dá outras providências.",
+   "balde": "interna",
+   "balde_rotulo": "Regras internas e honrarias",
+   "tema": null,
+   "tema_rotulo": null,
+   "vias": [],
+   "bairros": [],
+   "referencias": [],
+   "tem_lugar": false,
+   "reiteracao": false,
+   "url": "https://aguai.sp.leg.br/Docs/materias/62945",
+   "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=62945.projetoderesolucao.2025.5.pdf"
+  }
+ ],
+ "reincidencias": [
+  {
+   "local": "Avenida Miguel Biazzo",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63244,
+     "numero": 602,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo",
+     "autor_id": 137,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63244"
+    }
+   ]
+  },
+  {
+   "local": "Rua Braziliano de Oliveira Valim",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63245,
+     "numero": 603,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar.",
+     "autor_id": 137,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63245"
+    }
+   ]
+  },
+  {
+   "local": "Rua Capitão Silva Borges",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63246,
+     "numero": 604,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”.",
+     "autor_id": 137,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63246"
+    }
+   ]
+  },
+  {
+   "local": "Parque Interlagos",
+   "tema": "lazer",
+   "tema_rotulo": "Pracas, esporte e lazer",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63247,
+     "numero": 605,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos.",
+     "autor_id": 137,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63247"
+    }
+   ]
+  },
+  {
+   "local": "Estrada Vicinal Júlio Duarte",
+   "tema": "transito",
+   "tema_rotulo": "Transito e sinalizacao",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63248,
+     "numero": 606,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)",
+     "autor_id": 137,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63248"
+    }
+   ]
+  },
+  {
+   "local": "Mina do Curtume",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63277,
+     "numero": 611,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume",
+     "autor_id": 138,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63277"
+    }
+   ]
+  },
+  {
+   "local": "Rua Major Braga",
+   "tema": "outro",
+   "tema_rotulo": "Outros assuntos",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63278,
+     "numero": 612,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local",
+     "autor_id": 138,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63278"
+    }
+   ]
+  },
+  {
+   "local": "Jardim Aeroporto",
+   "tema": "ambiente",
+   "tema_rotulo": "Meio ambiente",
+   "vezes": 1,
+   "declaradas": 1,
+   "tipo_prova": "declarada",
+   "origem_fora_da_base": true,
+   "materias": [
+    {
+     "id": 63279,
+     "numero": 613,
+     "ano": 2025,
+     "ementa": "Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão",
+     "autor_id": 138,
+     "declarada": true,
+     "url": "https://aguai.sp.leg.br/Docs/materias/63279"
+    }
+   ]
+  }
+ ],
+ "agregados": {
+  "por_balde": [
+   {
+    "balde": "pedido",
+    "rotulo": "Pedidos ao Executivo",
+    "total": 20
+   },
+   {
+    "balde": "homenagem",
+    "rotulo": "Homenagens",
+    "total": 5
+   },
+   {
+    "balde": "lei",
+    "rotulo": "Propostas de lei",
+    "total": 2
+   },
+   {
+    "balde": "interna",
+    "rotulo": "Regras internas e honrarias",
+    "total": 1
+   }
+  ],
+  "temas": [
+   {
+    "tema": "outro",
+    "rotulo": "Outros assuntos",
+    "total": 6
+   },
+   {
+    "tema": "transito",
+    "rotulo": "Transito e sinalizacao",
+    "total": 5
+   },
+   {
+    "tema": "saude",
+    "rotulo": "Saude",
+    "total": 2
+   },
+   {
+    "tema": "lazer",
+    "rotulo": "Pracas, esporte e lazer",
+    "total": 2
+   },
+   {
+    "tema": "educacao",
+    "rotulo": "Educacao",
+    "total": 1
+   },
+   {
+    "tema": "drenagem",
+    "rotulo": "Drenagem e agua de chuva",
+    "total": 1
+   },
+   {
+    "tema": "limpeza",
+    "rotulo": "Limpeza e poda",
+    "total": 1
+   },
+   {
+    "tema": "ambiente",
+    "rotulo": "Meio ambiente",
+    "total": 1
+   },
+   {
+    "tema": "mobilidade",
+    "rotulo": "Transporte e acessibilidade",
+    "total": 1
+   }
+  ],
+  "bairros": [
+   {
+    "bairro": "vila bom gosto",
+    "total": 2
+   },
+   {
+    "bairro": "parque interlagos",
+    "total": 2
+   },
+   {
+    "bairro": "jardim dos alpes",
+    "total": 1
+   },
+   {
+    "bairro": "jardim nova america",
+    "total": 1
+   },
+   {
+    "bairro": "jardim aeroporto",
+    "total": 1
+   },
+   {
+    "bairro": "jardim rosas",
+    "total": 1
+   },
+   {
+    "bairro": "jardim rosas ii",
+    "total": 1
+   }
+  ],
+  "vias": [
+   {
+    "via": "Rua Francisco Lotufo",
+    "pedidos": 1
+   },
+   {
+    "via": "Rua José Rodrigues de Freitas",
+    "pedidos": 1
+   },
+   {
+    "via": "Avenida Miguel Biazzo",
+    "pedidos": 1
+   },
+   {
+    "via": "Rua Braziliano de Oliveira Valim",
+    "pedidos": 1
+   },
+   {
+    "via": "Rua Capitão Silva Borges",
+    "pedidos": 1
+   },
+   {
+    "via": "Rua Consolação",
+    "pedidos": 1
+   },
+   {
+    "via": "Estrada Vicinal Júlio Duarte",
+    "pedidos": 1
+   },
+   {
+    "via": "Rua Antônieta Destro",
+    "pedidos": 1
+   },
+   {
+    "via": "Rua Major Braga",
+    "pedidos": 1
+   }
+  ],
+  "pedidos_com_lugar": 16,
+  "pedidos_total": 20,
+  "taxa_extracao": 80,
+  "votacoes": 8,
+  "votacoes_unanimes": 8,
+  "sessoes_sem_registro": 0
+ }
+}

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar da Câmara de Aguaí</title>
+<meta name="description" content="O que cada vereador de Aguaí-SP fez desde a posse. Dados do site da própria Câmara, atualizados toda sexta-feira.">
+<style>
+:root{
+  --papel:#faf8f4; --tinta:#16140f; --tinta2:#5d5950; --linha:#ddd7cb;
+  --cartao:#fffdf9; --acento:#0f6460; --acento-fraco:#e3efed;
+  --alerta:#8a4b10; --alerta-fraco:#f6ebdd;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){
+  :root{--papel:#15140f;--tinta:#f3f0e8;--tinta2:#a8a296;--linha:#322f27;
+        --cartao:#1d1b15;--acento:#5ec4ba;--acento-fraco:#17302e;
+        --alerta:#e0a46a;--alerta-fraco:#2e2317;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);
+     font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.faixa{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.4vw,2rem);letter-spacing:-.01em}
+h3{font-size:1.05rem}
+.rotulo{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--acento);font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* topo */
+header{border-bottom:1px solid var(--linha);padding:56px 0 0}
+header p.lede{font-size:1.1rem;color:var(--tinta2);max-width:46ch;margin:14px 0 0}
+.aviso{margin:26px 0 0;padding:12px 16px;border-left:3px solid var(--alerta);
+       background:var(--alerta-fraco);font-size:.9rem;border-radius:0 6px 6px 0}
+.placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+        gap:1px;background:var(--linha);border:1px solid var(--linha);
+        border-bottom:0;margin-top:36px}
+.placar div{background:var(--papel);padding:16px}
+.placar b{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:600;
+          letter-spacing:-.03em}
+.placar span{font-size:.78rem;color:var(--tinta2);display:block;margin-top:2px}
+
+section{padding:56px 0;border-bottom:1px solid var(--linha)}
+section>.faixa>h2{margin-top:6px}
+.sub{color:var(--tinta2);margin:10px 0 26px;max-width:62ch}
+
+/* busca */
+#busca{width:100%;padding:14px 16px;font-size:1rem;font-family:inherit;
+       border:1px solid var(--linha);border-radius:8px;background:var(--cartao);
+       color:var(--tinta)}
+#busca:focus{outline:2px solid var(--acento);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);
+      border-radius:999px;padding:5px 13px;font-size:.84rem;cursor:pointer;
+      font-family:inherit}
+.chip:hover{border-color:var(--acento);color:var(--acento)}
+.chip[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:var(--papel)}
+
+/* listas */
+ul.limpa{list-style:none;padding:0;margin:0}
+.item{border-bottom:1px solid var(--linha);padding:16px 0}
+.item:last-child{border-bottom:0}
+.item p{margin:0 0 8px}
+.meta{font-size:.8rem;color:var(--tinta2);display:flex;flex-wrap:wrap;
+      gap:6px 12px;align-items:center}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
+     text-transform:uppercase;background:var(--acento-fraco);color:var(--acento);
+     padding:2px 8px;border-radius:4px;font-weight:600}
+.tag.ind{background:var(--alerta-fraco);color:var(--alerta)}
+.vazio{color:var(--tinta2);font-style:italic;padding:22px 0}
+
+/* cards */
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cartao{border:1px solid var(--linha);border-radius:10px;background:var(--cartao);
+        padding:18px}
+.cartao h3{margin-bottom:2px}
+.cartao .papel{font-size:.78rem;color:var(--tinta2)}
+
+/* reincidencia */
+.reinc{border:1px solid var(--linha);border-radius:10px;background:var(--cartao);
+       padding:16px 18px;margin-bottom:10px}
+.reinc summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:baseline}
+.reinc summary::-webkit-details-marker{display:none}
+.reinc .local{font-family:var(--serif);font-size:1.12rem;font-weight:600;flex:1}
+.reinc .corpo{margin-top:14px;padding-top:12px;border-top:1px solid var(--linha);
+              font-size:.92rem}
+
+/* barras */
+.barra{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+       padding:9px 0;border-bottom:1px solid var(--linha)}
+.barra:last-child{border-bottom:0}
+.trilho{height:7px;background:var(--linha);border-radius:4px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--acento)}
+.barra .nome{font-size:.9rem;margin-bottom:5px;display:flex;
+             justify-content:space-between;gap:10px}
+
+/* vereador */
+.ver{border:1px solid var(--linha);border-radius:10px;background:var(--cartao);padding:18px}
+.ver .pres{display:flex;align-items:center;gap:12px;margin:14px 0}
+.ver .anel{width:46px;height:46px;flex:none;border-radius:50%;display:grid;
+           place-items:center;font-family:var(--mono);font-size:.78rem;font-weight:600}
+.ver dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:12px 0 0;
+        font-size:.86rem}
+.ver dt{color:var(--tinta2)}
+.ver dd{margin:0;font-family:var(--mono);font-weight:600}
+.falta{font-size:.78rem;color:var(--alerta);margin-top:10px}
+
+.transp{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.transp h3{font-family:var(--sans);font-size:.92rem;margin-bottom:5px}
+.transp p{margin:0;font-size:.88rem;color:var(--tinta2)}
+footer{padding:40px 0 70px;font-size:.85rem;color:var(--tinta2)}
+footer a{color:var(--acento)}
+.fonte{font-size:.78rem;color:var(--tinta2);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="faixa">
+    <span class="rotulo">Aguaí · São Paulo</span>
+    <h1>O que a Câmara<br>de Aguaí fez</h1>
+    <p class="lede">Presença, pedidos e propostas dos 13 vereadores, lidos direto do
+       site da própria Câmara. Atualizado toda sexta-feira.</p>
+    <div class="aviso" id="aviso"></div>
+    <div class="placar" id="placar"></div>
+  </div>
+</header>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Comece por aqui</span>
+    <h2>O que pediram pelo seu bairro?</h2>
+    <p class="sub">Digite o bairro ou a rua. Sem nada digitado, você vê a cidade inteira.</p>
+    <input id="busca" type="search" placeholder="Ex.: Vila Bom Gosto, Rua Major Braga…"
+           autocomplete="off" aria-label="Buscar por bairro ou rua">
+    <div class="chips" id="chips"></div>
+    <ul class="limpa" id="resultados"></ul>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Só aqui</span>
+    <h2>Cobrado de novo</h2>
+    <p class="sub">Quando um vereador escreve “Reitera indicação que solicitou…”, ele
+       está dizendo que o problema continua lá. Isso é reincidência declarada, não
+       suposição nossa. Abaixo, cada caso com o texto original.</p>
+    <div id="reincidencias"></div>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">O trabalho da Câmara</span>
+    <h2>Homenagem ou trabalho?</h2>
+    <p class="sub">Cada proposta cai num grupo pelo tipo oficial que a própria Câmara
+       deu a ela. A regra é a mesma para todos e está publicada no código.</p>
+    <div id="baldes"></div>
+    <h3 style="margin-top:34px">Assuntos mais pedidos</h3>
+    <div id="temas" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Um por um</span>
+    <h2>Os 13 vereadores</h2>
+    <p class="sub" id="sub-vereadores"></p>
+    <div class="chips" id="ordenar"></div>
+    <div class="grade" id="vereadores" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Transparência</span>
+    <h2>De onde vêm os números</h2>
+    <p class="sub">Tudo sai do site da Câmara Municipal de Aguaí. Nada é digitado à mão.</p>
+    <div class="transp">
+      <div><h3>Presença</h3><p>Conta quem aparece na lista de presença de cada sessão.
+        Sessões sem lista registrada ficam fora da conta.</p></div>
+      <div><h3>Falta justificada</h3><p>A Câmara não publica o motivo da ausência.
+        Por isso o site mostra só presença e ausência, sem julgar o motivo.</p></div>
+      <div><h3>Voto</h3><p>A Câmara publica o placar (“12 x 0”), mas não diz quem votou
+        como. Por isso não há coluna de voto individual aqui.</p></div>
+      <div><h3>Pedido não é obra feita</h3><p>Um pedido é só um pedido. O site da Câmara
+        não informa se a Prefeitura atendeu.</p></div>
+      <div><h3>Rua e bairro</h3><p>Extraídos do texto da ementa por regra automática.
+        A taxa de acerto é publicada abaixo e o texto original está sempre à vista.</p></div>
+      <div><h3>Achou um erro?</h3><p>Abra o link da matéria e compare com o registro
+        oficial. Correções são publicadas com data.</p></div>
+    </div>
+    <p class="fonte" id="fonte"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="faixa">
+    <p>Projeto independente de fiscalização cidadã. Sem vínculo com a Câmara Municipal
+       de Aguaí, com a Prefeitura ou com qualquer partido.</p>
+    <p>Fonte de todos os dados: <a href="https://aguai.sp.leg.br/">aguai.sp.leg.br</a> ·
+       <a href="dados.json">baixar os dados (JSON)</a></p>
+  </div>
+</footer>
+
+<script>
+/* Radar da Camara de Aguai - desenho da pagina.
+
+   Os dados vem de dados.json quando ele esta la (e o caso no site publicado),
+   e da copia embutida como reserva, para a pagina funcionar aberta direto do
+   disco. Assim a atualizacao semanal reescreve so dados.json, um arquivo
+   pequeno, em vez de regerar a pagina inteira. */
+
+const EMBUTIDO = {"meta":{"cidade":"Aguai","uf":"SP","camara":"Camara Municipal de Aguai","fonte":"https://aguai.sp.leg.br/","coletado_em":"2026-12-27","derivado_em":"2026-12-27","amostra":true,"aviso":"Amostra real coletada do site da Camara Municipal de Aguai em 27/12/2026. Nao e a base completa: serve para o site funcionar e para validar o pipeline. Rode coletor.py para a base inteira.","vereadores":13,"sem_voto_nominal":true},"vereadores":[{"id":138,"nome":"Armando Geraldo Gaspar","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=138","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{"pedido":5},"total_propostas":5,"reiteracoes":3,"bairros_top":[["jardim nova america",1],["vila bom gosto",1],["jardim aeroporto",1]]},{"id":126,"nome":"Clayton Paulo Ribeiro","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=126","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]},{"id":136,"nome":"Diego Buson Souza Oliveira","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=136","presencas":9,"sessoes":10,"presenca_pct":90,"ausencias":[{"sessao_id":1629,"data":"2026-08-24","numero":28}],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]},{"id":124,"nome":"Edmundo Marti Gonzalez Junior","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=124","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{"pedido":1},"total_propostas":1,"reiteracoes":0,"bairros_top":[]},{"id":139,"nome":"Edson Gaspar Carvalho","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=139","presencas":9,"sessoes":10,"presenca_pct":90,"ausencias":[{"sessao_id":1633,"data":"2026-09-14","numero":31}],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]},{"id":141,"nome":"Enoque Rodrigues da Costa","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=141","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]},{"id":131,"nome":"Fernando Henrique Maschio Junqueira","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=131","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]},{"id":127,"nome":"Henrique Nascimento Pozer","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=127","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]},{"id":137,"nome":"Henrique de Camargo Settanni","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=137","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{"pedido":8},"total_propostas":8,"reiteracoes":5,"bairros_top":[["vila bom gosto",1],["jardim dos alpes",1],["parque interlagos",1]]},{"id":119,"nome":"Juan Landiva Espogino","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=119","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]},{"id":140,"nome":"Pedro Aldy Uchoa Biazzo","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=140","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{"pedido":2},"total_propostas":2,"reiteracoes":0,"bairros_top":[]},{"id":135,"nome":"Rafael Garcia Campos","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=135","presencas":6,"sessoes":10,"presenca_pct":60,"ausencias":[{"sessao_id":1638,"data":"2026-10-05","numero":34},{"sessao_id":1633,"data":"2026-09-14","numero":31},{"sessao_id":1629,"data":"2026-08-24","numero":28},{"sessao_id":1627,"data":"2026-08-10","numero":26}],"propostas":{"pedido":4},"total_propostas":4,"reiteracoes":0,"bairros_top":[["parque interlagos",1],["jardim rosas",1],["jardim rosas ii",1]]},{"id":134,"nome":"Valter Juscelino de Barros","partido":null,"url":"https://aguai.sp.leg.br/Vereadores/vereador.php?id=134","presencas":10,"sessoes":10,"presenca_pct":100,"ausencias":[],"propostas":{},"total_propostas":0,"reiteracoes":0,"bairros_top":[]}],"sessoes":[{"id":1654,"data":"2026-12-21","tipo":"Sessao Ordinaria","numero":45,"np_declarado":12,"presentes":[119,124,126,127,131,134,135,136,137,138,139,140,141],"registrada":true,"ausentes":[]},{"id":1648,"data":"2026-11-30","tipo":"Sessao Ordinaria","numero":42,"np_declarado":13,"presentes":[119,124,126,127,131,134,135,136,137,138,139,140,141],"registrada":true,"ausentes":[]},{"id":1643,"data":"2026-11-03","tipo":"Sessao Ordinaria","numero":38,"np_declarado":1,"presentes":[119,124,126,127,131,134,135,136,137,138,139,140,141],"registrada":true,"ausentes":[]},{"id":1641,"data":"2026-10-19","tipo":"Sessao Ordinaria","numero":36,"np_declarado":13,"presentes":[119,124,126,127,131,134,135,136,137,138,139,140,141],"registrada":true,"ausentes":[]},{"id":1638,"data":"2026-10-05","tipo":"Sessao Ordinaria","numero":34,"np_declarado":12,"presentes":[119,124,126,127,131,134,136,137,138,139,140,141],"registrada":true,"ausentes":[135]},{"id":1633,"data":"2026-09-14","tipo":"Sessao Ordinaria","numero":31,"np_declarado":11,"presentes":[119,124,126,127,131,134,136,137,138,140,141],"registrada":true,"ausentes":[135,139]},{"id":1629,"data":"2026-08-24","tipo":"Sessao Ordinaria","numero":28,"np_declarado":11,"presentes":[119,124,126,127,131,134,137,138,139,140,141],"registrada":true,"ausentes":[135,136]},{"id":1627,"data":"2026-08-10","tipo":"Sessao Ordinaria","numero":26,"np_declarado":12,"presentes":[119,124,126,127,131,134,136,137,138,139,140,141],"registrada":true,"ausentes":[135]},{"id":1624,"data":"2026-07-13","tipo":"Sessao Ordinaria","numero":24,"np_declarado":13,"presentes":[119,124,126,127,131,134,135,136,137,138,139,140,141],"registrada":true,"ausentes":[]},{"id":1587,"data":"2025-12-22","tipo":"Sessao Ordinaria","numero":43,"np_declarado":13,"presentes":[119,124,126,127,131,134,135,136,137,138,139,140,141],"registrada":true,"ausentes":[]}],"materias":[{"id":63293,"tipo":"INDICACAO","numero":619,"ano":2025,"autor_id":140,"situacao":"Encaminhado","ementa":"Indica a instalação de espelhos nos banheiros do Complexo Educacional de Ensino Integral de Aguaí (CEMEIA)","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"educacao","tema_rotulo":"Educacao","vias":[],"bairros":[],"referencias":["CEMEIA"],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63293","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63293.indicacao.2025.619.pdf"},{"id":63285,"tipo":"INDICACAO","numero":618,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Solicita a reinstalação de placa de “PARE” e a execução de sinalização horizontal no cruzamento da Rua Francisco Lotufo com a Rua José Rodrigues de Freitas, no bairro Vila Bom Gosto, visando à segurança viária","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"transito","tema_rotulo":"Transito e sinalizacao","vias":["Rua Francisco Lotufo","Rua José Rodrigues de Freitas"],"bairros":["Vila Bom Gosto"],"referencias":[],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63285","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63285.indicacao.2025.618.pdf"},{"id":63283,"tipo":"INDICACAO","numero":617,"ano":2025,"autor_id":135,"situacao":"Encaminhado","ementa":"Indica ao Poder Executivo Municipal a realização de estudos, bem como a construção e implantação de rampas de acessibilidade nas proximidades dos pontos de ônibus do transporte circular localizados nos condomínios Jardim Rosas I e Jardim Rosas II","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"mobilidade","tema_rotulo":"Transporte e acessibilidade","vias":[],"bairros":["Jardim Rosas","Jardim Rosas II"],"referencias":["Jardim Rosas I"],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63283","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63283.indicacao.2025.617.pdf"},{"id":63282,"tipo":"INDICACAO","numero":616,"ano":2025,"autor_id":135,"situacao":"Encaminhado","ementa":"Indica ao Excelentíssimo Senhor Prefeito Municipal a denominação de logradouro ou prédio público com o nome da Ex-Vereador Elizandra Melo Panchieri","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"outro","tema_rotulo":"Outros assuntos","vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63282","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63282.indicacao.2025.616.pdf"},{"id":63281,"tipo":"INDICACAO","numero":615,"ano":2025,"autor_id":135,"situacao":"Encaminhado","ementa":"Solicita criação da Secretaria Municipal de Igualdade Racial e do Conselho Municipal de Promoção da Igualdade Racial","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"outro","tema_rotulo":"Outros assuntos","vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63281","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63281.indicacao.2025.615.pdf"},{"id":63280,"tipo":"INDICACAO","numero":614,"ano":2025,"autor_id":135,"situacao":"Encaminhado","ementa":"Sugere ao Poder Executivo Municipal a abertura de espaço para o comércio local, com vistas à instalação e construção de restaurante às margens do Parque Interlagos, na área da represa municipal, com o objetivo de fomentar o turismo, a economia e a geração de empregos no Município de Aguaí.","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"lazer","tema_rotulo":"Pracas, esporte e lazer","vias":[],"bairros":["Parque Interlagos"],"referencias":["Represa Municipal"],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63280","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63280.indicacao.2025.614.pdf"},{"id":63279,"tipo":"INDICACAO","numero":613,"ano":2025,"autor_id":138,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"ambiente","tema_rotulo":"Meio ambiente","vias":[],"bairros":["Jardim Aeroporto"],"referencias":[],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63279","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63279.indicacao.2025.613.pdf"},{"id":63278,"tipo":"INDICACAO","numero":612,"ano":2025,"autor_id":138,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"outro","tema_rotulo":"Outros assuntos","vias":["Rua Major Braga"],"bairros":["Vila Bom Gosto"],"referencias":[],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63278","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63278.indicacao.2025.612.pdf"},{"id":63277,"tipo":"INDICACAO","numero":611,"ano":2025,"autor_id":138,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"outro","tema_rotulo":"Outros assuntos","vias":[],"bairros":[],"referencias":["Mina do Curtume","Memorial 9 de Julho"],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63277","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63277.indicacao.2025.611.pdf"},{"id":63264,"tipo":"INDICACAO","numero":610,"ano":2025,"autor_id":138,"situacao":"Encaminhado","ementa":"Indica a realização de limpeza e manutenção das calçadas da Rua Antônieta Destro, no Jardim Nova América","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"limpeza","tema_rotulo":"Limpeza e poda","vias":["Rua Antônieta Destro"],"bairros":["Jardim Nova América"],"referencias":[],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63264","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63264.indicacao.2025.610.pdf"},{"id":63263,"tipo":"INDICACAO","numero":609,"ano":2025,"autor_id":138,"situacao":"Encaminhado","ementa":"Indica a construção de um Mural Memorial da Rota dos Goiases localizado ao lado da Igreja Matriz","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"outro","tema_rotulo":"Outros assuntos","vias":[],"bairros":[],"referencias":["Igreja Matriz"],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63263","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63263.indicacao.2025.609.pdf"},{"id":63250,"tipo":"INDICACAO","numero":608,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Indica ao Senhor Prefeito Municipal a realização imediata e periódica da limpeza, desobstrução e manutenção do sistema de drenagem de águas pluviais do município, incluindo bueiros, galerias e demais dispositivos, com prioridade para a região central e, de forma gradativa, para todos os bairros, especialmente aqueles com histórico de alagamentos","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"drenagem","tema_rotulo":"Drenagem e agua de chuva","vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63250","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63250.indicacao.2025.608.pdf"},{"id":63249,"tipo":"INDICACAO","numero":607,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Indica ao Senhor Prefeito Municipal a divulgação e a fixação de placas informativas, em todos os pontos de parada do município, contendo os horários e trajetos do transporte urbano gratuito, conforme lista oficial disponibilizada pela Administração","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"transito","tema_rotulo":"Transito e sinalizacao","vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63249","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63249.indicacao.2025.607.pdf"},{"id":63248,"tipo":"INDICACAO","numero":606,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"transito","tema_rotulo":"Transito e sinalizacao","vias":["Estrada Vicinal Júlio Duarte"],"bairros":[],"referencias":[],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63248","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63248.indicacao.2025.606.pdf"},{"id":63247,"tipo":"INDICACAO","numero":605,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos.","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"lazer","tema_rotulo":"Pracas, esporte e lazer","vias":[],"bairros":["Parque Interlagos"],"referencias":[],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63247","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63247.indicacao.2025.605.pdf"},{"id":63246,"tipo":"INDICACAO","numero":604,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”.","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"transito","tema_rotulo":"Transito e sinalizacao","vias":["Rua Capitão Silva Borges","Rua Consolação"],"bairros":[],"referencias":[],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63246","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63246.indicacao.2025.604.pdf"},{"id":63245,"tipo":"INDICACAO","numero":603,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar.","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"transito","tema_rotulo":"Transito e sinalizacao","vias":["Rua Braziliano de Oliveira Valim"],"bairros":["Jardim dos Alpes"],"referencias":[],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63245","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63245.indicacao.2025.603.pdf"},{"id":63244,"tipo":"INDICACAO","numero":602,"ano":2025,"autor_id":137,"situacao":"Encaminhado","ementa":"Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"outro","tema_rotulo":"Outros assuntos","vias":["Avenida Miguel Biazzo"],"bairros":[],"referencias":[],"tem_lugar":true,"reiteracao":true,"url":"https://aguai.sp.leg.br/Docs/materias/63244","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63244.indicacao.2025.602.pdf"},{"id":63243,"tipo":"INDICACAO","numero":601,"ano":2025,"autor_id":140,"situacao":"Encaminhado","ementa":"Indica a instalação de ventiladores na área de espera da Farmácia Municipal, visando ao conforto e ao bem-estar dos usuários","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"saude","tema_rotulo":"Saude","vias":[],"bairros":[],"referencias":["Farmacia Municipal"],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63243","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63243.indicacao.2025.601.pdf"},{"id":63200,"tipo":"INDICACAO","numero":594,"ano":2025,"autor_id":124,"situacao":"Encaminhado","ementa":"Solicita a instalação cobertura na área externa do Laboratório Clínico Municipal","balde":"pedido","balde_rotulo":"Pedidos ao Executivo","tema":"saude","tema_rotulo":"Saude","vias":[],"bairros":[],"referencias":["Laboratorio Clinico Municipal"],"tem_lugar":true,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63200","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63200.indicacao.2025.594.pdf"},{"id":63224,"tipo":"PROJETO DE LEI ORDINARIA","numero":118,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"Autoriza o executivo municipal realizar abertura de crédito adicional suplementar no valor de R$ 26.203,22.","balde":"lei","balde_rotulo":"Propostas de lei","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63224","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63224.projetodeleiordinaria.2025.118.pdf"},{"id":63222,"tipo":"PROJETO DE LEI ORDINARIA","numero":117,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"Autoriza o executivo municipal realizar abertura de crédito adicional especial no valor de R$ 950.000,00.","balde":"lei","balde_rotulo":"Propostas de lei","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63222","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63222.projetodeleiordinaria.2025.117.pdf"},{"id":63228,"tipo":"MOCAO","numero":97,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"De pesar - Pelo falecimento do Sr. Jorge Komei Nakazono.","balde":"homenagem","balde_rotulo":"Homenagens","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63228","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63228.mocao.2025.97.pdf"},{"id":63226,"tipo":"MOCAO","numero":96,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"De pesar - Pelo falecimento da Sra. Irene de Abreu Berger.","balde":"homenagem","balde_rotulo":"Homenagens","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63226","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63226.mocao.2025.96.pdf"},{"id":63221,"tipo":"MOCAO","numero":95,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"De pesar - Pelo falecimento do Sr. Luiz Otávio Brandt Valim.","balde":"homenagem","balde_rotulo":"Homenagens","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63221","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63221.mocao.2025.95.pdf"},{"id":63186,"tipo":"MOCAO","numero":94,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"De aplausos - Ao atleta Marcello Franck pela destacada participação na 1ª Copa de Powerlifting de São José do Rio Preto.","balde":"homenagem","balde_rotulo":"Homenagens","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63186","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63186.mocao.2025.94.pdf"},{"id":63184,"tipo":"MOCAO","numero":93,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"De aplausos - Ao Militar do Corpo de Bombeiros Leandro Augusto, ao gestor pedagógico Renato Ribeiro e à equipe da Fundación MAPFRE, pela viabilização do projeto educativo “Na Pista Certa” no município de Aguaí.","balde":"homenagem","balde_rotulo":"Homenagens","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/63184","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=63184.mocao.2025.93.pdf"},{"id":62945,"tipo":"PROJETO DE RESOLUCAO","numero":5,"ano":2025,"autor_id":null,"situacao":"Aprovado","ementa":"Institui, no âmbito municipal, a honraria “Medalha Sargento Agnaldo Mariano dos Santos” e o Diploma de Honra ao Mérito ao militar das Forças Armadas residente ou nascido em Aguaí, e dá outras providências.","balde":"interna","balde_rotulo":"Regras internas e honrarias","tema":null,"tema_rotulo":null,"vias":[],"bairros":[],"referencias":[],"tem_lugar":false,"reiteracao":false,"url":"https://aguai.sp.leg.br/Docs/materias/62945","pdf":"https://aguai.sp.leg.br/_SISCAM/?arq=62945.projetoderesolucao.2025.5.pdf"}],"reincidencias":[{"local":"Avenida Miguel Biazzo","tema":"outro","tema_rotulo":"Outros assuntos","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63244,"numero":602,"ano":2025,"ementa":"Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo","autor_id":137,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63244"}]},{"local":"Rua Braziliano de Oliveira Valim","tema":"transito","tema_rotulo":"Transito e sinalizacao","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63245,"numero":603,"ano":2025,"ementa":"Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar.","autor_id":137,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63245"}]},{"local":"Rua Capitão Silva Borges","tema":"transito","tema_rotulo":"Transito e sinalizacao","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63246,"numero":604,"ano":2025,"ementa":"Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”.","autor_id":137,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63246"}]},{"local":"Parque Interlagos","tema":"lazer","tema_rotulo":"Pracas, esporte e lazer","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63247,"numero":605,"ano":2025,"ementa":"Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos.","autor_id":137,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63247"}]},{"local":"Estrada Vicinal Júlio Duarte","tema":"transito","tema_rotulo":"Transito e sinalizacao","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63248,"numero":606,"ano":2025,"ementa":"Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)","autor_id":137,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63248"}]},{"local":"Mina do Curtume","tema":"outro","tema_rotulo":"Outros assuntos","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63277,"numero":611,"ano":2025,"ementa":"Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume","autor_id":138,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63277"}]},{"local":"Rua Major Braga","tema":"outro","tema_rotulo":"Outros assuntos","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63278,"numero":612,"ano":2025,"ementa":"Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local","autor_id":138,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63278"}]},{"local":"Jardim Aeroporto","tema":"ambiente","tema_rotulo":"Meio ambiente","vezes":1,"declaradas":1,"tipo_prova":"declarada","origem_fora_da_base":true,"materias":[{"id":63279,"numero":613,"ano":2025,"ementa":"Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão","autor_id":138,"declarada":true,"url":"https://aguai.sp.leg.br/Docs/materias/63279"}]}],"agregados":{"por_balde":[{"balde":"pedido","rotulo":"Pedidos ao Executivo","total":20},{"balde":"homenagem","rotulo":"Homenagens","total":5},{"balde":"lei","rotulo":"Propostas de lei","total":2},{"balde":"interna","rotulo":"Regras internas e honrarias","total":1}],"temas":[{"tema":"outro","rotulo":"Outros assuntos","total":6},{"tema":"transito","rotulo":"Transito e sinalizacao","total":5},{"tema":"saude","rotulo":"Saude","total":2},{"tema":"lazer","rotulo":"Pracas, esporte e lazer","total":2},{"tema":"educacao","rotulo":"Educacao","total":1},{"tema":"drenagem","rotulo":"Drenagem e agua de chuva","total":1},{"tema":"limpeza","rotulo":"Limpeza e poda","total":1},{"tema":"ambiente","rotulo":"Meio ambiente","total":1},{"tema":"mobilidade","rotulo":"Transporte e acessibilidade","total":1}],"bairros":[{"bairro":"vila bom gosto","total":2},{"bairro":"parque interlagos","total":2},{"bairro":"jardim dos alpes","total":1},{"bairro":"jardim nova america","total":1},{"bairro":"jardim aeroporto","total":1},{"bairro":"jardim rosas","total":1},{"bairro":"jardim rosas ii","total":1}],"vias":[{"via":"Rua Francisco Lotufo","pedidos":1},{"via":"Rua José Rodrigues de Freitas","pedidos":1},{"via":"Avenida Miguel Biazzo","pedidos":1},{"via":"Rua Braziliano de Oliveira Valim","pedidos":1},{"via":"Rua Capitão Silva Borges","pedidos":1},{"via":"Rua Consolação","pedidos":1},{"via":"Estrada Vicinal Júlio Duarte","pedidos":1},{"via":"Rua Antônieta Destro","pedidos":1},{"via":"Rua Major Braga","pedidos":1}],"pedidos_com_lugar":16,"pedidos_total":20,"taxa_extracao":80,"votacoes":8,"votacoes_unanimes":8,"sessoes_sem_registro":0}};
+let DADOS = EMBUTIDO;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chave = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const dataBR = iso => iso ? String(iso).slice(0,10).split('-').reverse().join('/') : '';
+
+let porId = {};
+const nome = id => porId[id] ? porId[id].nome : 'Autoria nao identificada';
+
+function desenharTudo() {
+  porId = {};
+  (DADOS.vereadores || []).forEach(v => porId[v.id] = v);
+  const ag = DADOS.agregados, meta = DADOS.meta;
+
+  /* ---------- topo ---------- */
+  $('#aviso').innerHTML = meta.amostra
+    ? '<b>Versão de amostra.</b> Esta página roda sobre uma coleta parcial feita em '
+      + dataBR(meta.coletado_em) + ', usada para validar o método. A coleta completa '
+      + 'entra na primeira execução automática.'
+    : 'Dados coletados em ' + dataBR(meta.coletado_em)
+      + '. Próxima atualização na sexta-feira.';
+
+  const pedidos = ag.por_balde.find(b => b.balde === 'pedido');
+  $('#placar').innerHTML = [
+    [DADOS.materias.length, 'propostas na base'],
+    [pedidos ? pedidos.total : 0, 'pedidos aos bairros'],
+    [DADOS.sessoes.length, 'sessões com presença'],
+    [ag.votacoes_unanimes + '/' + ag.votacoes, 'votações unânimes'],
+  ].map(([n, r]) => `<div><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join('');
+
+  $('#fonte').textContent =
+    `Endereço extraído em ${ag.pedidos_com_lugar} de ${ag.pedidos_total} pedidos `
+    + `(${ag.taxa_extracao}%). ${ag.sessoes_sem_registro} sessão(ões) sem lista de `
+    + `presença registrada ficaram fora da conta. Coleta de ${dataBR(meta.coletado_em)}.`;
+
+  /* ---------- busca ---------- */
+  $('#chips').innerHTML = ag.bairros.slice(0, 6).map(b =>
+    `<button class="chip" data-busca="${esc(b.bairro)}">${esc(b.bairro)}</button>`).join('');
+
+  $('#busca').addEventListener('input', e => {
+    document.querySelectorAll('#chips .chip').forEach(c =>
+      c.setAttribute('aria-pressed', 'false'));
+    desenharResultados(e.target.value);
+  });
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const ativo = b.getAttribute('aria-pressed') === 'true';
+    document.querySelectorAll('#chips .chip').forEach(c =>
+      c.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', ativo ? 'false' : 'true');
+    $('#busca').value = ativo ? '' : b.dataset.busca;
+    desenharResultados($('#busca').value);
+  });
+  desenharResultados('');
+
+  /* ---------- reincidência ---------- */
+  $('#reincidencias').innerHTML = DADOS.reincidencias.length
+    ? DADOS.reincidencias.map(r => `
+      <details class="reinc">
+        <summary>
+          <span class="tag ${r.tipo_prova === 'declarada' ? '' : 'ind'}">${
+            r.tipo_prova === 'declarada' ? 'reincidência declarada' : 'indício'}</span>
+          <span class="local">${esc(r.local)}</span>
+          <span class="meta">${esc(r.tema_rotulo)}</span>
+        </summary>
+        <div class="corpo">
+          ${r.origem_fora_da_base ? '<p class="falta">O vereador declarou que está '
+            + 'reiterando, mas o pedido original é anterior à coleta atual e ainda não '
+            + 'está nesta base. A cadeia completa aparece após a coleta integral.</p>' : ''}
+          <ul class="limpa">${r.materias.map(m => `
+            <li class="item">
+              <p>${esc(m.ementa)}</p>
+              <div class="meta">
+                <span>Indicação ${m.numero}/${m.ano}</span>
+                <span>${esc(nome(m.autor_id))}</span>
+                <a href="${esc(m.url)}" target="_blank" rel="noopener">ver na Câmara ↗</a>
+              </div>
+            </li>`).join('')}</ul>
+        </div>
+      </details>`).join('')
+    : '<p class="vazio">Nenhuma reincidência na base atual.</p>';
+
+  /* ---------- baldes e temas ---------- */
+  barras('#baldes', ag.por_balde, i => i.rotulo, i => i.total, DADOS.materias.length);
+  const totalTemas = ag.temas.reduce((s, t) => s + t.total, 0);
+  barras('#temas', ag.temas, i => i.rotulo, i => i.total, totalTemas);
+
+  /* ---------- vereadores ---------- */
+  const comLista = DADOS.sessoes.filter(s => s.registrada).length;
+  $('#sub-vereadores').textContent =
+    `Presença calculada sobre ${comLista} sessões com lista de presença publicada. `
+    + `A Câmara não divulga o voto individual, então não há coluna de voto.`;
+
+  $('#ordenar').innerHTML = ORDENS.map(([k, r]) =>
+    `<button class="chip" data-ordem="${k}" aria-pressed="${k === 'nome'}">${esc(r)}</button>`
+  ).join('');
+  $('#ordenar').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    ordemAtual = b.dataset.ordem;
+    document.querySelectorAll('#ordenar .chip').forEach(c =>
+      c.setAttribute('aria-pressed', String(c.dataset.ordem === ordemAtual)));
+    desenharVereadores();
+  });
+  desenharVereadores();
+}
+
+function pedidosDe(termo) {
+  const t = chave(termo).trim();
+  return DADOS.materias.filter(m => {
+    if (m.balde !== 'pedido') return false;
+    if (!t) return true;
+    return chave([m.ementa, ...(m.vias||[]), ...(m.bairros||[]),
+                  ...(m.referencias||[])].join(' ')).includes(t);
+  });
+}
+
+function desenharResultados(termo) {
+  const lista = pedidosDe(termo);
+  const el = $('#resultados');
+  if (!lista.length) {
+    el.innerHTML = '<li class="vazio">Nenhum pedido encontrado para esse lugar '
+                 + 'na base atual.</li>';
+    return;
+  }
+  el.innerHTML = lista.map(m => `
+    <li class="item">
+      <p>${esc(m.ementa)}</p>
+      <div class="meta">
+        ${m.tema_rotulo ? `<span class="tag">${esc(m.tema_rotulo)}</span>` : ''}
+        ${m.reiteracao ? '<span class="tag ind">reiterada</span>' : ''}
+        <span>Indicação ${m.numero}/${m.ano}</span>
+        <span>${esc(nome(m.autor_id))}</span>
+        <a href="${esc(m.url)}" target="_blank" rel="noopener">ver na Câmara ↗</a>
+      </div>
+    </li>`).join('');
+}
+
+function barras(alvo, itens, rotulo, valor, total) {
+  $(alvo).innerHTML = itens.map(i => {
+    const v = valor(i), pct = total ? Math.round(100 * v / total) : 0;
+    return `<div class="barra">
+      <div>
+        <div class="nome"><span>${esc(rotulo(i))}</span><span class="num">${v}</span></div>
+        <div class="trilho"><i style="width:${pct}%"></i></div>
+      </div>
+      <span class="num" style="font-size:.78rem;color:var(--tinta2)">${pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+const ORDENS = [
+  ['nome', 'Nome (A–Z)', (a, b) => a.nome.localeCompare(b.nome, 'pt')],
+  ['faltou', 'Quem mais faltou', (a, b) => (a.presenca_pct ?? 100) - (b.presenca_pct ?? 100)],
+  ['propostas', 'Mais propostas', (a, b) => b.total_propostas - a.total_propostas],
+  ['reitera', 'Mais reiterações', (a, b) => b.reiteracoes - a.reiteracoes],
+];
+let ordemAtual = 'nome';
+
+function desenharVereadores() {
+  const cmp = ORDENS.find(o => o[0] === ordemAtual)[2];
+  $('#vereadores').innerHTML = [...DADOS.vereadores].sort(cmp).map(v => {
+    const pct = v.presenca_pct ?? 0;
+    const cor = pct >= 95 ? 'var(--acento)' : pct >= 85 ? 'var(--alerta)' : '#b5452f';
+    const p = v.propostas || {};
+    const linhas = [
+      ['Pedidos aos bairros', p.pedido || 0],
+      ['Propostas de lei', p.lei || 0],
+      ['Homenagens', p.homenagem || 0],
+      ['Cobranças', p.cobranca || 0],
+      ['Reiterações', v.reiteracoes || 0],
+    ];
+    return `<article class="ver">
+      <h3>${esc(v.nome)}</h3>
+      <div class="papel">${v.partido ? esc(v.partido)
+        : 'partido não publicado na lista'}</div>
+      <div class="pres">
+        <div class="anel" style="border:3px solid ${cor};color:${cor}">${pct}%</div>
+        <div style="font-size:.86rem">esteve em <b class="num">${v.presencas}</b>
+          de <b class="num">${v.sessoes}</b> sessões</div>
+      </div>
+      <dl>${linhas.map(([r, n]) =>
+        `<dt>${esc(r)}</dt><dd class="num">${n}</dd>`).join('')}</dl>
+      ${v.ausencias.length ? `<div class="falta">Faltou em ${
+        v.ausencias.map(a => dataBR(a.data)).join(', ')}</div>` : ''}
+      <div class="meta" style="margin-top:12px">
+        <a href="${esc(v.url)}" target="_blank" rel="noopener">ficha oficial ↗</a>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* dados.json manda; o embutido e so a reserva */
+(async () => {
+  try {
+    const r = await fetch('dados.json', { cache: 'no-store' });
+    if (r.ok) {
+      const j = await r.json();
+      if (j && Array.isArray(j.vereadores) && j.vereadores.length) DADOS = j;
+    }
+  } catch (e) { /* aberto do disco, sem servidor: fica o embutido */ }
+  if (!DADOS) {
+    document.body.insertAdjacentHTML('afterbegin',
+      '<p style="padding:20px">Não foi possível carregar os dados.</p>');
+    return;
+  }
+  desenharTudo();
+})();
+
+</script>
+</body>
+</html>

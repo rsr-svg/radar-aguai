@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""
+Radar Aguai - camada de derivacao.
+
+Le dados_brutos.json (o que o coletor trouxe da Camara, sem interpretacao)
+e escreve dados.json (o que o site consome).
+
+Nada aqui inventa dado: tudo e calculado a partir do bruto. Se uma regra
+mudar, apague dados.json e rode de novo - o bruto fica intacto.
+
+Uso:  python3 derivar.py [dados_brutos.json] [dados.json]
+"""
+
+import json
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from datetime import date
+
+# ---------------------------------------------------------------- 1. classificacao
+
+# O tipo oficial faz quase todo o trabalho. Esta tabela e o criterio
+# completo do site - ela e publicada junto, de proposito.
+BALDES = {
+    "INDICACAO": "pedido",
+    "REQUERIMENTO": "cobranca",
+    "MOCAO": "homenagem",
+    "PROJETO DE LEI": "lei",
+    "PROJETO DE LEI ORDINARIA": "lei",
+    "PROJETO DE LEI COMPLEMENTAR": "lei",
+    "PROJETO SUBSTITUTIVO": "lei",
+    "PROP. EMENDA A L.O.M.": "lei",
+    "PROJETO DE RESOLUCAO": "interna",
+    "PROJETO DE DECRETO LEGISLATIVO": "interna",
+    "EMENDA": "emenda",
+    "SUBEMENDA": "emenda",
+    "VETO": "executivo",
+}
+
+ROTULO_BALDE = {
+    "pedido": "Pedidos ao Executivo",
+    "cobranca": "Perguntas e cobrancas",
+    "homenagem": "Homenagens",
+    "lei": "Propostas de lei",
+    "interna": "Regras internas e honrarias",
+    "emenda": "Alteracoes de propostas",
+    "executivo": "Vetos do Executivo",
+    "outro": "Outros",
+}
+
+# ---------------------------------------------------------------- 2. temas
+
+TEMAS = [
+    ("transito", ["sinalizacao", "placa", "pare", "lombada", "redutor de velocidade",
+                  "faixa de pedestre", "mao unica", "transito", "semaforo", "rotatoria",
+                  "pintura de solo", "viaria", "estacionamento"]),
+    ("drenagem", ["bueiro", "drenagem", "aguas pluviais", "galeria", "alagamento",
+                  "enchente", "boca de lobo"]),
+    ("limpeza", ["limpeza", "rocagem", "mato alto", "entulho", "poda", "capina",
+                 "varricao", "descartados"]),
+    ("asfalto", ["asfalto", "buraco", "recape", "pavimentacao", "calcada", "guia e sarjeta"]),
+    ("iluminacao", ["iluminacao", "lampada", "poste", "luminaria"]),
+    ("lazer", ["praca", "parque", "quadra", "academia ao ar livre", "playground",
+               "esporte", "basquetebol", "campo de futebol"]),
+    ("mobilidade", ["onibus", "ponto de parada", "transporte", "acessibilidade",
+                    "rampa", "circular"]),
+    ("saude", ["saude", "ubs", "posto de saude", "farmacia", "laboratorio",
+               "clinica", "hospital"]),
+    ("educacao", ["escola", "creche", "cemeia", "educacao", "aluno", "educacional"]),
+    ("ambiente", ["arvore", "floresta", "area verde", "ambiental", "lixao", "reciclagem"]),
+]
+
+ROTULO_TEMA = {
+    "transito": "Transito e sinalizacao",
+    "drenagem": "Drenagem e agua de chuva",
+    "limpeza": "Limpeza e poda",
+    "asfalto": "Asfalto e calcada",
+    "iluminacao": "Iluminacao publica",
+    "lazer": "Pracas, esporte e lazer",
+    "mobilidade": "Transporte e acessibilidade",
+    "saude": "Saude",
+    "educacao": "Educacao",
+    "ambiente": "Meio ambiente",
+    "outro": "Outros assuntos",
+}
+
+# ---------------------------------------------------------------- 3. lugar
+
+TIPOS_VIA = (r"(?:Ruas|Rua|R\.|Avenidas|Avenida|Av\.|Travessas|Travessa|Pracas|Praças|"
+             r"Praca|Praça|Alamedas|Alameda|Estrada Vicinal|Estradas|Estrada|Rodovias|Rodovia)")
+PREFIXOS_BAIRRO = r"(?:Jardim|Jd\.?|Vila|Vl\.?|Parque|Pq\.?|N[úu]cleo|Conjunto|Ch[áa]cara|Distrito|Residencial)"
+
+PALAVRA = r"[A-ZÀ-Úa-zà-ú0-9][\wÀ-ÿ'’\.-]*"
+LIGACAO = r"(?:d[aeo]s?|e|da|de|do)"
+
+RE_VIA = re.compile(
+    rf"\b({TIPOS_VIA})\s+((?:{PALAVRA})(?:\s+(?:{LIGACAO}|[A-ZÀ-Ú0-9]{PALAVRA}))*)"
+)
+RE_BAIRRO = re.compile(
+    rf"\b({PREFIXOS_BAIRRO}\s+(?:{PALAVRA})(?:\s+(?:{LIGACAO}|[A-ZÀ-Ú0-9]{PALAVRA}))*)"
+)
+
+# Pontos de referencia que aparecem sem rua nenhuma. Sem esta lista, esses
+# pedidos sumiriam do mapa. Cresce conforme o parser roda em mais ementas.
+REFERENCIAS = [
+    "Parque Interlagos", "Igreja Matriz", "Mina do Curtume", "Farmacia Municipal",
+    "CEMEIA", "Laboratorio Clinico Municipal", "Memorial 9 de Julho",
+    "Jardim Rosas I", "Jardim Rosas II", "Represa Municipal", "Pacos Municipal",
+]
+
+ABREVIATURAS = {
+    "r.": "rua", "av.": "avenida", "jd.": "jardim", "jd": "jardim",
+    "pq.": "parque", "pq": "parque", "vl.": "vila", "vl": "vila",
+}
+
+# Palavras que nunca sao nome de via, mas aparecem logo depois do tipo
+LIXO_VIA = {"municipal", "municipais", "vicinal", "publica", "publicas"}
+
+SINGULAR = {
+    "ruas": "Rua", "rua": "Rua", "r.": "Rua",
+    "avenidas": "Avenida", "avenida": "Avenida", "av.": "Avenida",
+    "travessas": "Travessa", "travessa": "Travessa",
+    "pracas": "Praca", "praca": "Praca",
+    "alamedas": "Alameda", "alameda": "Alameda",
+    "estradas": "Estrada", "estrada": "Estrada", "estrada vicinal": "Estrada Vicinal",
+    "rodovias": "Rodovia", "rodovia": "Rodovia",
+}
+
+
+def sem_acento(texto):
+    return "".join(
+        c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c)
+    )
+
+
+def normalizar(texto):
+    """Chave de agrupamento: sem acento, minusculo, abreviatura expandida."""
+    t = sem_acento(texto).lower().strip(" .,;:-\u201c\u201d\"'")
+    partes = []
+    for p in t.split():
+        partes.append(ABREVIATURAS.get(p, p))
+    return " ".join(partes)
+
+
+def limpar_nome(bruto):
+    """Corta o nome da via onde a frase claramente deixou de ser o nome."""
+    t = re.split(r"\s+(?:com|no|na|nas|nos|proximo|próximo|pr[oó]ximidades|visando|"
+                 r"onde|que|para|entre|altura)\b", bruto, maxsplit=1)[0]
+    t = t.strip(" .,;:-\u201c\u201d\"'()")
+    return t
+
+
+def extrair_lugares(ementa):
+    """Devolve (vias, bairros, referencias) encontrados na ementa."""
+    vias, bairros, refs = [], [], []
+
+    for m in RE_VIA.finditer(ementa):
+        tipo, nome = m.group(1), limpar_nome(m.group(2))
+        if not nome or normalizar(nome) in LIXO_VIA:
+            continue
+        plural = normalizar(tipo).endswith("s") and normalizar(tipo) != "praca"
+        tipo_cheio = SINGULAR.get(normalizar(tipo), tipo)
+        # "no cruzamento das Ruas X e Y" sao duas vias, nao uma
+        nomes = [n.strip() for n in re.split(r"\s+e\s+", nome)] if plural else [nome]
+        for n in nomes:
+            if n and normalizar(n) not in LIXO_VIA:
+                vias.append(f"{tipo_cheio} {n}")
+
+    for m in RE_BAIRRO.finditer(ementa):
+        nome = limpar_nome(m.group(1))
+        if nome:
+            bairros.append(nome)
+
+    alvo = normalizar(ementa)
+    for ref in REFERENCIAS:
+        if normalizar(ref) in alvo:
+            refs.append(ref)
+
+    # um bairro citado tambem como referencia nao conta duas vezes
+    refs = [r for r in refs if normalizar(r) not in {normalizar(b) for b in bairros}]
+
+    return dedup(vias), dedup(bairros), dedup(refs)
+
+
+def dedup(itens):
+    vistos, saida = set(), []
+    for i in itens:
+        k = normalizar(i)
+        if k and k not in vistos:
+            vistos.add(k)
+            saida.append(i)
+    return saida
+
+
+def classificar_tema(ementa):
+    alvo = normalizar(ementa)
+    for chave, palavras in TEMAS:
+        if any(p in alvo for p in palavras):
+            return chave
+    return "outro"
+
+
+RE_REITERA = re.compile(r"^\s*reitera\s+indicac", re.IGNORECASE)
+
+
+def e_reiteracao(ementa):
+    return bool(RE_REITERA.match(sem_acento(ementa)))
+
+
+# ---------------------------------------------------------------- 4. pipeline
+
+
+def derivar(bruto):
+    vereadores = {v["id"]: dict(v) for v in bruto["vereadores"]}
+    for v in vereadores.values():
+        v.update(presencas=0, sessoes_possiveis=0, ausencias=[],
+                 propostas=defaultdict(int), total_propostas=0,
+                 reiteracoes=0, bairros=defaultdict(int))
+
+    # --- presenca -------------------------------------------------
+    sessoes = []
+    for s in bruto["sessoes"]:
+        presentes = set(s.get("presentes") or [])
+        registrada = len(presentes) > 0
+        s = dict(s, registrada=registrada, presentes=sorted(presentes))
+        s["ausentes"] = sorted(set(vereadores) - presentes) if registrada else []
+        sessoes.append(s)
+        if not registrada:
+            continue
+        for vid, v in vereadores.items():
+            v["sessoes_possiveis"] += 1
+            if vid in presentes:
+                v["presencas"] += 1
+            else:
+                v["ausencias"].append({"sessao_id": s["id"], "data": s["data"],
+                                       "numero": s.get("numero")})
+
+    # --- materias -------------------------------------------------
+    materias = []
+    temas = defaultdict(int)
+    bairros = defaultdict(int)
+    vias = defaultdict(lambda: {"nome": "", "pedidos": 0, "temas": defaultdict(int)})
+
+    for m in bruto["materias"]:
+        balde = BALDES.get(m["tipo"], "outro")
+        v_list, b_list, r_list = extrair_lugares(m["ementa"])
+        tema = classificar_tema(m["ementa"]) if balde == "pedido" else None
+        reitera = e_reiteracao(m["ementa"])
+        tem_lugar = bool(v_list or b_list or r_list)
+
+        item = dict(
+            m,
+            balde=balde,
+            balde_rotulo=ROTULO_BALDE[balde],
+            tema=tema,
+            tema_rotulo=ROTULO_TEMA.get(tema) if tema else None,
+            vias=v_list,
+            bairros=b_list,
+            referencias=r_list,
+            tem_lugar=tem_lugar,
+            reiteracao=reitera,
+            url=f"https://aguai.sp.leg.br/Docs/materias/{m['id']}",
+            pdf=f"https://aguai.sp.leg.br/_SISCAM/?arq={m['id']}."
+                f"{m['tipo'].lower().replace(' ', '')}.{m['ano']}.{m['numero']}.pdf",
+        )
+        materias.append(item)
+
+        autor = vereadores.get(m.get("autor_id"))
+        if autor:
+            autor["propostas"][balde] += 1
+            autor["total_propostas"] += 1
+            if reitera:
+                autor["reiteracoes"] += 1
+            for b in b_list:
+                autor["bairros"][normalizar(b)] += 1
+
+        if balde == "pedido":
+            if tema:
+                temas[tema] += 1
+            for b in b_list:
+                bairros[normalizar(b)] += 1
+            for via in v_list:
+                k = normalizar(via)
+                vias[k]["nome"] = vias[k]["nome"] or via
+                vias[k]["pedidos"] += 1
+                if tema:
+                    vias[k]["temas"][tema] += 1
+
+    # --- reincidencia ---------------------------------------------
+    cadeias = defaultdict(lambda: {"local": "", "tema": None, "materias": []})
+    for m in materias:
+        if m["balde"] != "pedido":
+            continue
+        local = (m["vias"] + m["referencias"] + m["bairros"] or [None])[0]
+        if not local:
+            continue
+        chave = (normalizar(local), m["tema"])
+        c = cadeias[chave]
+        c["local"] = c["local"] or local
+        c["tema"] = m["tema"]
+        c["materias"].append({
+            "id": m["id"], "numero": m["numero"], "ano": m["ano"],
+            "ementa": m["ementa"], "autor_id": m.get("autor_id"),
+            "declarada": m["reiteracao"], "url": m["url"],
+        })
+
+    reincidencias = []
+    for (chave, _tema), c in cadeias.items():
+        declaradas = sum(1 for x in c["materias"] if x["declarada"])
+        if len(c["materias"]) < 2 and declaradas == 0:
+            continue
+        reincidencias.append({
+            "local": c["local"],
+            "tema": c["tema"],
+            "tema_rotulo": ROTULO_TEMA.get(c["tema"], "Outros assuntos"),
+            "vezes": len(c["materias"]),
+            "declaradas": declaradas,
+            "tipo_prova": "declarada" if declaradas else "indicio",
+            # O vereador declarou que esta reiterando, mas o pedido original
+            # nao esta na base coletada. Nao inventamos a contagem: avisamos.
+            "origem_fora_da_base": bool(declaradas) and len(c["materias"]) == declaradas,
+            "materias": sorted(c["materias"], key=lambda x: (x["ano"], x["numero"])),
+        })
+    reincidencias.sort(key=lambda r: (-r["declaradas"], -r["vezes"]))
+
+    # --- votacoes -------------------------------------------------
+    votos = bruto.get("votacoes", [])
+    unanimes = sum(1 for v in votos if v["nao"] == 0)
+
+    # --- fechamento dos vereadores --------------------------------
+    saida_vereadores = []
+    for vid, v in sorted(vereadores.items(), key=lambda kv: kv[1]["nome"]):
+        poss = v["sessoes_possiveis"]
+        saida_vereadores.append({
+            "id": vid,
+            "nome": v["nome"],
+            "partido": v.get("partido"),
+            "url": f"https://aguai.sp.leg.br/Vereadores/vereador.php?id={vid}",
+            "presencas": v["presencas"],
+            "sessoes": poss,
+            "presenca_pct": round(100 * v["presencas"] / poss) if poss else None,
+            "ausencias": v["ausencias"],
+            "propostas": dict(v["propostas"]),
+            "total_propostas": v["total_propostas"],
+            "reiteracoes": v["reiteracoes"],
+            "bairros_top": sorted(v["bairros"].items(), key=lambda kv: -kv[1])[:3],
+        })
+
+    por_balde = defaultdict(int)
+    for m in materias:
+        por_balde[m["balde"]] += 1
+
+    com_lugar = sum(1 for m in materias if m["balde"] == "pedido" and m["tem_lugar"])
+    pedidos = por_balde.get("pedido", 0)
+
+    return {
+        "meta": {
+            "cidade": "Aguai", "uf": "SP",
+            "camara": "Camara Municipal de Aguai",
+            "fonte": bruto["fonte"],
+            "coletado_em": bruto["coletado_em"],
+            "derivado_em": date.today().isoformat(),
+            "amostra": bool(bruto.get("amostra", False)),
+            "aviso": bruto.get("_nota", ""),
+            "vereadores": len(saida_vereadores),
+            "sem_voto_nominal": True,
+        },
+        "vereadores": saida_vereadores,
+        "sessoes": sorted(sessoes, key=lambda s: s["data"], reverse=True),
+        "materias": sorted(materias, key=lambda m: (m["ano"], m["numero"]), reverse=True),
+        "reincidencias": reincidencias,
+        "agregados": {
+            "por_balde": [
+                {"balde": k, "rotulo": ROTULO_BALDE[k], "total": n}
+                for k, n in sorted(por_balde.items(), key=lambda kv: -kv[1])
+            ],
+            "temas": [
+                {"tema": k, "rotulo": ROTULO_TEMA[k], "total": n}
+                for k, n in sorted(temas.items(), key=lambda kv: -kv[1])
+            ],
+            "bairros": [
+                {"bairro": k, "total": n}
+                for k, n in sorted(bairros.items(), key=lambda kv: -kv[1])
+            ],
+            "vias": [
+                {"via": v["nome"], "pedidos": v["pedidos"]}
+                for v in sorted(vias.values(), key=lambda v: -v["pedidos"])
+            ],
+            "pedidos_com_lugar": com_lugar,
+            "pedidos_total": pedidos,
+            "taxa_extracao": round(100 * com_lugar / pedidos) if pedidos else None,
+            "votacoes": len(votos),
+            "votacoes_unanimes": unanimes,
+            "sessoes_sem_registro": sum(1 for s in sessoes if not s["registrada"]),
+        },
+    }
+
+
+def main():
+    entrada = sys.argv[1] if len(sys.argv) > 1 else "dados_brutos.json"
+    saida = sys.argv[2] if len(sys.argv) > 2 else "dados.json"
+    with open(entrada, encoding="utf-8") as f:
+        bruto = json.load(f)
+    resultado = derivar(bruto)
+    with open(saida, "w", encoding="utf-8") as f:
+        json.dump(resultado, f, ensure_ascii=False, indent=1)
+
+    ag = resultado["agregados"]
+    print(f"vereadores            {len(resultado['vereadores'])}")
+    print(f"sessoes               {len(resultado['sessoes'])}")
+    print(f"materias              {len(resultado['materias'])}")
+    print(f"pedidos com lugar     {ag['pedidos_com_lugar']}/{ag['pedidos_total']} "
+          f"({ag['taxa_extracao']}%)")
+    print(f"vias distintas        {len(ag['vias'])}")
+    print(f"bairros distintos     {len(ag['bairros'])}")
+    print(f"reincidencias         {len(resultado['reincidencias'])}")
+    print(f"votacoes unanimes     {ag['votacoes_unanimes']}/{ag['votacoes']}")
+    print(f"-> {saida}")
+
+
+if __name__ == "__main__":
+    main()

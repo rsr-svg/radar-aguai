@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar da Câmara de Aguaí</title>
+<meta name="description" content="O que cada vereador de Aguaí-SP fez desde a posse. Dados do site da própria Câmara, atualizados toda sexta-feira.">
+<style>
+:root{
+  --papel:#faf8f4; --tinta:#16140f; --tinta2:#5d5950; --linha:#ddd7cb;
+  --cartao:#fffdf9; --acento:#0f6460; --acento-fraco:#e3efed;
+  --alerta:#8a4b10; --alerta-fraco:#f6ebdd;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){
+  :root{--papel:#15140f;--tinta:#f3f0e8;--tinta2:#a8a296;--linha:#322f27;
+        --cartao:#1d1b15;--acento:#5ec4ba;--acento-fraco:#17302e;
+        --alerta:#e0a46a;--alerta-fraco:#2e2317;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);
+     font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.faixa{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.4vw,2rem);letter-spacing:-.01em}
+h3{font-size:1.05rem}
+.rotulo{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--acento);font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* topo */
+header{border-bottom:1px solid var(--linha);padding:56px 0 0}
+header p.lede{font-size:1.1rem;color:var(--tinta2);max-width:46ch;margin:14px 0 0}
+.aviso{margin:26px 0 0;padding:12px 16px;border-left:3px solid var(--alerta);
+       background:var(--alerta-fraco);font-size:.9rem;border-radius:0 6px 6px 0}
+.placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+        gap:1px;background:var(--linha);border:1px solid var(--linha);
+        border-bottom:0;margin-top:36px}
+.placar div{background:var(--papel);padding:16px}
+.placar b{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:600;
+          letter-spacing:-.03em}
+.placar span{font-size:.78rem;color:var(--tinta2);display:block;margin-top:2px}
+
+section{padding:56px 0;border-bottom:1px solid var(--linha)}
+section>.faixa>h2{margin-top:6px}
+.sub{color:var(--tinta2);margin:10px 0 26px;max-width:62ch}
+
+/* busca */
+#busca{width:100%;padding:14px 16px;font-size:1rem;font-family:inherit;
+       border:1px solid var(--linha);border-radius:8px;background:var(--cartao);
+       color:var(--tinta)}
+#busca:focus{outline:2px solid var(--acento);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);
+      border-radius:999px;padding:5px 13px;font-size:.84rem;cursor:pointer;
+      font-family:inherit}
+.chip:hover{border-color:var(--acento);color:var(--acento)}
+.chip[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:var(--papel)}
+
+/* listas */
+ul.limpa{list-style:none;padding:0;margin:0}
+.item{border-bottom:1px solid var(--linha);padding:16px 0}
+.item:last-child{border-bottom:0}
+.item p{margin:0 0 8px}
+.meta{font-size:.8rem;color:var(--tinta2);display:flex;flex-wrap:wrap;
+      gap:6px 12px;align-items:center}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
+     text-transform:uppercase;background:var(--acento-fraco);color:var(--acento);
+     padding:2px 8px;border-radius:4px;font-weight:600}
+.tag.ind{background:var(--alerta-fraco);color:var(--alerta)}
+.vazio{color:var(--tinta2);font-style:italic;padding:22px 0}
+
+/* cards */
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cartao{border:1px solid var(--linha);border-radius:10px;background:var(--cartao);
+        padding:18px}
+.cartao h3{margin-bottom:2px}
+.cartao .papel{font-size:.78rem;color:var(--tinta2)}
+
+/* reincidencia */
+.reinc{border:1px solid var(--linha);border-radius:10px;background:var(--cartao);
+       padding:16px 18px;margin-bottom:10px}
+.reinc summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:baseline}
+.reinc summary::-webkit-details-marker{display:none}
+.reinc .local{font-family:var(--serif);font-size:1.12rem;font-weight:600;flex:1}
+.reinc .corpo{margin-top:14px;padding-top:12px;border-top:1px solid var(--linha);
+              font-size:.92rem}
+
+/* barras */
+.barra{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+       padding:9px 0;border-bottom:1px solid var(--linha)}
+.barra:last-child{border-bottom:0}
+.trilho{height:7px;background:var(--linha);border-radius:4px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--acento)}
+.barra .nome{font-size:.9rem;margin-bottom:5px;display:flex;
+             justify-content:space-between;gap:10px}
+
+/* vereador */
+.ver{border:1px solid var(--linha);border-radius:10px;background:var(--cartao);padding:18px}
+.ver .pres{display:flex;align-items:center;gap:12px;margin:14px 0}
+.ver .anel{width:46px;height:46px;flex:none;border-radius:50%;display:grid;
+           place-items:center;font-family:var(--mono);font-size:.78rem;font-weight:600}
+.ver dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:12px 0 0;
+        font-size:.86rem}
+.ver dt{color:var(--tinta2)}
+.ver dd{margin:0;font-family:var(--mono);font-weight:600}
+.falta{font-size:.78rem;color:var(--alerta);margin-top:10px}
+
+.transp{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.transp h3{font-family:var(--sans);font-size:.92rem;margin-bottom:5px}
+.transp p{margin:0;font-size:.88rem;color:var(--tinta2)}
+footer{padding:40px 0 70px;font-size:.85rem;color:var(--tinta2)}
+footer a{color:var(--acento)}
+.fonte{font-size:.78rem;color:var(--tinta2);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="faixa">
+    <span class="rotulo">Aguaí · São Paulo</span>
+    <h1>O que a Câmara<br>de Aguaí fez</h1>
+    <p class="lede">Presença, pedidos e propostas dos 13 vereadores, lidos direto do
+       site da própria Câmara. Atualizado toda sexta-feira.</p>
+    <div class="aviso" id="aviso"></div>
+    <div class="placar" id="placar"></div>
+  </div>
+</header>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Comece por aqui</span>
+    <h2>O que pediram pelo seu bairro?</h2>
+    <p class="sub">Digite o bairro ou a rua. Sem nada digitado, você vê a cidade inteira.</p>
+    <input id="busca" type="search" placeholder="Ex.: Vila Bom Gosto, Rua Major Braga…"
+           autocomplete="off" aria-label="Buscar por bairro ou rua">
+    <div class="chips" id="chips"></div>
+    <ul class="limpa" id="resultados"></ul>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Só aqui</span>
+    <h2>Cobrado de novo</h2>
+    <p class="sub">Quando um vereador escreve “Reitera indicação que solicitou…”, ele
+       está dizendo que o problema continua lá. Isso é reincidência declarada, não
+       suposição nossa. Abaixo, cada caso com o texto original.</p>
+    <div id="reincidencias"></div>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">O trabalho da Câmara</span>
+    <h2>Homenagem ou trabalho?</h2>
+    <p class="sub">Cada proposta cai num grupo pelo tipo oficial que a própria Câmara
+       deu a ela. A regra é a mesma para todos e está publicada no código.</p>
+    <div id="baldes"></div>
+    <h3 style="margin-top:34px">Assuntos mais pedidos</h3>
+    <div id="temas" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Um por um</span>
+    <h2>Os 13 vereadores</h2>
+    <p class="sub" id="sub-vereadores"></p>
+    <div class="chips" id="ordenar"></div>
+    <div class="grade" id="vereadores" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">
+    <span class="rotulo">Transparência</span>
+    <h2>De onde vêm os números</h2>
+    <p class="sub">Tudo sai do site da Câmara Municipal de Aguaí. Nada é digitado à mão.</p>
+    <div class="transp">
+      <div><h3>Presença</h3><p>Conta quem aparece na lista de presença de cada sessão.
+        Sessões sem lista registrada ficam fora da conta.</p></div>
+      <div><h3>Falta justificada</h3><p>A Câmara não publica o motivo da ausência.
+        Por isso o site mostra só presença e ausência, sem julgar o motivo.</p></div>
+      <div><h3>Voto</h3><p>A Câmara publica o placar (“12 x 0”), mas não diz quem votou
+        como. Por isso não há coluna de voto individual aqui.</p></div>
+      <div><h3>Pedido não é obra feita</h3><p>Um pedido é só um pedido. O site da Câmara
+        não informa se a Prefeitura atendeu.</p></div>
+      <div><h3>Rua e bairro</h3><p>Extraídos do texto da ementa por regra automática.
+        A taxa de acerto é publicada abaixo e o texto original está sempre à vista.</p></div>
+      <div><h3>Achou um erro?</h3><p>Abra o link da matéria e compare com o registro
+        oficial. Correções são publicadas com data.</p></div>
+    </div>
+    <p class="fonte" id="fonte"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="faixa">
+    <p>Projeto independente de fiscalização cidadã. Sem vínculo com a Câmara Municipal
+       de Aguaí, com a Prefeitura ou com qualquer partido.</p>
+    <p>Fonte de todos os dados: <a href="https://aguai.sp.leg.br/">aguai.sp.leg.br</a> ·
+       <a href="dados.json">baixar os dados (JSON)</a></p>
+  </div>
+</footer>
+
+<script>
+/* Radar da Camara de Aguai - desenho da pagina.
+
+   Os dados vem de dados.json quando ele esta la (e o caso no site publicado),
+   e da copia embutida como reserva, para a pagina funcionar aberta direto do
+   disco. Assim a atualizacao semanal reescreve so dados.json, um arquivo
+   pequeno, em vez de regerar a pagina inteira. */
+
+const EMBUTIDO = /*__DADOS__*/ null;
+let DADOS = EMBUTIDO;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chave = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const dataBR = iso => iso ? String(iso).slice(0,10).split('-').reverse().join('/') : '';
+
+let porId = {};
+const nome = id => porId[id] ? porId[id].nome : 'Autoria nao identificada';
+
+function desenharTudo() {
+  porId = {};
+  (DADOS.vereadores || []).forEach(v => porId[v.id] = v);
+  const ag = DADOS.agregados, meta = DADOS.meta;
+
+  /* ---------- topo ---------- */
+  $('#aviso').innerHTML = meta.amostra
+    ? '<b>Versão de amostra.</b> Esta página roda sobre uma coleta parcial feita em '
+      + dataBR(meta.coletado_em) + ', usada para validar o método. A coleta completa '
+      + 'entra na primeira execução automática.'
+    : 'Dados coletados em ' + dataBR(meta.coletado_em)
+      + '. Próxima atualização na sexta-feira.';
+
+  const pedidos = ag.por_balde.find(b => b.balde === 'pedido');
+  $('#placar').innerHTML = [
+    [DADOS.materias.length, 'propostas na base'],
+    [pedidos ? pedidos.total : 0, 'pedidos aos bairros'],
+    [DADOS.sessoes.length, 'sessões com presença'],
+    [ag.votacoes_unanimes + '/' + ag.votacoes, 'votações unânimes'],
+  ].map(([n, r]) => `<div><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join('');
+
+  $('#fonte').textContent =
+    `Endereço extraído em ${ag.pedidos_com_lugar} de ${ag.pedidos_total} pedidos `
+    + `(${ag.taxa_extracao}%). ${ag.sessoes_sem_registro} sessão(ões) sem lista de `
+    + `presença registrada ficaram fora da conta. Coleta de ${dataBR(meta.coletado_em)}.`;
+
+  /* ---------- busca ---------- */
+  $('#chips').innerHTML = ag.bairros.slice(0, 6).map(b =>
+    `<button class="chip" data-busca="${esc(b.bairro)}">${esc(b.bairro)}</button>`).join('');
+
+  $('#busca').addEventListener('input', e => {
+    document.querySelectorAll('#chips .chip').forEach(c =>
+      c.setAttribute('aria-pressed', 'false'));
+    desenharResultados(e.target.value);
+  });
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const ativo = b.getAttribute('aria-pressed') === 'true';
+    document.querySelectorAll('#chips .chip').forEach(c =>
+      c.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', ativo ? 'false' : 'true');
+    $('#busca').value = ativo ? '' : b.dataset.busca;
+    desenharResultados($('#busca').value);
+  });
+  desenharResultados('');
+
+  /* ---------- reincidência ---------- */
+  $('#reincidencias').innerHTML = DADOS.reincidencias.length
+    ? DADOS.reincidencias.map(r => `
+      <details class="reinc">
+        <summary>
+          <span class="tag ${r.tipo_prova === 'declarada' ? '' : 'ind'}">${
+            r.tipo_prova === 'declarada' ? 'reincidência declarada' : 'indício'}</span>
+          <span class="local">${esc(r.local)}</span>
+          <span class="meta">${esc(r.tema_rotulo)}</span>
+        </summary>
+        <div class="corpo">
+          ${r.origem_fora_da_base ? '<p class="falta">O vereador declarou que está '
+            + 'reiterando, mas o pedido original é anterior à coleta atual e ainda não '
+            + 'está nesta base. A cadeia completa aparece após a coleta integral.</p>' : ''}
+          <ul class="limpa">${r.materias.map(m => `
+            <li class="item">
+              <p>${esc(m.ementa)}</p>
+              <div class="meta">
+                <span>Indicação ${m.numero}/${m.ano}</span>
+                <span>${esc(nome(m.autor_id))}</span>
+                <a href="${esc(m.url)}" target="_blank" rel="noopener">ver na Câmara ↗</a>
+              </div>
+            </li>`).join('')}</ul>
+        </div>
+      </details>`).join('')
+    : '<p class="vazio">Nenhuma reincidência na base atual.</p>';
+
+  /* ---------- baldes e temas ---------- */
+  barras('#baldes', ag.por_balde, i => i.rotulo, i => i.total, DADOS.materias.length);
+  const totalTemas = ag.temas.reduce((s, t) => s + t.total, 0);
+  barras('#temas', ag.temas, i => i.rotulo, i => i.total, totalTemas);
+
+  /* ---------- vereadores ---------- */
+  const comLista = DADOS.sessoes.filter(s => s.registrada).length;
+  $('#sub-vereadores').textContent =
+    `Presença calculada sobre ${comLista} sessões com lista de presença publicada. `
+    + `A Câmara não divulga o voto individual, então não há coluna de voto.`;
+
+  $('#ordenar').innerHTML = ORDENS.map(([k, r]) =>
+    `<button class="chip" data-ordem="${k}" aria-pressed="${k === 'nome'}">${esc(r)}</button>`
+  ).join('');
+  $('#ordenar').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    ordemAtual = b.dataset.ordem;
+    document.querySelectorAll('#ordenar .chip').forEach(c =>
+      c.setAttribute('aria-pressed', String(c.dataset.ordem === ordemAtual)));
+    desenharVereadores();
+  });
+  desenharVereadores();
+}
+
+function pedidosDe(termo) {
+  const t = chave(termo).trim();
+  return DADOS.materias.filter(m => {
+    if (m.balde !== 'pedido') return false;
+    if (!t) return true;
+    return chave([m.ementa, ...(m.vias||[]), ...(m.bairros||[]),
+                  ...(m.referencias||[])].join(' ')).includes(t);
+  });
+}
+
+function desenharResultados(termo) {
+  const lista = pedidosDe(termo);
+  const el = $('#resultados');
+  if (!lista.length) {
+    el.innerHTML = '<li class="vazio">Nenhum pedido encontrado para esse lugar '
+                 + 'na base atual.</li>';
+    return;
+  }
+  el.innerHTML = lista.map(m => `
+    <li class="item">
+      <p>${esc(m.ementa)}</p>
+      <div class="meta">
+        ${m.tema_rotulo ? `<span class="tag">${esc(m.tema_rotulo)}</span>` : ''}
+        ${m.reiteracao ? '<span class="tag ind">reiterada</span>' : ''}
+        <span>Indicação ${m.numero}/${m.ano}</span>
+        <span>${esc(nome(m.autor_id))}</span>
+        <a href="${esc(m.url)}" target="_blank" rel="noopener">ver na Câmara ↗</a>
+      </div>
+    </li>`).join('');
+}
+
+function barras(alvo, itens, rotulo, valor, total) {
+  $(alvo).innerHTML = itens.map(i => {
+    const v = valor(i), pct = total ? Math.round(100 * v / total) : 0;
+    return `<div class="barra">
+      <div>
+        <div class="nome"><span>${esc(rotulo(i))}</span><span class="num">${v}</span></div>
+        <div class="trilho"><i style="width:${pct}%"></i></div>
+      </div>
+      <span class="num" style="font-size:.78rem;color:var(--tinta2)">${pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+const ORDENS = [
+  ['nome', 'Nome (A–Z)', (a, b) => a.nome.localeCompare(b.nome, 'pt')],
+  ['faltou', 'Quem mais faltou', (a, b) => (a.presenca_pct ?? 100) - (b.presenca_pct ?? 100)],
+  ['propostas', 'Mais propostas', (a, b) => b.total_propostas - a.total_propostas],
+  ['reitera', 'Mais reiterações', (a, b) => b.reiteracoes - a.reiteracoes],
+];
+let ordemAtual = 'nome';
+
+function desenharVereadores() {
+  const cmp = ORDENS.find(o => o[0] === ordemAtual)[2];
+  $('#vereadores').innerHTML = [...DADOS.vereadores].sort(cmp).map(v => {
+    const pct = v.presenca_pct ?? 0;
+    const cor = pct >= 95 ? 'var(--acento)' : pct >= 85 ? 'var(--alerta)' : '#b5452f';
+    const p = v.propostas || {};
+    const linhas = [
+      ['Pedidos aos bairros', p.pedido || 0],
+      ['Propostas de lei', p.lei || 0],
+      ['Homenagens', p.homenagem || 0],
+      ['Cobranças', p.cobranca || 0],
+      ['Reiterações', v.reiteracoes || 0],
+    ];
+    return `<article class="ver">
+      <h3>${esc(v.nome)}</h3>
+      <div class="papel">${v.partido ? esc(v.partido)
+        : 'partido não publicado na lista'}</div>
+      <div class="pres">
+        <div class="anel" style="border:3px solid ${cor};color:${cor}">${pct}%</div>
+        <div style="font-size:.86rem">esteve em <b class="num">${v.presencas}</b>
+          de <b class="num">${v.sessoes}</b> sessões</div>
+      </div>
+      <dl>${linhas.map(([r, n]) =>
+        `<dt>${esc(r)}</dt><dd class="num">${n}</dd>`).join('')}</dl>
+      ${v.ausencias.length ? `<div class="falta">Faltou em ${
+        v.ausencias.map(a => dataBR(a.data)).join(', ')}</div>` : ''}
+      <div class="meta" style="margin-top:12px">
+        <a href="${esc(v.url)}" target="_blank" rel="noopener">ficha oficial ↗</a>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* dados.json manda; o embutido e so a reserva */
+(async () => {
+  try {
+    const r = await fetch('dados.json', { cache: 'no-store' });
+    if (r.ok) {
+      const j = await r.json();
+      if (j && Array.isArray(j.vereadores) && j.vereadores.length) DADOS = j;
+    }
+  } catch (e) { /* aberto do disco, sem servidor: fica o embutido */ }
+  if (!DADOS) {
+    document.body.insertAdjacentHTML('afterbegin',
+      '<p style="padding:20px">Não foi possível carregar os dados.</p>');
+    return;
+  }
+  desenharTudo();
+})();
+
+</script>
+</body>
+</html>

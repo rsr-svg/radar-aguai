@@ -1,0 +1,593 @@
+{
+ "_nota": "Amostra real coletada do site da Camara Municipal de Aguai em 27/12/2026. Nao e a base completa: serve para o site funcionar e para validar o pipeline. Rode coletor.py para a base inteira.",
+ "coletado_em": "2026-12-27",
+ "fonte": "https://aguai.sp.leg.br/",
+ "vereadores": [
+  {
+   "id": 119,
+   "nome": "Juan Landiva Espogino",
+   "partido": null
+  },
+  {
+   "id": 124,
+   "nome": "Edmundo Marti Gonzalez Junior",
+   "partido": null
+  },
+  {
+   "id": 126,
+   "nome": "Clayton Paulo Ribeiro",
+   "partido": null
+  },
+  {
+   "id": 127,
+   "nome": "Henrique Nascimento Pozer",
+   "partido": null
+  },
+  {
+   "id": 131,
+   "nome": "Fernando Henrique Maschio Junqueira",
+   "partido": null
+  },
+  {
+   "id": 134,
+   "nome": "Valter Juscelino de Barros",
+   "partido": null
+  },
+  {
+   "id": 135,
+   "nome": "Rafael Garcia Campos",
+   "partido": null
+  },
+  {
+   "id": 136,
+   "nome": "Diego Buson Souza Oliveira",
+   "partido": null
+  },
+  {
+   "id": 137,
+   "nome": "Henrique de Camargo Settanni",
+   "partido": null
+  },
+  {
+   "id": 138,
+   "nome": "Armando Geraldo Gaspar",
+   "partido": null
+  },
+  {
+   "id": 139,
+   "nome": "Edson Gaspar Carvalho",
+   "partido": null
+  },
+  {
+   "id": 140,
+   "nome": "Pedro Aldy Uchoa Biazzo",
+   "partido": null
+  },
+  {
+   "id": 141,
+   "nome": "Enoque Rodrigues da Costa",
+   "partido": null
+  }
+ ],
+ "sessoes": [
+  {
+   "id": 1654,
+   "data": "2026-12-21",
+   "tipo": "Sessao Ordinaria",
+   "numero": 45,
+   "np_declarado": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1648,
+   "data": "2026-11-30",
+   "tipo": "Sessao Ordinaria",
+   "numero": 42,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1643,
+   "data": "2026-11-03",
+   "tipo": "Sessao Ordinaria",
+   "numero": 38,
+   "np_declarado": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1641,
+   "data": "2026-10-19",
+   "tipo": "Sessao Ordinaria",
+   "numero": 36,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1638,
+   "data": "2026-10-05",
+   "tipo": "Sessao Ordinaria",
+   "numero": 34,
+   "np_declarado": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1633,
+   "data": "2026-09-14",
+   "tipo": "Sessao Ordinaria",
+   "numero": 31,
+   "np_declarado": 11,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1629,
+   "data": "2026-08-24",
+   "tipo": "Sessao Ordinaria",
+   "numero": 28,
+   "np_declarado": 11,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1627,
+   "data": "2026-08-10",
+   "tipo": "Sessao Ordinaria",
+   "numero": 26,
+   "np_declarado": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1624,
+   "data": "2026-07-13",
+   "tipo": "Sessao Ordinaria",
+   "numero": 24,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "id": 1587,
+   "data": "2025-12-22",
+   "tipo": "Sessao Ordinaria",
+   "numero": 43,
+   "np_declarado": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  }
+ ],
+ "materias": [
+  {
+   "id": 63285,
+   "tipo": "INDICACAO",
+   "numero": 618,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Solicita a reinstalação de placa de “PARE” e a execução de sinalização horizontal no cruzamento da Rua Francisco Lotufo com a Rua José Rodrigues de Freitas, no bairro Vila Bom Gosto, visando à segurança viária"
+  },
+  {
+   "id": 63293,
+   "tipo": "INDICACAO",
+   "numero": 619,
+   "ano": 2025,
+   "autor_id": 140,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a instalação de espelhos nos banheiros do Complexo Educacional de Ensino Integral de Aguaí (CEMEIA)"
+  },
+  {
+   "id": 63243,
+   "tipo": "INDICACAO",
+   "numero": 601,
+   "ano": 2025,
+   "autor_id": 140,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a instalação de ventiladores na área de espera da Farmácia Municipal, visando ao conforto e ao bem-estar dos usuários"
+  },
+  {
+   "id": 63244,
+   "tipo": "INDICACAO",
+   "numero": 602,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo"
+  },
+  {
+   "id": 63245,
+   "tipo": "INDICACAO",
+   "numero": 603,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar."
+  },
+  {
+   "id": 63246,
+   "tipo": "INDICACAO",
+   "numero": 604,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”."
+  },
+  {
+   "id": 63247,
+   "tipo": "INDICACAO",
+   "numero": 605,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos."
+  },
+  {
+   "id": 63248,
+   "tipo": "INDICACAO",
+   "numero": 606,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)"
+  },
+  {
+   "id": 63249,
+   "tipo": "INDICACAO",
+   "numero": 607,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Senhor Prefeito Municipal a divulgação e a fixação de placas informativas, em todos os pontos de parada do município, contendo os horários e trajetos do transporte urbano gratuito, conforme lista oficial disponibilizada pela Administração"
+  },
+  {
+   "id": 63250,
+   "tipo": "INDICACAO",
+   "numero": 608,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Senhor Prefeito Municipal a realização imediata e periódica da limpeza, desobstrução e manutenção do sistema de drenagem de águas pluviais do município, incluindo bueiros, galerias e demais dispositivos, com prioridade para a região central e, de forma gradativa, para todos os bairros, especialmente aqueles com histórico de alagamentos"
+  },
+  {
+   "id": 63263,
+   "tipo": "INDICACAO",
+   "numero": 609,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a construção de um Mural Memorial da Rota dos Goiases localizado ao lado da Igreja Matriz"
+  },
+  {
+   "id": 63264,
+   "tipo": "INDICACAO",
+   "numero": 610,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a realização de limpeza e manutenção das calçadas da Rua Antônieta Destro, no Jardim Nova América"
+  },
+  {
+   "id": 63277,
+   "tipo": "INDICACAO",
+   "numero": 611,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume"
+  },
+  {
+   "id": 63278,
+   "tipo": "INDICACAO",
+   "numero": 612,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local"
+  },
+  {
+   "id": 63279,
+   "tipo": "INDICACAO",
+   "numero": 613,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão"
+  },
+  {
+   "id": 63280,
+   "tipo": "INDICACAO",
+   "numero": 614,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Sugere ao Poder Executivo Municipal a abertura de espaço para o comércio local, com vistas à instalação e construção de restaurante às margens do Parque Interlagos, na área da represa municipal, com o objetivo de fomentar o turismo, a economia e a geração de empregos no Município de Aguaí."
+  },
+  {
+   "id": 63281,
+   "tipo": "INDICACAO",
+   "numero": 615,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Solicita criação da Secretaria Municipal de Igualdade Racial e do Conselho Municipal de Promoção da Igualdade Racial"
+  },
+  {
+   "id": 63282,
+   "tipo": "INDICACAO",
+   "numero": 616,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Excelentíssimo Senhor Prefeito Municipal a denominação de logradouro ou prédio público com o nome da Ex-Vereador Elizandra Melo Panchieri"
+  },
+  {
+   "id": 63283,
+   "tipo": "INDICACAO",
+   "numero": 617,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Poder Executivo Municipal a realização de estudos, bem como a construção e implantação de rampas de acessibilidade nas proximidades dos pontos de ônibus do transporte circular localizados nos condomínios Jardim Rosas I e Jardim Rosas II"
+  },
+  {
+   "id": 63200,
+   "tipo": "INDICACAO",
+   "numero": 594,
+   "ano": 2025,
+   "autor_id": 124,
+   "situacao": "Encaminhado",
+   "ementa": "Solicita a instalação cobertura na área externa do Laboratório Clínico Municipal"
+  },
+  {
+   "id": 63184,
+   "tipo": "MOCAO",
+   "numero": 93,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De aplausos - Ao Militar do Corpo de Bombeiros Leandro Augusto, ao gestor pedagógico Renato Ribeiro e à equipe da Fundación MAPFRE, pela viabilização do projeto educativo “Na Pista Certa” no município de Aguaí."
+  },
+  {
+   "id": 63186,
+   "tipo": "MOCAO",
+   "numero": 94,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De aplausos - Ao atleta Marcello Franck pela destacada participação na 1ª Copa de Powerlifting de São José do Rio Preto."
+  },
+  {
+   "id": 63221,
+   "tipo": "MOCAO",
+   "numero": 95,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento do Sr. Luiz Otávio Brandt Valim."
+  },
+  {
+   "id": 63226,
+   "tipo": "MOCAO",
+   "numero": 96,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento da Sra. Irene de Abreu Berger."
+  },
+  {
+   "id": 63228,
+   "tipo": "MOCAO",
+   "numero": 97,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento do Sr. Jorge Komei Nakazono."
+  },
+  {
+   "id": 62945,
+   "tipo": "PROJETO DE RESOLUCAO",
+   "numero": 5,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "Institui, no âmbito municipal, a honraria “Medalha Sargento Agnaldo Mariano dos Santos” e o Diploma de Honra ao Mérito ao militar das Forças Armadas residente ou nascido em Aguaí, e dá outras providências."
+  },
+  {
+   "id": 63222,
+   "tipo": "PROJETO DE LEI ORDINARIA",
+   "numero": 117,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "Autoriza o executivo municipal realizar abertura de crédito adicional especial no valor de R$ 950.000,00."
+  },
+  {
+   "id": 63224,
+   "tipo": "PROJETO DE LEI ORDINARIA",
+   "numero": 118,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "Autoriza o executivo municipal realizar abertura de crédito adicional suplementar no valor de R$ 26.203,22."
+  }
+ ],
+ "votacoes": [
+  {
+   "sessao_id": 1587,
+   "materia_id": 63184,
+   "sim": 12,
+   "nao": 0
+  },
+  {
+   "sessao_id": 1587,
+   "materia_id": 63186,
+   "sim": 12,
+   "nao": 0
+  },
+  {
+   "sessao_id": 1587,
+   "materia_id": 63221,
+   "sim": 12,
+   "nao": 0
+  },
+  {
+   "sessao_id": 1587,
+   "materia_id": 63226,
+   "sim": 12,
+   "nao": 0
+  },
+  {
+   "sessao_id": 1587,
+   "materia_id": 63228,
+   "sim": 12,
+   "nao": 0
+  },
+  {
+   "sessao_id": 1587,
+   "materia_id": 62945,
+   "sim": 12,
+   "nao": 0
+  },
+  {
+   "sessao_id": 1587,
+   "materia_id": 63222,
+   "sim": 13,
+   "nao": 0
+  },
+  {
+   "sessao_id": 1587,
+   "materia_id": 63224,
+   "sim": 12,
+   "nao": 0
+  }
+ ],
+ "amostra": true
+}
