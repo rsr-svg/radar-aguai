@@ -326,7 +326,11 @@ def derivar(bruto):
 
     # --- votacoes -------------------------------------------------
     votos = bruto.get("votacoes", [])
-    unanimes = sum(1 for v in votos if v["nao"] == 0)
+    # So contam as votacoes cujo placar foi realmente lido. Tratar placar
+    # ausente como "nao = 0" transformaria uma falha de leitura em afirmacao
+    # sobre a Camara, que e pior do que nao ter o dado.
+    com_placar = [v for v in votos if v.get("nao") is not None]
+    unanimes = sum(1 for v in com_placar if v["nao"] == 0)
 
     # --- fechamento dos vereadores --------------------------------
     saida_vereadores = []
@@ -391,6 +395,7 @@ def derivar(bruto):
             "pedidos_total": pedidos,
             "taxa_extracao": round(100 * com_lugar / pedidos) if pedidos else None,
             "votacoes": len(votos),
+            "votacoes_com_placar": len(com_placar),
             "votacoes_unanimes": unanimes,
             "sessoes_sem_registro": sum(1 for s in sessoes if not s["registrada"]),
         },

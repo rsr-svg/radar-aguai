@@ -187,7 +187,8 @@ footer a{color:var(--acento)}
       <div><h3>Falta justificada</h3><p>A Câmara não publica o motivo da ausência.
         Por isso o site mostra só presença e ausência, sem julgar o motivo.</p></div>
       <div><h3>Voto</h3><p>A Câmara publica o placar (“12 x 0”), mas não diz quem votou
-        como. Por isso não há coluna de voto individual aqui.</p></div>
+        como. Por isso não há coluna de voto individual aqui.</p>
+        <p id="nota-placar" style="margin-top:6px"></p></div>
       <div><h3>Pedido não é obra feita</h3><p>Um pedido é só um pedido. O site da Câmara
         não informa se a Prefeitura atendeu.</p></div>
       <div><h3>Rua e bairro</h3><p>Extraídos do texto da ementa por regra automática.
@@ -242,12 +243,20 @@ function desenharTudo() {
       + '. Próxima atualização na sexta-feira.';
 
   const pedidos = ag.por_balde.find(b => b.balde === 'pedido');
+  const comPlacar = ag.votacoes_com_placar || 0;
   $('#placar').innerHTML = [
     [DADOS.materias.length, 'propostas na base'],
     [pedidos ? pedidos.total : 0, 'pedidos aos bairros'],
     [DADOS.sessoes.length, 'sessões com presença'],
-    [ag.votacoes_unanimes + '/' + ag.votacoes, 'votações unânimes'],
+    comPlacar
+      ? [ag.votacoes_unanimes + '/' + comPlacar, 'votações unânimes']
+      : [ag.votacoes, 'votações registradas'],
   ].map(([n, r]) => `<div><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join('');
+
+  $('#nota-placar').textContent = comPlacar
+    ? `Placar lido em ${comPlacar} das ${ag.votacoes} votações registradas.`
+    : `Das ${ag.votacoes} votações registradas, o placar ainda não pôde ser lido `
+      + `automaticamente. O site não mostra esse número até conseguir lê-lo.`;
 
   $('#fonte').textContent =
     `Endereço extraído em ${ag.pedidos_com_lugar} de ${ag.pedidos_total} pedidos `

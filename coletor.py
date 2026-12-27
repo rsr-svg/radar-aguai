@@ -100,6 +100,78 @@ class Camara:
         (pasta / nome).write_text(texto, encoding="utf-8")
 
     # -- materias -----------------------------------------------------
+    # Montagem da busca de materias ------------------------------------
+    #
+    # A pagina chama index_frame.php por JavaScript. Os seletores existem,
+    # mas FORA de qualquer <form> (o unico <form> da pagina e a busca do
+    # topo do site), entao nao adianta procurar dentro de um formulario.
+    #
+    # Os nomes dos parametros sao t, autor, num, a, s, p. O tipo e um codigo
+    # numerico lido do proprio <select id="t">. Como nao da para saber de fora
+    # qual combinacao o PHP aceita (com s=n ele devolve 500), tentamos algumas
+    # formas e ficamos com a primeira que traz registros.
+    FORMAS = [
+        {"autor": "n", "num": "", "p": ""},
+        {"autor": "n", "num": ""},
+        {"autor": "n"},
+        {},
+        {"autor": "n", "num": "", "s": "", "p": ""},
+        {"autor": "n", "num": "", "s": "", "p": "", "o": ""},
+    ]
+
+    def tipos_disponiveis(self, doc=None):
+        """Mapa {nome do tipo -> codigo} lido do seletor da propria pagina."""
+        doc = doc if doc is not None else self.pegar("/Docs/materias/")
+        sel = doc.xpath("//select[@id='t'] | //select[@name='t']")
+        if not sel:
+            raise RuntimeError(
+                "nao achei o seletor de tipo (select#t) na pagina de materias")
+        mapa = {}
+        for o in sel[0].xpath(".//option"):
+            texto = " ".join(o.text_content().split())
+            mapa[texto] = o.get("value") if o.get("value") is not None else texto
+        return mapa
+
+    def anos_disponiveis(self, doc=None):
+        doc = doc if doc is not None else self.pegar("/Docs/materias/")
+        sel = doc.xpath("//select[@id='a'] | //select[@name='a']")
+        if not sel:
+            return []
+        saida = []
+        for o in sel[0].xpath(".//option"):
+            texto = " ".join(o.text_content().split())
+            saida.append(o.get("value") if o.get("value") is not None else texto)
+        return saida
+
+    @staticmethod
+    def _tem_registros(doc):
+        return bool(doc.xpath("//a[contains(@href,'_SISCAM/?arq=')]"))
+
+    def descobrir_forma(self, codigo, ano):
+        """Acha a combinacao de parametros que o index_frame.php aceita.
+
+        Testa um tipo e ano que sabidamente tem registros. Devolve o dicionario
+        extra que funcionou, ou None - e nesse caso imprime o que cada tentativa
+        devolveu, para o proximo ajuste ser informado em vez de chutado.
+        """
+        relato = []
+        for extra in self.FORMAS:
+            params = {"t": codigo, "a": ano, **extra}
+            try:
+                doc = self.pegar("/Docs/materias/index_frame.php", params=params)
+            except requests.HTTPError as e:
+                relato.append(f"  {params} -> HTTP {e.response.status_code}")
+                continue
+            n = len(doc.xpath("//a[contains(@href,'_SISCAM/?arq=')]"))
+            relato.append(f"  {params} -> {n} registro(s)")
+            if n:
+                print("forma de busca que funciona:", params, flush=True)
+                return extra
+        print("nenhuma combinacao trouxe registros:", flush=True)
+        for r in relato:
+            print(r, flush=True)
+        return None
+
     def formulario_materias(self):
         """Le o formulario de consulta e devolve (acao, metodo, campos, opcoes).
 
@@ -149,8 +221,16 @@ class Camara:
             print(f"  <{el.tag}> id={el.get('id')!r} name={el.get('name')!r} "
                   f"class={el.get('class')!r} action={el.get('action')!r}", flush=True)
 
-        print("\nprimeiras opcoes de cada select (texto -> value):", flush=True)
-        for el in doc.xpath("//select")[:4]:
+        print("\nopcoes do seletor de tipo (texto -> value):", flush=True)
+        for el in doc.xpath("//select[@id='t'] | //select[@name='t']"):
+            for o in el.xpath(".//option"):
+                print(f"  {o.text_content().strip()!r} -> {o.get('value')!r}",
+                      flush=True)
+
+        print("\nprimeiras opcoes dos outros selects:", flush=True)
+        for el in doc.xpath("//select"):
+            if el.get("id") == "t":
+                continue
             opcoes = [(o.text_content().strip(), o.get("value"))
                       for o in el.xpath(".//option")[:4]]
             print(f"  select id={el.get('id')!r}: {opcoes}", flush=True)
@@ -163,50 +243,71 @@ class Camara:
         for p in sorted(set(re.findall(r"[\w/\.-]*\.php", fonte))):
             print("  ", p, flush=True)
 
-        print("\ntrechos com 'index_frame' ou 'ajax' (ate 10):", flush=True)
-        for m in list(re.finditer(r".{90}(?:index_frame|ajax|\$\.post|\$\.get).{140}",
-                                  fonte, re.S))[:10]:
-            print("  ...", " ".join(m.group(0).split()), flush=True)
+        # A linha que monta a chamada e a informacao mais valiosa daqui:
+        # imprimimos ela inteira, sem cortar, porque foi justamente o fim dela
+        # que faltou da primeira vez.
+        print("\nchamadas a index_frame no JavaScript (inteiras):", flush=True)
+        for m in list(re.finditer(r".{0,150}index_frame.{0,700}", fonte, re.S))[:6]:
+            print("  >>>", " ".join(m.group(0).split()), flush=True)
+            print(flush=True)
         print("--- fim do diagnostico ---\n", flush=True)
 
     def materias(self, anos, tipos=TIPOS_QUE_IMPORTAM):
-        acao, metodo, base_campos, opcoes = self.formulario_materias()
+        pagina_busca = self.pegar("/Docs/materias/")
+        codigos = self.tipos_disponiveis(pagina_busca)
+        print(f"  {len(codigos)} tipo(s) no seletor da Camara", flush=True)
 
-        campo_tipo = self._achar_campo(opcoes, tipos[0])
-        campo_ano = self._achar_campo(opcoes, str(anos[0]))
-        if not campo_tipo or not campo_ano:
+        # casa os tipos que queremos com os nomes que a Camara usa
+        alvo = {}
+        for queremos in tipos:
+            for nome, codigo in codigos.items():
+                if sem_acento(nome).lower() == sem_acento(queremos).lower():
+                    alvo[nome] = codigo
+        if not alvo:   # nenhum nome bateu: leva todos, filtrar depois e barato
+            alvo = dict(codigos)
+
+        # descobre a forma da chamada usando o primeiro par que tiver registros
+        forma = None
+        for ano in anos:
+            for nome, codigo in alvo.items():
+                forma = self.descobrir_forma(codigo, ano)
+                if forma is not None:
+                    break
+            if forma is not None:
+                break
+        if forma is None:
             raise RuntimeError(
-                "nao achei os seletores de tipo e ano no formulario. "
-                f"Campos disponiveis: {list(opcoes)}")
+                "index_frame.php respondeu, mas nenhuma combinacao de parametros "
+                "trouxe registros. O relato de cada tentativa esta acima.")
 
         achadas = {}
         for ano in anos:
-            for tipo in tipos:
-                valor_tipo = self._valor(opcoes[campo_tipo], tipo)
-                valor_ano = self._valor(opcoes[campo_ano], str(ano))
-                if valor_tipo is None or valor_ano is None:
+            for nome, codigo in alvo.items():
+                params = {"t": codigo, "a": ano, **forma}
+                try:
+                    doc = self.pegar("/Docs/materias/index_frame.php", params=params)
+                except requests.HTTPError as e:
+                    print(f"  {nome} {ano}: HTTP {e.response.status_code}", flush=True)
                     continue
-                campos = dict(base_campos)
-                campos[campo_tipo] = valor_tipo
-                campos[campo_ano] = valor_ano
-                doc = (self.postar(acao, campos) if metodo == "post"
-                       else self.pegar(acao, params=campos))
-                total = self._total(doc)
-                print(f"  {tipo} {ano}: {total} registro(s)", flush=True)
+                total = self._total(doc) or len(
+                    doc.xpath("//a[contains(@href,'_SISCAM/?arq=')]"))
+                print(f"  {nome} {ano}: {total} registro(s)", flush=True)
+
                 pagina = 1
+                vistos_antes = -1
                 while True:
-                    for m in self._linhas(doc, tipo, ano):
+                    for m in self._linhas(doc, nome, ano):
                         achadas[m["id"]] = m
+                    if len(achadas) == vistos_antes:
+                        break          # a pagina seguinte repetiu: chegamos ao fim
+                    vistos_antes = len(achadas)
                     pagina += 1
-                    prox = self._proxima(doc, pagina)
-                    if not prox:
+                    if not self._proxima(doc, pagina):
                         break
                     try:
-                        # a pagina 2 vem como href="2", relativo a /Docs/materias/
-                        doc = self.pegar(urljoin(acao.rstrip("/") + "/", prox))
+                        doc = self.pegar("/Docs/materias/index_frame.php",
+                                         params={**params, "pag": pagina})
                     except requests.HTTPError as e:
-                        # uma pagina que nao responde nao pode derrubar a coleta
-                        # inteira: fica o que ja veio, com o aviso no log
                         print(f"    aviso: parei na pagina {pagina} ({e})", flush=True)
                         break
         return list(achadas.values())
@@ -358,7 +459,18 @@ class Camara:
             if not m:
                 continue
             linha = a.getparent()
-            placar = re.search(r"(\d+)\s*[Xx]\s*(\d+)", linha.text_content())
+            # O placar ("12 X 0") pode estar no texto da linha ou so no title
+            # de um link/imagem. Procuramos nos dois, senao o numero vira None
+            # e o site mostraria "0 unanimes", que e mentira diferente de
+            # "nao consegui ler".
+            alvos = [linha.text_content()]
+            for el in linha.iter():
+                alvos += [el.get("title") or "", el.get("alt") or ""]
+            placar = None
+            for alvo in alvos:
+                placar = re.search(r"(\d+)\s*[Xx]\s*(\d+)", alvo)
+                if placar:
+                    break
             saida.append({
                 "sessao_id": sessao_id,
                 "materia_id": int(m.group(1)),
