@@ -272,7 +272,9 @@ def derivar(bruto):
     vias = defaultdict(lambda: {"nome": "", "pedidos": 0, "temas": defaultdict(int)})
 
     for m in bruto["materias"]:
-        balde = BALDES.get(m["tipo"], "outro")
+        # O coletor passa o tipo como a Camara escreve ("INDICAÇÃO"), e as
+        # chaves de BALDES sao sem acento. Comparar cru joga tudo em "outro".
+        balde = BALDES.get(sem_acento(m["tipo"]).upper(), "outro")
         v_list, b_list, r_list = extrair_lugares(m["ementa"])
         tema = classificar_tema(m["ementa"]) if balde == "pedido" else None
         reitera = e_reiteracao(m["ementa"])
@@ -492,6 +494,17 @@ def main():
     print(f"bairros distintos     {len(ag['bairros'])}")
     print(f"reincidencias         {len(resultado['reincidencias'])}")
     print(f"votacoes unanimes     {ag['votacoes_unanimes']}/{ag['votacoes']}")
+    print("baldes:")
+    for b in ag["por_balde"]:
+        print(f"  {b['rotulo']:34s} {b['total']}")
+    # Se quase tudo cair em "outro", a tabela de tipos deixou de casar com os
+    # nomes que a Camara usa. Ja aconteceu (acento) e o site saiu com todos os
+    # contadores zerados, sem nada falhar. Melhor gritar no log.
+    fora = next((b["total"] for b in ag["por_balde"] if b["balde"] == "outro"), 0)
+    if resultado["materias"] and fora > len(resultado["materias"]) / 2:
+        print(f"\nAVISO: {fora} de {len(resultado['materias'])} materias ficaram em "
+              '"outro". Os nomes de tipo da Camara provavelmente mudaram; '
+              "confira a tabela BALDES.")
     print(f"-> {saida}")
 
 

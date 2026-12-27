@@ -453,7 +453,7 @@ const BALDES = [
   {id:'outros',    rotulo:'Outros', cor:'var(--ardosia)',
    exp:'Notas de apoio ou repúdio e regras internas da Câmara.'}
 ];
-const OUTROS = new Set(['interna','emenda','executivo','outros']);
+const OUTROS = new Set(['interna','emenda','executivo','outros','outro']);
 const balde = b => OUTROS.has(b) ? 'outros' : b;
 const corDe = id => (BALDES.find(b => b.id === id) || BALDES[4]).cor;
 
@@ -536,7 +536,7 @@ function pintaCabecalho(){
 
   $('#conferencia').textContent = m.amostra
     ? 'Coleta parcial: os números sobem conforme o robô termina de ler o site da Câmara.'
-    : `Última conferência na Câmara: ${dataLonga(m.coletado_em)}. O robô volta lá toda sexta-feira.`;
+    : `Última conferência na Câmara: ${dataLonga(m.coletado_em)}. O robô volta lá todo dia de manhã.`;
 }
 
 function salarioAcumulado(m){
