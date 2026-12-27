@@ -512,16 +512,19 @@ function pintaCabecalho(){
      configurado. Sem a norma que fixa o subsídio, mostrar um número seria
      invenção — então o painel conta o que a Câmara de fato publica. */
   if (m.salario_mensal){
+    /* "Teto", não "pago": a resolução desconta falta não justificada em sessão
+       ordinária, e a Câmara não publica quais ausências foram justificadas.
+       Chamar isto de valor pago seria afirmar o que não dá para saber. */
     $('#painel-rotulo').textContent =
-      `Salário pago aos ${D.vereadores.length} vereadores desde a posse`;
-    const pago = salarioAcumulado(m);
-    $('#painel-cifra').textContent = pago.toLocaleString('pt-BR',
-      {style:'currency', currency:'BRL'});
-    $('#painel-pe').textContent = `e subindo agora · estimativa: ${D.vereadores.length} salários de ` +
-      `R$ ${num(m.salario_mensal)} por mês desde 1º de janeiro de 2025`;
+      `Teto do subsídio dos ${D.vereadores.length} vereadores desde a posse`;
+    const reais = v => v.toLocaleString('pt-BR',{style:'currency', currency:'BRL'});
+    $('#painel-cifra').textContent = reais(salarioAcumulado(m));
+    $('#painel-pe').textContent =
+      `${D.vereadores.length} subsídios de ${reais(m.salario_mensal)} por mês desde ` +
+      '1º de janeiro de 2025. O valor realmente pago pode ser menor: a resolução ' +
+      'desconta falta não justificada em sessão ordinária.';
     setInterval(() => {
-      $('#painel-cifra').textContent = salarioAcumulado(m)
-        .toLocaleString('pt-BR',{style:'currency', currency:'BRL'});
+      $('#painel-cifra').textContent = reais(salarioAcumulado(m));
     }, 1000);
   } else {
     $('#painel-rotulo').textContent = 'Sessões da Câmara desde a posse';
@@ -876,9 +879,15 @@ function pintaTransparencia(){
     `Conta a presença na lista de presença de cada sessão. Foram ${num(D.sessoes.length)} sessões ` +
     `até a última coleta. ${num(ag.sessoes_sem_registro || 0)} ficaram de fora porque o sistema não ` +
     'registrou a presença de ninguém nelas.';
-  $('#t-salario').textContent = m.salario_mensal
-    ? `O valor é o mesmo para todos. É o valor bruto, sem descontos. O contador do topo é uma ` +
-      `estimativa: ${D.vereadores.length} salários por mês desde a posse, sem 13º nem outros pagamentos.`
+  $('#t-salario').innerHTML = m.salario_mensal
+    ? `O subsídio é de R$ ${num(m.salario_mensal)} por mês, igual para todos, fixado pelo ` +
+      (m.salario_url
+        ? `<a href="${esc(m.salario_url)}" target="_blank" rel="noopener">${esc(m.salario_fonte)}</a>`
+        : esc(m.salario_fonte || 'norma da Câmara')) +
+      '. O contador do topo é o <b>teto</b>, não o valor pago: a mesma resolução manda descontar ' +
+      'falta não justificada em sessão ordinária, e diz que sessão extraordinária e solene não são ' +
+      'remuneradas. A Câmara não publica quais ausências foram justificadas, então o valor exato ' +
+      'não dá para calcular daqui.'
     : 'A norma que fixa o subsídio dos vereadores para 2025-2028 não está publicada em formato que ' +
       'dê para ler automaticamente. Enquanto não estiver, este site não mostra nenhum valor de salário — ' +
       'preferimos o espaço vazio a um número chutado.';

@@ -421,10 +421,21 @@ def derivar(bruto):
             "coletado_em": bruto["coletado_em"],
             "derivado_em": date.today().isoformat(),
             "amostra": bool(bruto.get("amostra", False)),
-            # Preencha com o valor mensal do subsidio (so o numero, em reais)
-            # quando a norma que o fixa para 2025-2028 estiver em maos. Enquanto
-            # for None, a pagina nao mostra nenhum valor de salario.
-            "salario_mensal": None,
+            # Projeto de Resolucao no 7/2023, protocolado em 01/12/2023 e
+            # marcado pelo sistema como transformado em norma: fixa o subsidio
+            # mensal em R$ 6.315,50 de 01/01/2025 a 31/12/2028.
+            #
+            # Duas regras do mesmo texto impedem tratar isso como valor pago:
+            #   Art. 1o, §1o - o subsidio e PROPORCIONAL: cai com falta nao
+            #                  justificada em sessao ordinaria;
+            #   Art. 2o      - sessoes extraordinarias e solenes nao sao
+            #                  remuneradas nem geram desconto.
+            # A Camara nao publica quais ausencias foram justificadas, entao
+            # nao da para calcular o valor real. A pagina mostra o teto e diz
+            # que e teto.
+            "salario_mensal": 6315.50,
+            "salario_fonte": "Projeto de Resolução nº 7/2023",
+            "salario_url": "https://aguai.sp.leg.br/Docs/materias/58581",
             "aviso": bruto.get("_nota", ""),
             "vereadores": len(saida_vereadores),
             "sem_voto_nominal": True,
