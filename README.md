@@ -109,3 +109,60 @@ por cima de uma que funcionava é pior do que uma página desatualizada.
 
 Código e dados derivados: CC-BY 4.0. Os dados originais são públicos e vêm da
 Câmara Municipal de Aguaí.
+
+## Layout (dez/2026)
+
+A página foi refeita para seguir o Radar PTlândia componente a componente:
+mesma ordem de seções, mesma paleta, mesmos crachás. As cores saíram de
+amostragem de pixel das capturas do site original, não de estimativa:
+
+| token        | valor     | onde aparece                          |
+|--------------|-----------|---------------------------------------|
+| `--tinta`    | `#0f1821` | texto, painel escuro, pílula partido  |
+| `--superficie`| `#f6f7f9`| contadores, ladrilhos, transparência  |
+| `--azul`     | `#1c5fe1` | pedidos nos bairros, links            |
+| `--laranja`  | `#d9570b` | perguntas e cobranças                 |
+| `--rosa`     | `#d12674` | homenagens                            |
+| `--verde`    | `#039362` | propostas de lei                      |
+| `--ardosia`  | `#44525f` | outros                                |
+
+A fonte é a pilha `system-ui`, igual à do original: nenhum dos dois carrega
+webfont, então os dois renderizam com a mesma fonte no mesmo aparelho.
+
+O cabeçalho do crachá usa sete tons pastéis em rodízio (`TONS` no template),
+pela posição do vereador na lista — não pelo partido.
+
+Acrescentei um tema escuro por `prefers-color-scheme`, que o original não tem.
+É a única diferença deliberada; para tirar, apague o bloco
+`@media (prefers-color-scheme:dark)`.
+
+### O que fica vazio, e por quê
+
+Três lugares do layout existem mas não têm dado em Aguaí:
+
+- **Contador de salário no painel escuro.** Sem a norma que fixa o subsídio
+  2025-2028, o painel mostra sessões em vez de reais. Para ligar: preencha
+  `meta.salario_mensal` em `derivar.py`.
+- **"Como votou" no crachá.** A Câmara publica só o placar ("12 X 0"), não o
+  voto de cada um. O bloco explica isso em vez de mostrar número.
+- **Cargo na Mesa.** Lido de `/Camara/mesa.php`; se a página mudar de formato,
+  o crachá fica sem a pílula de cargo e o resto continua.
+
+Nenhum dos três é preenchido por estimativa.
+
+## Endpoints descobertos em 27/12/2026
+
+- `/Vereadores/vereador.php?id=N` — partido, "Quantidade Votos", nome de
+  campanha, profissão, foto oficial. É a **única** fonte do site para partido:
+  a lista de presença traz só o nome.
+- `/Vereadores/pagProjetos.php?ver=N&primA=2025&ultA=2026` — matérias por
+  vereador. Caminho alternativo se a busca global continuar falhando.
+- `/Vereadores/pagVotacao.php?ver=N&...` — "Como Votou" por vereador. Ainda não
+  verificado; se trouxer voto nominal, o bloco vazio do crachá é preenchido.
+- `/Camara/mesa.php` — composição da Mesa Diretora.
+
+### Fotos
+
+O crachá aponta `<img src>` para a foto oficial no servidor da própria Câmara.
+Nenhuma imagem é copiada para dentro deste repositório. Se a foto não carregar,
+o crachá cai para as iniciais do nome, sem buraco no layout.
