@@ -1,11 +1,13 @@
-name: Coleta semanal
+name: Coleta diaria
 
-# Toda sexta-feira as 17:31 no horario de Brasilia (20:31 UTC).
-# O minuto 31 e de proposito: tarefas marcadas na hora cheia disputam fila
-# com o mundo inteiro e atrasam.
+# Todo dia as 07:47 no horario de Brasilia (10:47 UTC).
+#
+# O cron do GitHub so entende UTC, e o Brasil esta em UTC-3 o ano inteiro.
+# O minuto 47 e de proposito: tarefas marcadas na hora cheia disputam fila com
+# o mundo inteiro e podem atrasar dezenas de minutos. 07:47 chega antes das 8h.
 on:
   schedule:
-    - cron: "31 20 * * 5"
+    - cron: "47 10 * * *"
   workflow_dispatch:        # permite rodar na mao pelo botao do GitHub
 
 permissions:
@@ -92,7 +94,10 @@ jobs:
           set -x
           git config user.name  "radar-aguai-bot"
           git config user.email "actions@github.com"
-          git add dados_brutos.json dados.json site 2>/dev/null || true
+          # site/ fica de fora de proposito: quem publica a pagina e o
+          # upload-pages-artifact, nao o repositorio. Comitar site/ todo dia so
+          # engordaria o repositorio com um arquivo que e refeito a cada coleta.
+          git add dados_brutos.json dados.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "nada mudou nesta semana"
             exit 0
