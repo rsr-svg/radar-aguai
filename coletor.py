@@ -129,6 +129,46 @@ class Camara:
         acao = urljoin(BASE + "/Docs/materias/", f.get("action") or "")
         return acao, (f.get("method") or "get").lower(), campos, opcoes
 
+    def diagnostico_materias(self):
+        """Mostra como a pagina de materias e feita, para ajustar o coletor.
+
+        Roda quando a leitura do formulario falha. Em vez de adivinhar nomes
+        de parametro, imprime o que a pagina realmente tem: os campos, os
+        scripts que ela carrega e os .php que ela menciona.
+        """
+        print("\n--- diagnostico da pagina de materias ---", flush=True)
+        try:
+            doc = self.pegar("/Docs/materias/")
+        except Exception as e:
+            print("nao consegui nem abrir a pagina:", e, flush=True)
+            return
+        fonte = LH.tostring(doc, encoding="unicode")
+
+        print("\ncampos do formulario (tag id name class):", flush=True)
+        for el in doc.xpath("//select|//input|//textarea|//form"):
+            print(f"  <{el.tag}> id={el.get('id')!r} name={el.get('name')!r} "
+                  f"class={el.get('class')!r} action={el.get('action')!r}", flush=True)
+
+        print("\nprimeiras opcoes de cada select (texto -> value):", flush=True)
+        for el in doc.xpath("//select")[:4]:
+            opcoes = [(o.text_content().strip(), o.get("value"))
+                      for o in el.xpath(".//option")[:4]]
+            print(f"  select id={el.get('id')!r}: {opcoes}", flush=True)
+
+        print("\nscripts carregados:", flush=True)
+        for s in doc.xpath("//script[@src]"):
+            print("  ", s.get("src"), flush=True)
+
+        print("\n.php mencionados no fonte:", flush=True)
+        for p in sorted(set(re.findall(r"[\w/\.-]*\.php", fonte))):
+            print("  ", p, flush=True)
+
+        print("\ntrechos com 'index_frame' ou 'ajax' (ate 10):", flush=True)
+        for m in list(re.finditer(r".{90}(?:index_frame|ajax|\$\.post|\$\.get).{140}",
+                                  fonte, re.S))[:10]:
+            print("  ...", " ".join(m.group(0).split()), flush=True)
+        print("--- fim do diagnostico ---\n", flush=True)
+
     def materias(self, anos, tipos=TIPOS_QUE_IMPORTAM):
         acao, metodo, base_campos, opcoes = self.formulario_materias()
 
@@ -374,7 +414,16 @@ def main():
     print(f"  {len(votacoes)} votacao(oes)", flush=True)
 
     print("materias...", flush=True)
-    materias = c.materias(args.anos)
+    try:
+        materias = c.materias(args.anos)
+    except Exception as e:
+        # As sessoes e a presenca ja vieram; perder isso tambem por causa das
+        # materias seria tolice. Salva o que ha e mostra como a pagina e feita.
+        print(f"  materias falharam: {e}", flush=True)
+        falhas.append(f"materias: {e}")
+        materias = [dict(m) for m in anterior.get("materias", [])]
+        print(f"  mantendo {len(materias)} materia(s) da coleta anterior", flush=True)
+        c.diagnostico_materias()
 
     # liga autor pelo nome; o site nao devolve o id do autor na listagem
     por_nome = {sem_acento(n).lower(): i for i, n in vereadores.items()}
@@ -383,8 +432,10 @@ def main():
         vereadores.setdefault(v["id"], v["nome"])
     for m in materias:
         nome = m.pop("autor_nome", None)
-        m["autor_id"] = por_nome.get(sem_acento(nome or "").lower())
-        if nome and m["autor_id"] is None:
+        if nome is None:
+            continue          # veio da coleta anterior, ja tem autor_id resolvido
+        m["autor_id"] = por_nome.get(sem_acento(nome).lower())
+        if m["autor_id"] is None:
             m["autor_externo"] = nome      # Executivo, Mesa Diretora, ex-vereador
 
     saida = {
