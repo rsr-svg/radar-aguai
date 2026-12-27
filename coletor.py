@@ -119,6 +119,71 @@ class Camara:
         {"autor": "n", "num": "", "s": "", "p": "", "o": ""},
     ]
 
+    # Ficha de cada vereador -------------------------------------------
+    #
+    # /Vereadores/vereador.php?id=N traz, em texto corrido, "Partido - X",
+    # "Quantidade Votos - N" e "Nome de Campanha - Y", mais a foto oficial.
+    # E a unica fonte do site para partido e votos; a lista de presenca so
+    # tem o nome.
+    CAMPOS_FICHA = {
+        "partido": re.compile(r"Partido\s*[-–]\s*([^\n]+)"),
+        "votos_eleicao": re.compile(r"Quantidade\s+Votos\s*[-–]\s*([\d.]+)"),
+        "nome_campanha": re.compile(r"Nome\s+de\s+Campanha\s*[-–]\s*([^\n]+)"),
+        "profissao": re.compile(r"Profiss[ãa]o\s*[-–]\s*([^\n]+)"),
+    }
+
+    def ficha_vereador(self, vid):
+        doc = self.pegar(f"/Vereadores/vereador.php?id={vid}")
+        texto = "\n".join(" ".join(t.split())
+                          for t in doc.itertext() if t and t.strip())
+        ficha = {"id": vid}
+
+        for campo, padrao in self.CAMPOS_FICHA.items():
+            achado = padrao.search(texto)
+            if not achado:
+                continue
+            valor = achado.group(1).strip(" .;")
+            if campo == "votos_eleicao":
+                try:
+                    valor = int(valor.replace(".", ""))
+                except ValueError:
+                    continue
+            ficha[campo] = valor
+
+        titulo = doc.xpath("//h2/text()")
+        if titulo:
+            # o h2 vem como "VER. Armando Geraldo Gaspar"
+            ficha["nome_legal"] = re.sub(r"^\s*VER(?:EADOR[A]?)?\.?\s*", "",
+                                         " ".join(titulo[0].split()), flags=re.I)
+
+        # Foto oficial: guardamos so o endereco no servidor da Camara. O site
+        # aponta para la; nenhuma imagem e copiada para dentro do projeto.
+        for img in doc.xpath("//img"):
+            alt = (img.get("alt") or "").strip().lower()
+            src = img.get("src") or ""
+            if alt == "foto" or "/_fotos" in src.lower() or "/vereador" in src.lower():
+                if src and "logo" not in src.lower():
+                    ficha["foto"] = urljoin(BASE + "/Vereadores/", src)
+                    break
+        return ficha
+
+    def mesa_diretora(self):
+        """{nome normalizado -> cargo} da pagina da Mesa. Sem ela, sem cargo."""
+        try:
+            doc = self.pegar("/Camara/mesa.php")
+        except requests.HTTPError as e:
+            print(f"  aviso: mesa diretora indisponivel ({e})", flush=True)
+            return {}
+        texto = "\n".join(" ".join(t.split())
+                          for t in doc.itertext() if t and t.strip())
+        cargos = {}
+        padrao = re.compile(
+            r"(Presidente|Vice[- ]Presidente|1[ºo]?\s*Secret[áa]rio|2[ºo]?\s*Secret[áa]rio)"
+            r"\s*[:\-–]\s*([^\n]+)", re.I)
+        for cargo, nome in padrao.findall(texto):
+            cargos[sem_acento(nome).strip().lower()] = " ".join(cargo.split())
+        return cargos
+
     def tipos_disponiveis(self, doc=None):
         """Mapa {nome do tipo -> codigo} lido do seletor da propria pagina."""
         doc = doc if doc is not None else self.pegar("/Docs/materias/")
@@ -158,7 +223,9 @@ class Camara:
         for extra in self.FORMAS:
             params = {"t": codigo, "a": ano, **extra}
             try:
-                doc = self.pegar("/Docs/materias/index_frame.php", params=params)
+                doc = self.pegar("/Docs/materias/index_frame.php", params=params,
+                                 headers={"Referer": BASE + "/Docs/materias/",
+                                          "X-Requested-With": "XMLHttpRequest"})
             except requests.HTTPError as e:
                 relato.append(f"  {params} -> HTTP {e.response.status_code}")
                 continue
@@ -284,8 +351,11 @@ class Camara:
         for ano in anos:
             for nome, codigo in alvo.items():
                 params = {"t": codigo, "a": ano, **forma}
+                cab = {"Referer": BASE + "/Docs/materias/",
+                       "X-Requested-With": "XMLHttpRequest"}
                 try:
-                    doc = self.pegar("/Docs/materias/index_frame.php", params=params)
+                    doc = self.pegar("/Docs/materias/index_frame.php",
+                                     params=params, headers=cab)
                 except requests.HTTPError as e:
                     print(f"  {nome} {ano}: HTTP {e.response.status_code}", flush=True)
                     continue
@@ -306,7 +376,7 @@ class Camara:
                         break
                     try:
                         doc = self.pegar("/Docs/materias/index_frame.php",
-                                         params={**params, "pag": pagina})
+                                         params={**params, "pag": pagina}, headers=cab)
                     except requests.HTTPError as e:
                         print(f"    aviso: parei na pagina {pagina} ({e})", flush=True)
                         break
@@ -516,6 +586,26 @@ def main():
         vereadores.update(nomes)
     print(f"  {len(sessoes)} sessao(oes)", flush=True)
 
+    print("fichas dos vereadores...", flush=True)
+    mesa = c.mesa_diretora()
+    fichas_antes = {str(f["id"]): f for f in anterior.get("fichas", [])}
+    fichas = []
+    for vid in sorted(vereadores):
+        try:
+            f = c.ficha_vereador(vid)
+        except Exception as e:
+            # Sem a ficha o cracha perde partido e foto, mas o resto do site
+            # continua de pe: aproveitamos a ficha da coleta anterior.
+            falhas.append(f"ficha do vereador {vid}: {e}")
+            f = fichas_antes.get(str(vid), {"id": vid})
+        nome = f.get("nome_legal") or vereadores.get(vid, "")
+        cargo = mesa.get(sem_acento(nome).strip().lower())
+        if cargo:
+            f["cargo"] = cargo + " da Camara"
+        fichas.append(f)
+    com_partido = sum(1 for f in fichas if f.get("partido"))
+    print(f"  {len(fichas)} ficha(s), {com_partido} com partido", flush=True)
+
     print("votacoes...", flush=True)
     votacoes = []
     for s in sessoes:
@@ -554,8 +644,12 @@ def main():
         "_nota": "Coletado automaticamente do site da Camara Municipal de Aguai.",
         "coletado_em": datetime.now().isoformat(timespec="seconds"),
         "fonte": BASE + "/",
-        "vereadores": [{"id": i, "nome": n, "partido": None}
+        "vereadores": [dict({"id": i, "nome": n},
+                            **{k: v for k, v in
+                               next((f for f in fichas if f["id"] == i), {}).items()
+                               if k != "id"})
                        for i, n in sorted(vereadores.items())],
+        "fichas": fichas,
         "sessoes": sorted(sessoes, key=lambda s: s["data"], reverse=True),
         "materias": sorted(materias, key=lambda m: (m["ano"], m["numero"]), reverse=True),
         "votacoes": votacoes,

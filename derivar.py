@@ -128,6 +128,35 @@ SINGULAR = {
 }
 
 
+MES_CURTO = ["jan", "fev", "mar", "abr", "mai", "jun",
+             "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def data_br(iso):
+    """'2025-03-14' -> '14 mar 2025'. Devolve None se a data nao veio."""
+    if not iso:
+        return None
+    try:
+        a, m, d = str(iso)[:10].split("-")
+        return f"{int(d)} {MES_CURTO[int(m) - 1]} {a}"
+    except (ValueError, IndexError):
+        return None
+
+
+def periodo_br(datas):
+    """'de jan 2025 a out 2026' a partir de uma lista de datas ISO ordenada."""
+    if not datas:
+        return ""
+    def mes_ano(iso):
+        a, m, _ = str(iso)[:10].split("-")
+        return f"{MES_CURTO[int(m) - 1]} {a}"
+    try:
+        inicio, fim = mes_ano(datas[0]), mes_ano(datas[-1])
+    except (ValueError, IndexError):
+        return ""
+    return f"em {inicio}" if inicio == fim else f"de {inicio} a {fim}"
+
+
 def sem_acento(texto):
     return "".join(
         c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c)
@@ -260,6 +289,14 @@ def derivar(bruto):
             referencias=r_list,
             tem_lugar=tem_lugar,
             reiteracao=reitera,
+            # O cracha e a lista mostram o primeiro lugar citado; a lista
+            # completa continua em vias/bairros, para quem quiser conferir.
+            via=(v_list or r_list or [None])[0],
+            bairro=(b_list or [None])[0],
+            # autores sempre lista: hoje a Camara publica um autor por materia,
+            # mas mocoes e decretos podem ter varios. A pagina ja espera a lista.
+            autores=[m["autor_id"]] if m.get("autor_id") is not None else [],
+            data_br=data_br(m.get("data")),
             url=f"https://aguai.sp.leg.br/Docs/materias/{m['id']}",
             pdf=f"https://aguai.sp.leg.br/_SISCAM/?arq={m['id']}."
                 f"{m['tipo'].lower().replace(' ', '')}.{m['ano']}.{m['numero']}.pdf",
@@ -302,16 +339,26 @@ def derivar(bruto):
         c["materias"].append({
             "id": m["id"], "numero": m["numero"], "ano": m["ano"],
             "ementa": m["ementa"], "autor_id": m.get("autor_id"),
+            "autores": m["autores"], "balde": m["balde"], "rotulo": m.get("rotulo"),
+            "tema_rotulo": m.get("tema_rotulo"), "data_br": m.get("data_br"),
+            "situacao": m.get("situacao"), "data": m.get("data"),
             "declarada": m["reiteracao"], "url": m["url"],
         })
+        c["bairro"] = c.get("bairro") or (m["bairros"] or [None])[0]
 
     reincidencias = []
     for (chave, _tema), c in cadeias.items():
         declaradas = sum(1 for x in c["materias"] if x["declarada"])
         if len(c["materias"]) < 2 and declaradas == 0:
             continue
+        datas = sorted(x["data"] for x in c["materias"] if x.get("data"))
+        autores = {a for x in c["materias"] for a in (x.get("autores") or [])}
         reincidencias.append({
             "local": c["local"],
+            "via": c["local"],
+            "bairro": c.get("bairro"),
+            "vereadores": len(autores),
+            "periodo": periodo_br(datas),
             "tema": c["tema"],
             "tema_rotulo": ROTULO_TEMA.get(c["tema"], "Outros assuntos"),
             "vezes": len(c["materias"]),
@@ -338,8 +385,16 @@ def derivar(bruto):
         poss = v["sessoes_possiveis"]
         saida_vereadores.append({
             "id": vid,
-            "nome": v["nome"],
+            # nome = como a pessoa aparece na urna e no plenario;
+            # nome_legal = nome completo da ficha oficial.
+            "nome": v.get("nome_campanha") or v["nome"],
+            "nome_legal": v.get("nome_legal") or v["nome"],
             "partido": v.get("partido"),
+            "cargo": v.get("cargo"),
+            # URL da foto oficial no servidor da propria Camara. O site
+            # aponta para la; nada e copiado para dentro deste projeto.
+            "foto": v.get("foto"),
+            "votos_eleicao": v.get("votos_eleicao"),
             "url": f"https://aguai.sp.leg.br/Vereadores/vereador.php?id={vid}",
             "presencas": v["presencas"],
             "sessoes": poss,
@@ -366,6 +421,10 @@ def derivar(bruto):
             "coletado_em": bruto["coletado_em"],
             "derivado_em": date.today().isoformat(),
             "amostra": bool(bruto.get("amostra", False)),
+            # Preencha com o valor mensal do subsidio (so o numero, em reais)
+            # quando a norma que o fixa para 2025-2028 estiver em maos. Enquanto
+            # for None, a pagina nao mostra nenhum valor de salario.
+            "salario_mensal": None,
             "aviso": bruto.get("_nota", ""),
             "vereadores": len(saida_vereadores),
             "sem_voto_nominal": True,
@@ -394,6 +453,7 @@ def derivar(bruto):
             "pedidos_com_lugar": com_lugar,
             "pedidos_total": pedidos,
             "taxa_extracao": round(100 * com_lugar / pedidos) if pedidos else None,
+            "sessoes_total": len(sessoes),
             "votacoes": len(votos),
             "votacoes_com_placar": len(com_placar),
             "votacoes_unanimes": unanimes,
