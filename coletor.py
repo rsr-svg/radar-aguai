@@ -75,13 +75,36 @@ class Camara:
             time.sleep(PAUSA - delta)
         self.ultimo = time.time()
 
+    # O servidor da Camara as vezes derruba a conexao no meio de uma coleta
+    # longa (sao centenas de requisicoes). Uma queda dessas nao pode levar
+    # junto a coleta inteira: tentamos de novo, esperando mais a cada vez.
+    TENTATIVAS = 3
+
     def pegar(self, caminho, **kw):
-        self._esperar()
         url = urljoin(BASE, caminho)
-        r = self.s.get(url, timeout=40, **kw)
-        r.raise_for_status()
-        self._arquivar(url, r.text)
-        return LH.fromstring(r.text)
+        ultima = None
+        for tentativa in range(1, self.TENTATIVAS + 1):
+            self._esperar()
+            try:
+                r = self.s.get(url, timeout=40, **kw)
+                r.raise_for_status()
+            except (requests.ConnectionError, requests.Timeout) as e:
+                ultima = e
+            except requests.HTTPError as e:
+                codigo = e.response.status_code if e.response is not None else 0
+                # 404 e 403 nao melhoram com insistencia; 5xx e 429 podem
+                if codigo < 500 and codigo != 429:
+                    raise
+                ultima = e
+            else:
+                self._arquivar(url, r.text)
+                return LH.fromstring(r.text)
+            if tentativa < self.TENTATIVAS:
+                espera = 2 ** tentativa
+                print(f"    rede falhou ({type(ultima).__name__}); "
+                      f"tentativa {tentativa + 1} em {espera}s", flush=True)
+                time.sleep(espera)
+        raise ultima
 
     def postar(self, caminho, dados):
         self._esperar()
@@ -623,7 +646,11 @@ def main():
 
     print("sessoes...", flush=True)
     sessoes = c.sessoes(args.anos)
-    vereadores = {}
+    # Numa coleta incremental as sessoes ja conhecidas nao sao relidas, e era
+    # delas que saiam os nomes dos vereadores. Sem semear daqui, o dicionario
+    # ficava vazio e nenhuma ficha era buscada.
+    vereadores = {int(v["id"]): v["nome"] for v in anterior.get("vereadores", [])
+                  if v.get("id") is not None and v.get("nome")}
     conhecidas = {s["id"]: s for s in anterior.get("sessoes", [])}
 
     falhas = []
@@ -633,7 +660,9 @@ def main():
             continue
         try:
             presentes, nomes = c.presenca(s["id"])
-        except requests.HTTPError as e:
+        except requests.RequestException as e:
+            # ja foi tentado tres vezes dentro de pegar(); desistir desta
+            # sessao e melhor do que perder a coleta inteira
             falhas.append(f"presenca da sessao {s['id']}: {e}")
             s["presentes"] = []
             continue
@@ -671,7 +700,7 @@ def main():
     for s in sessoes:
         try:
             votacoes.extend(c.ordem_do_dia(s["id"]))
-        except requests.HTTPError as e:
+        except requests.RequestException as e:
             falhas.append(f"ordem do dia da sessao {s['id']}: {e}")
     print(f"  {len(votacoes)} votacao(oes)", flush=True)
 
