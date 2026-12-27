@@ -125,17 +125,24 @@ class Camara:
     # "Quantidade Votos - N" e "Nome de Campanha - Y", mais a foto oficial.
     # E a unica fonte do site para partido e votos; a lista de presenca so
     # tem o nome.
+    # O valor costuma estar num elemento separado do rotulo ("Partido -" num
+    # no, "PODE" no seguinte). Por isso achatamos a pagina inteira numa linha
+    # so e paramos a captura no proximo rotulo conhecido, em vez de no fim da
+    # linha - que nao existe mais.
+    ATE_PROXIMO = (r"(?=\s*(?:Partido|Quantidade|Nome\s+de\s+Campanha|Profiss|"
+                   r"Idade|Vereador|Contato|E-?mail|Telefone|Biografia|\*|$))")
     CAMPOS_FICHA = {
-        "partido": re.compile(r"Partido\s*[-–]\s*([^\n]+)"),
-        "votos_eleicao": re.compile(r"Quantidade\s+Votos\s*[-–]\s*([\d.]+)"),
-        "nome_campanha": re.compile(r"Nome\s+de\s+Campanha\s*[-–]\s*([^\n]+)"),
-        "profissao": re.compile(r"Profiss[ãa]o\s*[-–]\s*([^\n]+)"),
+        "partido": re.compile(r"Partido\s*[-–:]\s*(.{2,40}?)" + ATE_PROXIMO),
+        "votos_eleicao": re.compile(r"Quantidade\s+Votos\s*[-–:]\s*([\d.]{1,9})"),
+        "nome_campanha": re.compile(r"Nome\s+de\s+Campanha\s*[-–:]\s*(.{2,60}?)"
+                                    + ATE_PROXIMO),
+        "profissao": re.compile(r"Profiss[ãa]o\s*[-–:]\s*(.{2,80}?)" + ATE_PROXIMO),
     }
 
     def ficha_vereador(self, vid):
         doc = self.pegar(f"/Vereadores/vereador.php?id={vid}")
-        texto = "\n".join(" ".join(t.split())
-                          for t in doc.itertext() if t and t.strip())
+        texto = " ".join(" ".join(t.split())
+                         for t in doc.itertext() if t and t.strip())
         ficha = {"id": vid}
 
         for campo, padrao in self.CAMPOS_FICHA.items():
@@ -174,15 +181,34 @@ class Camara:
         except requests.HTTPError as e:
             print(f"  aviso: mesa diretora indisponivel ({e})", flush=True)
             return {}
-        texto = "\n".join(" ".join(t.split())
-                          for t in doc.itertext() if t and t.strip())
+        texto = " ".join(" ".join(t.split())
+                         for t in doc.itertext() if t and t.strip())
         cargos = {}
+        # mesma armadilha da ficha: o nome pode estar em outro elemento, entao
+        # a captura para no proximo cargo em vez de no fim da linha
         padrao = re.compile(
             r"(Presidente|Vice[- ]Presidente|1[ºo]?\s*Secret[áa]rio|2[ºo]?\s*Secret[áa]rio)"
-            r"\s*[:\-–]\s*([^\n]+)", re.I)
+            r"\s*[:\-–]\s*(.{3,60}?)"
+            r"(?=\s*(?:Presidente|Vice|1[ºo]|2[ºo]|Mesa|Legislatura|$))", re.I)
         for cargo, nome in padrao.findall(texto):
             cargos[sem_acento(nome).strip().lower()] = " ".join(cargo.split())
         return cargos
+
+    def diagnostico_ficha(self, vid):
+        """Despeja o que a pagina do vereador traz, quando nada foi reconhecido."""
+        print(f"\n--- diagnostico da ficha do vereador {vid} ---", flush=True)
+        try:
+            doc = self.pegar(f"/Vereadores/vereador.php?id={vid}")
+        except Exception as e:
+            print(f"  nem abriu: {e}", flush=True)
+            return
+        texto = " ".join(" ".join(t.split())
+                         for t in doc.itertext() if t and t.strip())
+        print("  texto da pagina (1200 primeiros caracteres):", flush=True)
+        print("  " + texto[:1200], flush=True)
+        print("  imagens:", flush=True)
+        for img in doc.xpath("//img")[:12]:
+            print(f"    alt={img.get('alt')!r} src={img.get('src')!r}", flush=True)
 
     def tipos_disponiveis(self, doc=None):
         """Mapa {nome do tipo -> codigo} lido do seletor da propria pagina."""
@@ -604,7 +630,11 @@ def main():
             f["cargo"] = cargo + " da Camara"
         fichas.append(f)
     com_partido = sum(1 for f in fichas if f.get("partido"))
-    print(f"  {len(fichas)} ficha(s), {com_partido} com partido", flush=True)
+    com_foto = sum(1 for f in fichas if f.get("foto"))
+    print(f"  {len(fichas)} ficha(s), {com_partido} com partido, "
+          f"{com_foto} com foto", flush=True)
+    if fichas and not com_partido:
+        c.diagnostico_ficha(fichas[0]["id"])
 
     print("votacoes...", flush=True)
     votacoes = []
