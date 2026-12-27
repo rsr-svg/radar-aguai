@@ -1,74 +1,62 @@
 {
  "_nota": "Coletado automaticamente do site da Camara Municipal de Aguai.",
- "coletado_em": "2026-12-27T16:50:22",
+ "coletado_em": "2026-12-27T21:11:46",
  "fonte": "https://aguai.sp.leg.br/",
  "vereadores": [
   {
    "id": 119,
-   "nome": "Juan Landiva Espogino",
-   "partido": null
+   "nome": "Juan Landiva Espogino"
   },
   {
    "id": 124,
-   "nome": "Edmundo Marti Gonzalez Junior",
-   "partido": null
+   "nome": "Edmundo Marti Gonzalez Junior"
   },
   {
    "id": 126,
-   "nome": "Clayton Paulo Ribeiro",
-   "partido": null
+   "nome": "Clayton Paulo Ribeiro"
   },
   {
    "id": 127,
-   "nome": "Henrique Nascimento Pozer",
-   "partido": null
+   "nome": "Henrique Nascimento Pozer"
   },
   {
    "id": 131,
-   "nome": "Fernando Henrique Maschio Junqueira",
-   "partido": null
+   "nome": "Fernando Henrique Maschio Junqueira"
   },
   {
    "id": 134,
-   "nome": "Valter Juscelino De Barros",
-   "partido": null
+   "nome": "Valter Juscelino De Barros"
   },
   {
    "id": 135,
-   "nome": "Rafael Garcia Campos",
-   "partido": null
+   "nome": "Rafael Garcia Campos"
   },
   {
    "id": 136,
-   "nome": "Diego Buson Souza Oliveira",
-   "partido": null
+   "nome": "Diego Buson Souza Oliveira"
   },
   {
    "id": 137,
-   "nome": "Henrique De Camargo Settanni",
-   "partido": null
+   "nome": "Henrique De Camargo Settanni"
   },
   {
    "id": 138,
-   "nome": "Armando Geraldo Gaspar",
-   "partido": null
+   "nome": "Armando Geraldo Gaspar"
   },
   {
    "id": 139,
-   "nome": "Edson Gaspar Carvalho",
-   "partido": null
+   "nome": "Edson Gaspar Carvalho"
   },
   {
    "id": 140,
-   "nome": "Pedro Aldy Uchoa Biazzo",
-   "partido": null
+   "nome": "Pedro Aldy Uchoa Biazzo"
   },
   {
    "id": 141,
-   "nome": "Enoque Rodrigues Da Costa",
-   "partido": null
+   "nome": "Enoque Rodrigues Da Costa"
   }
  ],
+ "fichas": [],
  "sessoes": [
   {
    "id": 1656,

@@ -4,9 +4,10 @@
   "uf": "SP",
   "camara": "Camara Municipal de Aguai",
   "fonte": "https://aguai.sp.leg.br/",
-  "coletado_em": "2026-12-27T16:50:22",
+  "coletado_em": "2026-12-27T21:11:46",
   "derivado_em": "2026-12-27",
   "amostra": false,
+  "salario_mensal": null,
   "aviso": "Coletado automaticamente do site da Camara Municipal de Aguai.",
   "vereadores": 13,
   "sem_voto_nominal": true
@@ -15,7 +16,11 @@
   {
    "id": 138,
    "nome": "Armando Geraldo Gaspar",
+   "nome_legal": "Armando Geraldo Gaspar",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=138",
    "presencas": 119,
    "sessoes": 119,
@@ -44,7 +49,11 @@
   {
    "id": 126,
    "nome": "Clayton Paulo Ribeiro",
+   "nome_legal": "Clayton Paulo Ribeiro",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=126",
    "presencas": 118,
    "sessoes": 119,
@@ -64,7 +73,11 @@
   {
    "id": 136,
    "nome": "Diego Buson Souza Oliveira",
+   "nome_legal": "Diego Buson Souza Oliveira",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=136",
    "presencas": 113,
    "sessoes": 119,
@@ -109,7 +122,11 @@
   {
    "id": 124,
    "nome": "Edmundo Marti Gonzalez Junior",
+   "nome_legal": "Edmundo Marti Gonzalez Junior",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=124",
    "presencas": 119,
    "sessoes": 119,
@@ -125,7 +142,11 @@
   {
    "id": 139,
    "nome": "Edson Gaspar Carvalho",
+   "nome_legal": "Edson Gaspar Carvalho",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=139",
    "presencas": 118,
    "sessoes": 119,
@@ -145,7 +166,11 @@
   {
    "id": 141,
    "nome": "Enoque Rodrigues Da Costa",
+   "nome_legal": "Enoque Rodrigues Da Costa",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=141",
    "presencas": 117,
    "sessoes": 119,
@@ -170,7 +195,11 @@
   {
    "id": 131,
    "nome": "Fernando Henrique Maschio Junqueira",
+   "nome_legal": "Fernando Henrique Maschio Junqueira",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=131",
    "presencas": 119,
    "sessoes": 119,
@@ -184,7 +213,11 @@
   {
    "id": 137,
    "nome": "Henrique De Camargo Settanni",
+   "nome_legal": "Henrique De Camargo Settanni",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=137",
    "presencas": 119,
    "sessoes": 119,
@@ -213,7 +246,11 @@
   {
    "id": 127,
    "nome": "Henrique Nascimento Pozer",
+   "nome_legal": "Henrique Nascimento Pozer",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=127",
    "presencas": 116,
    "sessoes": 119,
@@ -243,7 +280,11 @@
   {
    "id": 119,
    "nome": "Juan Landiva Espogino",
+   "nome_legal": "Juan Landiva Espogino",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=119",
    "presencas": 117,
    "sessoes": 119,
@@ -268,7 +309,11 @@
   {
    "id": 140,
    "nome": "Pedro Aldy Uchoa Biazzo",
+   "nome_legal": "Pedro Aldy Uchoa Biazzo",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=140",
    "presencas": 117,
    "sessoes": 119,
@@ -295,7 +340,11 @@
   {
    "id": 135,
    "nome": "Rafael Garcia Campos",
+   "nome_legal": "Rafael Garcia Campos",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=135",
    "presencas": 98,
    "sessoes": 119,
@@ -430,7 +479,11 @@
   {
    "id": 134,
    "nome": "Valter Juscelino De Barros",
+   "nome_legal": "Valter Juscelino De Barros",
    "partido": null,
+   "cargo": null,
+   "foto": null,
+   "votos_eleicao": null,
    "url": "https://aguai.sp.leg.br/Vereadores/vereador.php?id=134",
    "presencas": 118,
    "sessoes": 119,
@@ -3374,6 +3427,12 @@
    ],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "CEMEIA",
+   "bairro": null,
+   "autores": [
+    140
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63293",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63293.indicacao.2025.619.pdf"
   },
@@ -3399,6 +3458,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "Rua Francisco Lotufo",
+   "bairro": "Vila Bom Gosto",
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63285",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63285.indicacao.2025.618.pdf"
   },
@@ -3424,6 +3489,12 @@
    ],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "Jardim Rosas I",
+   "bairro": "Jardim Rosas",
+   "autores": [
+    135
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63283",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63283.indicacao.2025.617.pdf"
   },
@@ -3444,6 +3515,12 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [
+    135
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63282",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63282.indicacao.2025.616.pdf"
   },
@@ -3464,6 +3541,12 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [
+    135
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63281",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63281.indicacao.2025.615.pdf"
   },
@@ -3488,6 +3571,12 @@
    ],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "Represa Municipal",
+   "bairro": "Parque Interlagos",
+   "autores": [
+    135
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63280",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63280.indicacao.2025.614.pdf"
   },
@@ -3510,6 +3599,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": null,
+   "bairro": "Jardim Aeroporto",
+   "autores": [
+    138
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63279",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63279.indicacao.2025.613.pdf"
   },
@@ -3534,6 +3629,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": "Rua Major Braga",
+   "bairro": "Vila Bom Gosto",
+   "autores": [
+    138
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63278",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63278.indicacao.2025.612.pdf"
   },
@@ -3557,6 +3658,12 @@
    ],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": "Mina do Curtume",
+   "bairro": null,
+   "autores": [
+    138
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63277",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63277.indicacao.2025.611.pdf"
   },
@@ -3581,6 +3688,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "Rua Antônieta Destro",
+   "bairro": "Jardim Nova América",
+   "autores": [
+    138
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63264",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63264.indicacao.2025.610.pdf"
   },
@@ -3603,6 +3716,12 @@
    ],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "Igreja Matriz",
+   "bairro": null,
+   "autores": [
+    138
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63263",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63263.indicacao.2025.609.pdf"
   },
@@ -3623,6 +3742,12 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63250",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63250.indicacao.2025.608.pdf"
   },
@@ -3643,6 +3768,12 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63249",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63249.indicacao.2025.607.pdf"
   },
@@ -3665,6 +3796,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": "Estrada Vicinal Júlio Duarte",
+   "bairro": null,
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63248",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63248.indicacao.2025.606.pdf"
   },
@@ -3687,6 +3824,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": null,
+   "bairro": "Parque Interlagos",
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63247",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63247.indicacao.2025.605.pdf"
   },
@@ -3710,6 +3853,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": "Rua Capitão Silva Borges",
+   "bairro": null,
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63246",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63246.indicacao.2025.604.pdf"
   },
@@ -3734,6 +3883,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": "Rua Braziliano de Oliveira Valim",
+   "bairro": "Jardim dos Alpes",
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63245",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63245.indicacao.2025.603.pdf"
   },
@@ -3756,6 +3911,12 @@
    "referencias": [],
    "tem_lugar": true,
    "reiteracao": true,
+   "via": "Avenida Miguel Biazzo",
+   "bairro": null,
+   "autores": [
+    137
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63244",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63244.indicacao.2025.602.pdf"
   },
@@ -3778,6 +3939,12 @@
    ],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "Farmacia Municipal",
+   "bairro": null,
+   "autores": [
+    140
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63243",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63243.indicacao.2025.601.pdf"
   },
@@ -3800,6 +3967,12 @@
    ],
    "tem_lugar": true,
    "reiteracao": false,
+   "via": "Laboratorio Clinico Municipal",
+   "bairro": null,
+   "autores": [
+    124
+   ],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63200",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63200.indicacao.2025.594.pdf"
   },
@@ -3820,6 +3993,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63224",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63224.projetodeleiordinaria.2025.118.pdf"
   },
@@ -3840,6 +4017,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63222",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63222.projetodeleiordinaria.2025.117.pdf"
   },
@@ -3860,6 +4041,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63228",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63228.mocao.2025.97.pdf"
   },
@@ -3880,6 +4065,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63226",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63226.mocao.2025.96.pdf"
   },
@@ -3900,6 +4089,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63221",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63221.mocao.2025.95.pdf"
   },
@@ -3920,6 +4113,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63186",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63186.mocao.2025.94.pdf"
   },
@@ -3940,6 +4137,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/63184",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=63184.mocao.2025.93.pdf"
   },
@@ -3960,6 +4161,10 @@
    "referencias": [],
    "tem_lugar": false,
    "reiteracao": false,
+   "via": null,
+   "bairro": null,
+   "autores": [],
+   "data_br": null,
    "url": "https://aguai.sp.leg.br/Docs/materias/62945",
    "pdf": "https://aguai.sp.leg.br/_SISCAM/?arq=62945.projetoderesolucao.2025.5.pdf"
   }
@@ -3967,6 +4172,10 @@
  "reincidencias": [
   {
    "local": "Jardim Aeroporto",
+   "via": "Jardim Aeroporto",
+   "bairro": "Jardim Aeroporto",
+   "vereadores": 1,
+   "periodo": "",
    "tema": "ambiente",
    "tema_rotulo": "Meio ambiente",
    "vezes": 1,
@@ -3980,6 +4189,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão",
      "autor_id": 138,
+     "autores": [
+      138
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Meio ambiente",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63279"
     }
@@ -3987,6 +4205,10 @@
   },
   {
    "local": "Rua Major Braga",
+   "via": "Rua Major Braga",
+   "bairro": "Vila Bom Gosto",
+   "vereadores": 1,
+   "periodo": "",
    "tema": "outro",
    "tema_rotulo": "Outros assuntos",
    "vezes": 1,
@@ -4000,6 +4222,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local",
      "autor_id": 138,
+     "autores": [
+      138
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Outros assuntos",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63278"
     }
@@ -4007,6 +4238,10 @@
   },
   {
    "local": "Mina do Curtume",
+   "via": "Mina do Curtume",
+   "bairro": null,
+   "vereadores": 1,
+   "periodo": "",
    "tema": "outro",
    "tema_rotulo": "Outros assuntos",
    "vezes": 1,
@@ -4020,6 +4255,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume",
      "autor_id": 138,
+     "autores": [
+      138
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Outros assuntos",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63277"
     }
@@ -4027,6 +4271,10 @@
   },
   {
    "local": "Estrada Vicinal Júlio Duarte",
+   "via": "Estrada Vicinal Júlio Duarte",
+   "bairro": null,
+   "vereadores": 1,
+   "periodo": "",
    "tema": "transito",
    "tema_rotulo": "Transito e sinalizacao",
    "vezes": 1,
@@ -4040,6 +4288,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)",
      "autor_id": 137,
+     "autores": [
+      137
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Transito e sinalizacao",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63248"
     }
@@ -4047,6 +4304,10 @@
   },
   {
    "local": "Parque Interlagos",
+   "via": "Parque Interlagos",
+   "bairro": "Parque Interlagos",
+   "vereadores": 1,
+   "periodo": "",
    "tema": "lazer",
    "tema_rotulo": "Pracas, esporte e lazer",
    "vezes": 1,
@@ -4060,6 +4321,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos.",
      "autor_id": 137,
+     "autores": [
+      137
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Pracas, esporte e lazer",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63247"
     }
@@ -4067,6 +4337,10 @@
   },
   {
    "local": "Rua Capitão Silva Borges",
+   "via": "Rua Capitão Silva Borges",
+   "bairro": null,
+   "vereadores": 1,
+   "periodo": "",
    "tema": "transito",
    "tema_rotulo": "Transito e sinalizacao",
    "vezes": 1,
@@ -4080,6 +4354,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”.",
      "autor_id": 137,
+     "autores": [
+      137
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Transito e sinalizacao",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63246"
     }
@@ -4087,6 +4370,10 @@
   },
   {
    "local": "Rua Braziliano de Oliveira Valim",
+   "via": "Rua Braziliano de Oliveira Valim",
+   "bairro": "Jardim dos Alpes",
+   "vereadores": 1,
+   "periodo": "",
    "tema": "transito",
    "tema_rotulo": "Transito e sinalizacao",
    "vezes": 1,
@@ -4100,6 +4387,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar.",
      "autor_id": 137,
+     "autores": [
+      137
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Transito e sinalizacao",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63245"
     }
@@ -4107,6 +4403,10 @@
   },
   {
    "local": "Avenida Miguel Biazzo",
+   "via": "Avenida Miguel Biazzo",
+   "bairro": null,
+   "vereadores": 1,
+   "periodo": "",
    "tema": "outro",
    "tema_rotulo": "Outros assuntos",
    "vezes": 1,
@@ -4120,6 +4420,15 @@
      "ano": 2025,
      "ementa": "Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo",
      "autor_id": 137,
+     "autores": [
+      137
+     ],
+     "balde": "pedido",
+     "rotulo": null,
+     "tema_rotulo": "Outros assuntos",
+     "data_br": null,
+     "situacao": "Encaminhado",
+     "data": null,
      "declarada": true,
      "url": "https://aguai.sp.leg.br/Docs/materias/63244"
     }
@@ -4267,7 +4576,9 @@
   "pedidos_com_lugar": 16,
   "pedidos_total": 20,
   "taxa_extracao": 80,
+  "sessoes_total": 121,
   "votacoes": 702,
+  "votacoes_com_placar": 0,
   "votacoes_unanimes": 0,
   "sessoes_sem_registro": 2
  }
