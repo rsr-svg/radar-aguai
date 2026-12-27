@@ -1,0 +1,81 @@
+ 
+
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câmara MUnicipal de Aguaí</title>
+
+<link rel="stylesheet" href="/_css/principal.css?vs=1" type="text/css"> 
+<link rel="stylesheet" href="/img/doc/splitDocs.css" type="text/css" /> 
+
+<style>
+body{    font-size: 13px;    font-family: Verdana, Geneva, sans-serif;    overflow-x: hidden; margin-top: 5px;}
+h4{   background-color: #26713f;
+    padding: 6px 10px;
+    color: #eee;
+    margin: 0 0 12px 0;
+    /* text-shadow: 0px 0px 2px #64ff98; */
+    border-radius: 5px;}
+
+
+.grid { width:68%;    border-radius: 0;}
+.grid a {color:#000000;}
+.grid a:hover {color:#39C;}
+.col1,.colNome{    float: left;  padding: 4px .5%; display:block;}
+.col1{     width: 10%;    padding-left: 1%; }
+.colNome{ width:85%; border-left: 1px solid #ddd; padding-left: 1.5%; }
+
+#total{display:block; float:right; width: 99px; text-align:center; margin: 30px 15px; padding: 10px; border: 2px solid #999; border-radius: 5px;}
+
+@media screen and (max-width: 520px) {
+#total{    margin: 5px;}
+}
+@media screen and (max-width: 450px) {
+	body{    margin: 5px}
+	.grid{ width:98%;}
+	#total{ width:87%;}
+}
+
+
+</style>
+
+<script src="/_js/jquery-3.3.1.min.js"></script>
+<script src="/_js/ScriptGeral.js"> </script>
+
+<script>
+
+$(document).ready(function() {
+	$(".det").click(function(e) 
+	{
+ 		e.preventDefault();
+		id = $(this).attr("href");
+		popup('/Docs/materias/doc_janela.php?id='+id+'&aba=Votacao','650','540',"m"+id);
+	});
+});
+
+</script>
+</head>
+
+<body>      
+
+    <img src="/img/sessoes/presentes32.png"  alt="" style="float:right"/><h4> Lista de Presença - </h4>
+
+
+<div class="grid lightHover">
+
+    <div class="headerGradiente">
+      <div class="col1">&nbsp;</div>
+      <div class="colNome">nome</div>
+    </div>
+      
+    <div class="lin"><div class="col1">1</div><div class="colNome"><a href="/Vereadores/vereador.php?id=119" target="_blank">Juan Landiva Espogino</a></div></div><div class="lin par"><div class="col1">2</div><div class="colNome"><a href="/Vereadores/vereador.php?id=124" target="_blank">Edmundo Marti Gonzalez Junior</a></div></div><div class="lin"><div class="col1">3</div><div class="colNome"><a href="/Vereadores/vereador.php?id=126" target="_blank">Clayton Paulo Ribeiro</a></div></div><div class="lin par"><div class="col1">4</div><div class="colNome"><a href="/Vereadores/vereador.php?id=127" target="_blank">Henrique Nascimento Pozer</a></div></div><div class="lin"><div class="col1">5</div><div class="colNome"><a href="/Vereadores/vereador.php?id=131" target="_blank">Fernando Henrique Maschio Junqueira</a></div></div><div class="lin par"><div class="col1">6</div><div class="colNome"><a href="/Vereadores/vereador.php?id=134" target="_blank">Valter Juscelino De Barros</a></div></div><div class="lin"><div class="col1">7</div><div class="colNome"><a href="/Vereadores/vereador.php?id=135" target="_blank">Rafael Garcia Campos</a></div></div><div class="lin par"><div class="col1">8</div><div class="colNome"><a href="/Vereadores/vereador.php?id=136" target="_blank">Diego Buson Souza Oliveira</a></div></div><div class="lin"><div class="col1">9</div><div class="colNome"><a href="/Vereadores/vereador.php?id=137" target="_blank">Henrique De Camargo Settanni</a></div></div><div class="lin par"><div class="col1">10</div><div class="colNome"><a href="/Vereadores/vereador.php?id=138" target="_blank">Armando Geraldo Gaspar</a></div></div><div class="lin"><div class="col1">11</div><div class="colNome"><a href="/Vereadores/vereador.php?id=139" target="_blank">Edson Gaspar Carvalho</a></div></div><div class="lin par"><div class="col1">12</div><div class="colNome"><a href="/Vereadores/vereador.php?id=140" target="_blank">Pedro Aldy Uchoa Biazzo</a></div></div><div class="lin"><div class="col1">13</div><div class="colNome"><a href="/Vereadores/vereador.php?id=141" target="_blank">Enoque Rodrigues Da Costa</a></div></div>   
+    
+</div>
+
+<div id="total"> 13 </br> vereadores</div>
+
+<div class="txtfraco" style="float:left"> <p>* clique nos nomes dos vereadores para conhecê-los!</p></div>
+
+</div>

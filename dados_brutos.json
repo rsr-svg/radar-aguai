@@ -1,6 +1,6 @@
 {
- "_nota": "Amostra real coletada do site da Camara Municipal de Aguai em 27/12/2026. Nao e a base completa: serve para o site funcionar e para validar o pipeline. Rode coletor.py para a base inteira.",
- "coletado_em": "2026-12-27",
+ "_nota": "Coletado automaticamente do site da Camara Municipal de Aguai.",
+ "coletado_em": "2026-12-27T16:50:22",
  "fonte": "https://aguai.sp.leg.br/",
  "vereadores": [
   {
@@ -30,7 +30,7 @@
   },
   {
    "id": 134,
-   "nome": "Valter Juscelino de Barros",
+   "nome": "Valter Juscelino De Barros",
    "partido": null
   },
   {
@@ -45,7 +45,7 @@
   },
   {
    "id": 137,
-   "nome": "Henrique de Camargo Settanni",
+   "nome": "Henrique De Camargo Settanni",
    "partido": null
   },
   {
@@ -65,11 +65,33 @@
   },
   {
    "id": 141,
-   "nome": "Enoque Rodrigues da Costa",
+   "nome": "Enoque Rodrigues Da Costa",
    "partido": null
   }
  ],
  "sessoes": [
+  {
+   "id": 1656,
+   "data": "2026-12-22",
+   "tipo": "Sessão Extraordinária",
+   "numero": 8,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
   {
    "id": 1654,
    "data": "2026-12-21",
@@ -91,6 +113,65 @@
     140,
     141
    ]
+  },
+  {
+   "id": 1653,
+   "data": "2026-12-14",
+   "tipo": "Sessão Ordinária",
+   "numero": 44,
+   "presentes": [
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1655,
+   "data": "2026-12-10",
+   "tipo": "Sessão Solene",
+   "numero": 5,
+   "presentes": [
+    124,
+    126,
+    131,
+    137,
+    138,
+    139,
+    140
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1651,
+   "data": "2026-12-07",
+   "tipo": "Sessão Ordinária",
+   "numero": 43,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
   },
   {
    "id": 1648,
@@ -115,6 +196,115 @@
    ]
   },
   {
+   "id": 1652,
+   "data": "2026-11-26",
+   "tipo": "Audiência Pública",
+   "numero": 6,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1647,
+   "data": "2026-11-23",
+   "tipo": "Sessão Ordinária",
+   "numero": 41,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1650,
+   "data": "2026-11-19",
+   "tipo": "Audiência Pública",
+   "numero": 5,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1646,
+   "data": "2026-11-16",
+   "tipo": "Sessão Ordinária",
+   "numero": 40,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1644,
+   "data": "2026-11-09",
+   "tipo": "Sessão Ordinária",
+   "numero": 39,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
    "id": 1643,
    "data": "2026-11-03",
    "tipo": "Sessao Ordinaria",
@@ -135,6 +325,27 @@
     140,
     141
    ]
+  },
+  {
+   "id": 1642,
+   "data": "2026-10-26",
+   "tipo": "Sessão Ordinária",
+   "numero": 37,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    141
+   ],
+   "np_declarado": null
   },
   {
    "id": 1641,
@@ -159,6 +370,28 @@
    ]
   },
   {
+   "id": 1640,
+   "data": "2026-10-13",
+   "tipo": "Sessão Ordinária",
+   "numero": 35,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
    "id": 1638,
    "data": "2026-10-05",
    "tipo": "Sessao Ordinaria",
@@ -178,6 +411,115 @@
     140,
     141
    ]
+  },
+  {
+   "id": 1639,
+   "data": "2026-10-01",
+   "tipo": "Audiência Pública",
+   "numero": 4,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1637,
+   "data": "2026-09-28",
+   "tipo": "Sessão Ordinária",
+   "numero": 33,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1636,
+   "data": "2026-09-23",
+   "tipo": "Audiência Pública",
+   "numero": 3,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1635,
+   "data": "2026-09-21",
+   "tipo": "Sessão Ordinária",
+   "numero": 32,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1634,
+   "data": "2026-09-17",
+   "tipo": "Audiência Pública",
+   "numero": 2,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
   },
   {
    "id": 1633,
@@ -200,6 +542,71 @@
    ]
   },
   {
+   "id": 1631,
+   "data": "2026-09-08",
+   "tipo": "Sessão Ordinária",
+   "numero": 30,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1630,
+   "data": "2026-08-31",
+   "tipo": "Sessão Ordinária",
+   "numero": 29,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1632,
+   "data": "2026-08-27",
+   "tipo": "Sessão Solene",
+   "numero": 3,
+   "presentes": [
+    119,
+    124,
+    126,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
    "id": 1629,
    "data": "2026-08-24",
    "tipo": "Sessao Ordinaria",
@@ -218,6 +625,28 @@
     140,
     141
    ]
+  },
+  {
+   "id": 1628,
+   "data": "2026-08-17",
+   "tipo": "Sessão Ordinária",
+   "numero": 27,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
   },
   {
    "id": 1627,
@@ -239,6 +668,50 @@
     140,
     141
    ]
+  },
+  {
+   "id": 1625,
+   "data": "2026-08-03",
+   "tipo": "Sessão Ordinária",
+   "numero": 25,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1626,
+   "data": "2026-07-14",
+   "tipo": "Sessão Extraordinária",
+   "numero": 7,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
   },
   {
    "id": 1624,
@@ -263,6 +736,723 @@
    ]
   },
   {
+   "id": 1619,
+   "data": "2026-07-06",
+   "tipo": "Sessão Ordinária",
+   "numero": 23,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1618,
+   "data": "2026-06-29",
+   "tipo": "Sessão Ordinária",
+   "numero": 22,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1623,
+   "data": "2026-06-25",
+   "tipo": "Sessão Solene",
+   "numero": 2,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1622,
+   "data": "2026-06-24",
+   "tipo": "Sessão Extraordinária",
+   "numero": 6,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1621,
+   "data": "2026-06-24",
+   "tipo": "Sessão Extraordinária",
+   "numero": 5,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1620,
+   "data": "2026-06-24",
+   "tipo": "Sessão Extraordinária",
+   "numero": 4,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1617,
+   "data": "2026-06-22",
+   "tipo": "Sessão Ordinária",
+   "numero": 21,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1616,
+   "data": "2026-06-15",
+   "tipo": "Sessão Ordinária",
+   "numero": 20,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1615,
+   "data": "2026-06-08",
+   "tipo": "Sessão Ordinária",
+   "numero": 19,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1614,
+   "data": "2026-06-01",
+   "tipo": "Sessão Ordinária",
+   "numero": 18,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1612,
+   "data": "2026-05-25",
+   "tipo": "Sessão Ordinária",
+   "numero": 17,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1613,
+   "data": "2026-05-18",
+   "tipo": "Sessão Extraordinária",
+   "numero": 3,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1611,
+   "data": "2026-05-18",
+   "tipo": "Sessão Ordinária",
+   "numero": 16,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1609,
+   "data": "2026-05-11",
+   "tipo": "Sessão Ordinária",
+   "numero": 15,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1608,
+   "data": "2026-05-04",
+   "tipo": "Sessão Ordinária",
+   "numero": 14,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1610,
+   "data": "2026-04-29",
+   "tipo": "Sessão Extraordinária",
+   "numero": 2,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1607,
+   "data": "2026-04-27",
+   "tipo": "Sessão Ordinária",
+   "numero": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1606,
+   "data": "2026-04-27",
+   "tipo": "Sessão Ordinária",
+   "numero": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1605,
+   "data": "2026-04-13",
+   "tipo": "Sessão Ordinária",
+   "numero": 11,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1604,
+   "data": "2026-04-06",
+   "tipo": "Sessão Ordinária",
+   "numero": 10,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1603,
+   "data": "2026-03-30",
+   "tipo": "Sessão Ordinária",
+   "numero": 9,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1601,
+   "data": "2026-03-23",
+   "tipo": "Sessão Ordinária",
+   "numero": 8,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1600,
+   "data": "2026-03-16",
+   "tipo": "Sessão Ordinária",
+   "numero": 7,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1602,
+   "data": "2026-03-12",
+   "tipo": "Audiência Pública",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1598,
+   "data": "2026-03-09",
+   "tipo": "Sessão Ordinária",
+   "numero": 6,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1599,
+   "data": "2026-03-05",
+   "tipo": "Sessão Solene",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1597,
+   "data": "2026-03-02",
+   "tipo": "Sessão Ordinária",
+   "numero": 5,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1595,
+   "data": "2026-02-23",
+   "tipo": "Sessão Ordinária",
+   "numero": 4,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1594,
+   "data": "2026-02-23",
+   "tipo": "Sessão Ordinária",
+   "numero": 3,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1596,
+   "data": "2026-02-12",
+   "tipo": "Sessão Extraordinária",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1591,
+   "data": "2026-02-09",
+   "tipo": "Sessão Ordinária",
+   "numero": 2,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1590,
+   "data": "2026-02-02",
+   "tipo": "Sessão Ordinária",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1588,
+   "data": "2025-12-23",
+   "tipo": "Sessão Extraordinária",
+   "numero": 5,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
    "id": 1587,
    "data": "2025-12-22",
    "tipo": "Sessao Ordinaria",
@@ -283,18 +1473,1200 @@
     140,
     141
    ]
+  },
+  {
+   "id": 1589,
+   "data": "2025-12-19",
+   "tipo": "Sessão Solene",
+   "numero": 5,
+   "presentes": [
+    119,
+    124,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1586,
+   "data": "2025-12-15",
+   "tipo": "Sessão Ordinária",
+   "numero": 42,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1585,
+   "data": "2025-12-08",
+   "tipo": "Sessão Ordinária",
+   "numero": 41,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1584,
+   "data": "2025-12-01",
+   "tipo": "Sessão Ordinária",
+   "numero": 40,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1583,
+   "data": "2025-11-27",
+   "tipo": "Audiência Pública",
+   "numero": 5,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1581,
+   "data": "2025-11-24",
+   "tipo": "Sessão Ordinária",
+   "numero": 39,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1580,
+   "data": "2025-11-17",
+   "tipo": "Sessão Ordinária",
+   "numero": 38,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1582,
+   "data": "2025-11-12",
+   "tipo": "Sessão Extraordinária",
+   "numero": 4,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1579,
+   "data": "2025-11-10",
+   "tipo": "Sessão Ordinária",
+   "numero": 37,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1574,
+   "data": "2025-11-03",
+   "tipo": "Sessão Ordinária",
+   "numero": 36,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1573,
+   "data": "2025-11-03",
+   "tipo": "Sessão Ordinária",
+   "numero": 35,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1578,
+   "data": "2025-10-31",
+   "tipo": "Sessão Solene",
+   "numero": 4,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1575,
+   "data": "2025-10-23",
+   "tipo": "Sessão Extraordinária",
+   "numero": 2,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1576,
+   "data": "2025-10-23",
+   "tipo": "Sessão Extraordinária",
+   "numero": 3,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1572,
+   "data": "2025-10-20",
+   "tipo": "Sessão Ordinária",
+   "numero": 34,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1571,
+   "data": "2025-10-13",
+   "tipo": "Sessão Ordinária",
+   "numero": 33,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1569,
+   "data": "2025-10-06",
+   "tipo": "Sessão Ordinária",
+   "numero": 32,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1564,
+   "data": "2025-09-29",
+   "tipo": "Sessão Ordinária",
+   "numero": 31,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1570,
+   "data": "2025-09-25",
+   "tipo": "Audiência Pública",
+   "numero": 4,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1568,
+   "data": "2025-09-23",
+   "tipo": "Audiência Pública",
+   "numero": 3,
+   "presentes": [],
+   "np_declarado": null
+  },
+  {
+   "id": 1563,
+   "data": "2025-09-22",
+   "tipo": "Sessão Ordinária",
+   "numero": 30,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1567,
+   "data": "2025-09-18",
+   "tipo": "Audiência Pública",
+   "numero": 2,
+   "presentes": [],
+   "np_declarado": null
+  },
+  {
+   "id": 1565,
+   "data": "2025-09-16",
+   "tipo": "Audiência Pública",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1562,
+   "data": "2025-09-15",
+   "tipo": "Sessão Ordinária",
+   "numero": 29,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1561,
+   "data": "2025-09-08",
+   "tipo": "Sessão Ordinária",
+   "numero": 28,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1560,
+   "data": "2025-09-01",
+   "tipo": "Sessão Ordinária",
+   "numero": 27,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1558,
+   "data": "2025-08-25",
+   "tipo": "Sessão Ordinária",
+   "numero": 26,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1557,
+   "data": "2025-08-18",
+   "tipo": "Sessão Ordinária",
+   "numero": 25,
+   "presentes": [
+    119,
+    124,
+    126,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1559,
+   "data": "2025-08-14",
+   "tipo": "Sessão Solene",
+   "numero": 3,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1556,
+   "data": "2025-08-11",
+   "tipo": "Sessão Ordinária",
+   "numero": 24,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1554,
+   "data": "2025-08-04",
+   "tipo": "Sessão Ordinária",
+   "numero": 23,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1555,
+   "data": "2025-07-16",
+   "tipo": "Sessão Extraordinária",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1553,
+   "data": "2025-07-14",
+   "tipo": "Sessão Ordinária",
+   "numero": 22,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1552,
+   "data": "2025-07-07",
+   "tipo": "Sessão Ordinária",
+   "numero": 21,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1551,
+   "data": "2025-06-30",
+   "tipo": "Sessão Ordinária",
+   "numero": 20,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1550,
+   "data": "2025-06-23",
+   "tipo": "Sessão Ordinária",
+   "numero": 19,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1549,
+   "data": "2025-06-16",
+   "tipo": "Sessão Ordinária",
+   "numero": 18,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1548,
+   "data": "2025-06-09",
+   "tipo": "Sessão Ordinária",
+   "numero": 17,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1547,
+   "data": "2025-06-02",
+   "tipo": "Sessão Ordinária",
+   "numero": 16,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1546,
+   "data": "2025-05-26",
+   "tipo": "Sessão Ordinária",
+   "numero": 15,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1545,
+   "data": "2025-05-19",
+   "tipo": "Sessão Ordinária",
+   "numero": 14,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1544,
+   "data": "2025-05-12",
+   "tipo": "Sessão Ordinária",
+   "numero": 13,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1543,
+   "data": "2025-05-05",
+   "tipo": "Sessão Ordinária",
+   "numero": 12,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1542,
+   "data": "2025-04-28",
+   "tipo": "Sessão Ordinária",
+   "numero": 11,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1539,
+   "data": "2025-04-14",
+   "tipo": "Sessão Ordinária",
+   "numero": 10,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1537,
+   "data": "2025-04-07",
+   "tipo": "Sessão Ordinária",
+   "numero": 9,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1536,
+   "data": "2025-03-31",
+   "tipo": "Sessão Ordinária",
+   "numero": 8,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1538,
+   "data": "2025-03-28",
+   "tipo": "Sessão Solene",
+   "numero": 2,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1535,
+   "data": "2025-03-24",
+   "tipo": "Sessão Ordinária",
+   "numero": 7,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1534,
+   "data": "2025-03-17",
+   "tipo": "Sessão Ordinária",
+   "numero": 6,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1533,
+   "data": "2025-03-10",
+   "tipo": "Sessão Ordinária",
+   "numero": 5,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1532,
+   "data": "2025-02-24",
+   "tipo": "Sessão Ordinária",
+   "numero": 4,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1531,
+   "data": "2025-02-17",
+   "tipo": "Sessão Ordinária",
+   "numero": 3,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1530,
+   "data": "2025-02-10",
+   "tipo": "Sessão Ordinária",
+   "numero": 2,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1529,
+   "data": "2025-02-03",
+   "tipo": "Sessão Ordinária",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
+  },
+  {
+   "id": 1526,
+   "data": "2025-01-01",
+   "tipo": "Sessão Solene",
+   "numero": 1,
+   "presentes": [
+    119,
+    124,
+    126,
+    127,
+    131,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "np_declarado": null
   }
  ],
  "materias": [
-  {
-   "id": 63285,
-   "tipo": "INDICACAO",
-   "numero": 618,
-   "ano": 2025,
-   "autor_id": 137,
-   "situacao": "Encaminhado",
-   "ementa": "Solicita a reinstalação de placa de “PARE” e a execução de sinalização horizontal no cruzamento da Rua Francisco Lotufo com a Rua José Rodrigues de Freitas, no bairro Vila Bom Gosto, visando à segurança viária"
-  },
   {
    "id": 63293,
    "tipo": "INDICACAO",
@@ -305,148 +2677,13 @@
    "ementa": "Indica a instalação de espelhos nos banheiros do Complexo Educacional de Ensino Integral de Aguaí (CEMEIA)"
   },
   {
-   "id": 63243,
+   "id": 63285,
    "tipo": "INDICACAO",
-   "numero": 601,
-   "ano": 2025,
-   "autor_id": 140,
-   "situacao": "Encaminhado",
-   "ementa": "Indica a instalação de ventiladores na área de espera da Farmácia Municipal, visando ao conforto e ao bem-estar dos usuários"
-  },
-  {
-   "id": 63244,
-   "tipo": "INDICACAO",
-   "numero": 602,
+   "numero": 618,
    "ano": 2025,
    "autor_id": 137,
    "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo"
-  },
-  {
-   "id": 63245,
-   "tipo": "INDICACAO",
-   "numero": 603,
-   "ano": 2025,
-   "autor_id": 137,
-   "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar."
-  },
-  {
-   "id": 63246,
-   "tipo": "INDICACAO",
-   "numero": 604,
-   "ano": 2025,
-   "autor_id": 137,
-   "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”."
-  },
-  {
-   "id": 63247,
-   "tipo": "INDICACAO",
-   "numero": 605,
-   "ano": 2025,
-   "autor_id": 137,
-   "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos."
-  },
-  {
-   "id": 63248,
-   "tipo": "INDICACAO",
-   "numero": 606,
-   "ano": 2025,
-   "autor_id": 137,
-   "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)"
-  },
-  {
-   "id": 63249,
-   "tipo": "INDICACAO",
-   "numero": 607,
-   "ano": 2025,
-   "autor_id": 137,
-   "situacao": "Encaminhado",
-   "ementa": "Indica ao Senhor Prefeito Municipal a divulgação e a fixação de placas informativas, em todos os pontos de parada do município, contendo os horários e trajetos do transporte urbano gratuito, conforme lista oficial disponibilizada pela Administração"
-  },
-  {
-   "id": 63250,
-   "tipo": "INDICACAO",
-   "numero": 608,
-   "ano": 2025,
-   "autor_id": 137,
-   "situacao": "Encaminhado",
-   "ementa": "Indica ao Senhor Prefeito Municipal a realização imediata e periódica da limpeza, desobstrução e manutenção do sistema de drenagem de águas pluviais do município, incluindo bueiros, galerias e demais dispositivos, com prioridade para a região central e, de forma gradativa, para todos os bairros, especialmente aqueles com histórico de alagamentos"
-  },
-  {
-   "id": 63263,
-   "tipo": "INDICACAO",
-   "numero": 609,
-   "ano": 2025,
-   "autor_id": 138,
-   "situacao": "Encaminhado",
-   "ementa": "Indica a construção de um Mural Memorial da Rota dos Goiases localizado ao lado da Igreja Matriz"
-  },
-  {
-   "id": 63264,
-   "tipo": "INDICACAO",
-   "numero": 610,
-   "ano": 2025,
-   "autor_id": 138,
-   "situacao": "Encaminhado",
-   "ementa": "Indica a realização de limpeza e manutenção das calçadas da Rua Antônieta Destro, no Jardim Nova América"
-  },
-  {
-   "id": 63277,
-   "tipo": "INDICACAO",
-   "numero": 611,
-   "ano": 2025,
-   "autor_id": 138,
-   "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume"
-  },
-  {
-   "id": 63278,
-   "tipo": "INDICACAO",
-   "numero": 612,
-   "ano": 2025,
-   "autor_id": 138,
-   "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local"
-  },
-  {
-   "id": 63279,
-   "tipo": "INDICACAO",
-   "numero": 613,
-   "ano": 2025,
-   "autor_id": 138,
-   "situacao": "Encaminhado",
-   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão"
-  },
-  {
-   "id": 63280,
-   "tipo": "INDICACAO",
-   "numero": 614,
-   "ano": 2025,
-   "autor_id": 135,
-   "situacao": "Encaminhado",
-   "ementa": "Sugere ao Poder Executivo Municipal a abertura de espaço para o comércio local, com vistas à instalação e construção de restaurante às margens do Parque Interlagos, na área da represa municipal, com o objetivo de fomentar o turismo, a economia e a geração de empregos no Município de Aguaí."
-  },
-  {
-   "id": 63281,
-   "tipo": "INDICACAO",
-   "numero": 615,
-   "ano": 2025,
-   "autor_id": 135,
-   "situacao": "Encaminhado",
-   "ementa": "Solicita criação da Secretaria Municipal de Igualdade Racial e do Conselho Municipal de Promoção da Igualdade Racial"
-  },
-  {
-   "id": 63282,
-   "tipo": "INDICACAO",
-   "numero": 616,
-   "ano": 2025,
-   "autor_id": 135,
-   "situacao": "Encaminhado",
-   "ementa": "Indica ao Excelentíssimo Senhor Prefeito Municipal a denominação de logradouro ou prédio público com o nome da Ex-Vereador Elizandra Melo Panchieri"
+   "ementa": "Solicita a reinstalação de placa de “PARE” e a execução de sinalização horizontal no cruzamento da Rua Francisco Lotufo com a Rua José Rodrigues de Freitas, no bairro Vila Bom Gosto, visando à segurança viária"
   },
   {
    "id": 63283,
@@ -458,6 +2695,150 @@
    "ementa": "Indica ao Poder Executivo Municipal a realização de estudos, bem como a construção e implantação de rampas de acessibilidade nas proximidades dos pontos de ônibus do transporte circular localizados nos condomínios Jardim Rosas I e Jardim Rosas II"
   },
   {
+   "id": 63282,
+   "tipo": "INDICACAO",
+   "numero": 616,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Excelentíssimo Senhor Prefeito Municipal a denominação de logradouro ou prédio público com o nome da Ex-Vereador Elizandra Melo Panchieri"
+  },
+  {
+   "id": 63281,
+   "tipo": "INDICACAO",
+   "numero": 615,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Solicita criação da Secretaria Municipal de Igualdade Racial e do Conselho Municipal de Promoção da Igualdade Racial"
+  },
+  {
+   "id": 63280,
+   "tipo": "INDICACAO",
+   "numero": 614,
+   "ano": 2025,
+   "autor_id": 135,
+   "situacao": "Encaminhado",
+   "ementa": "Sugere ao Poder Executivo Municipal a abertura de espaço para o comércio local, com vistas à instalação e construção de restaurante às margens do Parque Interlagos, na área da represa municipal, com o objetivo de fomentar o turismo, a economia e a geração de empregos no Município de Aguaí."
+  },
+  {
+   "id": 63279,
+   "tipo": "INDICACAO",
+   "numero": 613,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a criação de uma floresta urbana no bairro Jardim Aeroporto, na área do antigo lixão"
+  },
+  {
+   "id": 63278,
+   "tipo": "INDICACAO",
+   "numero": 612,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a revitalização do Cruzeiro situado ao final da Rua Major Braga, no Bairro Vila Bom Gosto, com objetivo de promover a preservação histórica, cultural e religiosa do local"
+  },
+  {
+   "id": 63277,
+   "tipo": "INDICACAO",
+   "numero": 611,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou ao Executivo Municipal a necessidade de revitalização do Memorial 9 de Julho, localizado na Mina do Curtume"
+  },
+  {
+   "id": 63264,
+   "tipo": "INDICACAO",
+   "numero": 610,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a realização de limpeza e manutenção das calçadas da Rua Antônieta Destro, no Jardim Nova América"
+  },
+  {
+   "id": 63263,
+   "tipo": "INDICACAO",
+   "numero": 609,
+   "ano": 2025,
+   "autor_id": 138,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a construção de um Mural Memorial da Rota dos Goiases localizado ao lado da Igreja Matriz"
+  },
+  {
+   "id": 63250,
+   "tipo": "INDICACAO",
+   "numero": 608,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Senhor Prefeito Municipal a realização imediata e periódica da limpeza, desobstrução e manutenção do sistema de drenagem de águas pluviais do município, incluindo bueiros, galerias e demais dispositivos, com prioridade para a região central e, de forma gradativa, para todos os bairros, especialmente aqueles com histórico de alagamentos"
+  },
+  {
+   "id": 63249,
+   "tipo": "INDICACAO",
+   "numero": 607,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Indica ao Senhor Prefeito Municipal a divulgação e a fixação de placas informativas, em todos os pontos de parada do município, contendo os horários e trajetos do transporte urbano gratuito, conforme lista oficial disponibilizada pela Administração"
+  },
+  {
+   "id": 63248,
+   "tipo": "INDICACAO",
+   "numero": 606,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou sinalização viária e pintura de solo na Estrada Vicinal Júlio Duarte (“Três Fazendas”)"
+  },
+  {
+   "id": 63247,
+   "tipo": "INDICACAO",
+   "numero": 605,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou o reparo ou a substituição dos aros das tabelas de basquetebol das quadras localizadas no Parque Interlagos."
+  },
+  {
+   "id": 63246,
+   "tipo": "INDICACAO",
+   "numero": 604,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a instalação de placa de sinalização de mão única no cruzamento das Ruas Capitão Silva Borges e Consolação proibindo o sentido “centro-bairro”."
+  },
+  {
+   "id": 63245,
+   "tipo": "INDICACAO",
+   "numero": 603,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou, em caráter de urgência, a instalação de redutores de velocidade (lombadas) e sinalização de solo na Rua Braziliano de Oliveira Valim, Jardim dos Alpes, nas proximidades do Restaurante Bom Paladar."
+  },
+  {
+   "id": 63244,
+   "tipo": "INDICACAO",
+   "numero": 602,
+   "ano": 2025,
+   "autor_id": 137,
+   "situacao": "Encaminhado",
+   "ementa": "Reitera indicação que solicitou a realização de estudos para viabilizar a construção de passagens de pedestres e deficientes físicos por toda extensão da Avenida Miguel Biazzo"
+  },
+  {
+   "id": 63243,
+   "tipo": "INDICACAO",
+   "numero": 601,
+   "ano": 2025,
+   "autor_id": 140,
+   "situacao": "Encaminhado",
+   "ementa": "Indica a instalação de ventiladores na área de espera da Farmácia Municipal, visando ao conforto e ao bem-estar dos usuários"
+  },
+  {
    "id": 63200,
    "tipo": "INDICACAO",
    "numero": 594,
@@ -467,58 +2848,13 @@
    "ementa": "Solicita a instalação cobertura na área externa do Laboratório Clínico Municipal"
   },
   {
-   "id": 63184,
-   "tipo": "MOCAO",
-   "numero": 93,
+   "id": 63224,
+   "tipo": "PROJETO DE LEI ORDINARIA",
+   "numero": 118,
    "ano": 2025,
    "autor_id": null,
    "situacao": "Aprovado",
-   "ementa": "De aplausos - Ao Militar do Corpo de Bombeiros Leandro Augusto, ao gestor pedagógico Renato Ribeiro e à equipe da Fundación MAPFRE, pela viabilização do projeto educativo “Na Pista Certa” no município de Aguaí."
-  },
-  {
-   "id": 63186,
-   "tipo": "MOCAO",
-   "numero": 94,
-   "ano": 2025,
-   "autor_id": null,
-   "situacao": "Aprovado",
-   "ementa": "De aplausos - Ao atleta Marcello Franck pela destacada participação na 1ª Copa de Powerlifting de São José do Rio Preto."
-  },
-  {
-   "id": 63221,
-   "tipo": "MOCAO",
-   "numero": 95,
-   "ano": 2025,
-   "autor_id": null,
-   "situacao": "Aprovado",
-   "ementa": "De pesar - Pelo falecimento do Sr. Luiz Otávio Brandt Valim."
-  },
-  {
-   "id": 63226,
-   "tipo": "MOCAO",
-   "numero": 96,
-   "ano": 2025,
-   "autor_id": null,
-   "situacao": "Aprovado",
-   "ementa": "De pesar - Pelo falecimento da Sra. Irene de Abreu Berger."
-  },
-  {
-   "id": 63228,
-   "tipo": "MOCAO",
-   "numero": 97,
-   "ano": 2025,
-   "autor_id": null,
-   "situacao": "Aprovado",
-   "ementa": "De pesar - Pelo falecimento do Sr. Jorge Komei Nakazono."
-  },
-  {
-   "id": 62945,
-   "tipo": "PROJETO DE RESOLUCAO",
-   "numero": 5,
-   "ano": 2025,
-   "autor_id": null,
-   "situacao": "Aprovado",
-   "ementa": "Institui, no âmbito municipal, a honraria “Medalha Sargento Agnaldo Mariano dos Santos” e o Diploma de Honra ao Mérito ao militar das Forças Armadas residente ou nascido em Aguaí, e dá outras providências."
+   "ementa": "Autoriza o executivo municipal realizar abertura de crédito adicional suplementar no valor de R$ 26.203,22."
   },
   {
    "id": 63222,
@@ -530,64 +2866,4272 @@
    "ementa": "Autoriza o executivo municipal realizar abertura de crédito adicional especial no valor de R$ 950.000,00."
   },
   {
-   "id": 63224,
-   "tipo": "PROJETO DE LEI ORDINARIA",
-   "numero": 118,
+   "id": 63228,
+   "tipo": "MOCAO",
+   "numero": 97,
    "ano": 2025,
    "autor_id": null,
    "situacao": "Aprovado",
-   "ementa": "Autoriza o executivo municipal realizar abertura de crédito adicional suplementar no valor de R$ 26.203,22."
+   "ementa": "De pesar - Pelo falecimento do Sr. Jorge Komei Nakazono."
+  },
+  {
+   "id": 63226,
+   "tipo": "MOCAO",
+   "numero": 96,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento da Sra. Irene de Abreu Berger."
+  },
+  {
+   "id": 63221,
+   "tipo": "MOCAO",
+   "numero": 95,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De pesar - Pelo falecimento do Sr. Luiz Otávio Brandt Valim."
+  },
+  {
+   "id": 63186,
+   "tipo": "MOCAO",
+   "numero": 94,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De aplausos - Ao atleta Marcello Franck pela destacada participação na 1ª Copa de Powerlifting de São José do Rio Preto."
+  },
+  {
+   "id": 63184,
+   "tipo": "MOCAO",
+   "numero": 93,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "De aplausos - Ao Militar do Corpo de Bombeiros Leandro Augusto, ao gestor pedagógico Renato Ribeiro e à equipe da Fundación MAPFRE, pela viabilização do projeto educativo “Na Pista Certa” no município de Aguaí."
+  },
+  {
+   "id": 62945,
+   "tipo": "PROJETO DE RESOLUCAO",
+   "numero": 5,
+   "ano": 2025,
+   "autor_id": null,
+   "situacao": "Aprovado",
+   "ementa": "Institui, no âmbito municipal, a honraria “Medalha Sargento Agnaldo Mariano dos Santos” e o Diploma de Honra ao Mérito ao militar das Forças Armadas residente ou nascido em Aguaí, e dá outras providências."
   }
  ],
  "votacoes": [
   {
+   "sessao_id": 1588,
+   "materia_id": 63234,
+   "sim": null,
+   "nao": null
+  },
+  {
    "sessao_id": 1587,
    "materia_id": 63184,
-   "sim": 12,
-   "nao": 0
+   "sim": null,
+   "nao": null
   },
   {
    "sessao_id": 1587,
    "materia_id": 63186,
-   "sim": 12,
-   "nao": 0
+   "sim": null,
+   "nao": null
   },
   {
    "sessao_id": 1587,
    "materia_id": 63221,
-   "sim": 12,
-   "nao": 0
+   "sim": null,
+   "nao": null
   },
   {
    "sessao_id": 1587,
    "materia_id": 63226,
-   "sim": 12,
-   "nao": 0
+   "sim": null,
+   "nao": null
   },
   {
    "sessao_id": 1587,
    "materia_id": 63228,
-   "sim": 12,
-   "nao": 0
+   "sim": null,
+   "nao": null
   },
   {
    "sessao_id": 1587,
    "materia_id": 62945,
-   "sim": 12,
-   "nao": 0
+   "sim": null,
+   "nao": null
   },
   {
    "sessao_id": 1587,
    "materia_id": 63222,
-   "sim": 13,
-   "nao": 0
+   "sim": null,
+   "nao": null
   },
   {
    "sessao_id": 1587,
    "materia_id": 63224,
-   "sim": 12,
-   "nao": 0
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1586,
+   "materia_id": 63102,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1586,
+   "materia_id": 63103,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1586,
+   "materia_id": 63111,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1586,
+   "materia_id": 63121,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1586,
+   "materia_id": 62905,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1586,
+   "materia_id": 62980,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1586,
+   "materia_id": 63132,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63024,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63026,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63027,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63037,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63039,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63058,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63073,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63074,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63075,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63076,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63079,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63085,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 62860,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 62905,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 62980,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63041,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63081,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1585,
+   "materia_id": 63083,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1584,
+   "materia_id": 62998,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1584,
+   "materia_id": 63005,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1581,
+   "materia_id": 62946,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1581,
+   "materia_id": 62929,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1581,
+   "materia_id": 62930,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1581,
+   "materia_id": 62931,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1580,
+   "materia_id": 62919,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1580,
+   "materia_id": 62858,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1580,
+   "materia_id": 62884,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1580,
+   "materia_id": 62886,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1582,
+   "materia_id": 62937,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1579,
+   "materia_id": 62626,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1579,
+   "materia_id": 62851,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1574,
+   "materia_id": 62801,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1574,
+   "materia_id": 62802,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1574,
+   "materia_id": 62807,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1574,
+   "materia_id": 62812,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1574,
+   "materia_id": 62686,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1574,
+   "materia_id": 62759,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1573,
+   "materia_id": 62755,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1573,
+   "materia_id": 62428,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1573,
+   "materia_id": 62686,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1573,
+   "materia_id": 62712,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1576,
+   "materia_id": 62785,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1572,
+   "materia_id": 62673,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1572,
+   "materia_id": 62676,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1572,
+   "materia_id": 62694,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1572,
+   "materia_id": 62698,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1572,
+   "materia_id": 62428,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1572,
+   "materia_id": 62695,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1571,
+   "materia_id": 62631,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1571,
+   "materia_id": 62634,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1571,
+   "materia_id": 62640,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1571,
+   "materia_id": 62653,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1571,
+   "materia_id": 62398,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1571,
+   "materia_id": 62400,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1571,
+   "materia_id": 62664,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1569,
+   "materia_id": 62599,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1569,
+   "materia_id": 62593,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1569,
+   "materia_id": 62614,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1569,
+   "materia_id": 62567,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1569,
+   "materia_id": 62398,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1569,
+   "materia_id": 62400,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1564,
+   "materia_id": 62549,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1564,
+   "materia_id": 62530,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1564,
+   "materia_id": 62534,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1564,
+   "materia_id": 62535,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1564,
+   "materia_id": 62547,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1564,
+   "materia_id": 62518,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1564,
+   "materia_id": 62402,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1563,
+   "materia_id": 62489,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1563,
+   "materia_id": 62476,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1563,
+   "materia_id": 62350,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1563,
+   "materia_id": 62460,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1563,
+   "materia_id": 62463,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1563,
+   "materia_id": 62504,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1562,
+   "materia_id": 62437,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1562,
+   "materia_id": 62438,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1562,
+   "materia_id": 62452,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1562,
+   "materia_id": 62350,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1562,
+   "materia_id": 62411,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1562,
+   "materia_id": 62425,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1562,
+   "materia_id": 62458,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1561,
+   "materia_id": 62387,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1561,
+   "materia_id": 62388,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1561,
+   "materia_id": 62391,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1561,
+   "materia_id": 62382,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1561,
+   "materia_id": 62312,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1560,
+   "materia_id": 62343,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1560,
+   "materia_id": 62293,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1560,
+   "materia_id": 62354,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1560,
+   "materia_id": 62312,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1558,
+   "materia_id": 62288,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1558,
+   "materia_id": 62209,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1558,
+   "materia_id": 62273,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1558,
+   "materia_id": 62310,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 62261,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 62224,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 61498,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 62209,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 62246,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 62259,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 62269,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1557,
+   "materia_id": 61500,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1556,
+   "materia_id": 61886,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1556,
+   "materia_id": 62173,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1556,
+   "materia_id": 61500,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1554,
+   "materia_id": 62075,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1554,
+   "materia_id": 62095,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1554,
+   "materia_id": 62098,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1555,
+   "materia_id": 62076,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1555,
+   "materia_id": 62081,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1555,
+   "materia_id": 62083,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1555,
+   "materia_id": 62085,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1555,
+   "materia_id": 62087,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1553,
+   "materia_id": 62044,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1553,
+   "materia_id": 62020,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1552,
+   "materia_id": 61797,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1552,
+   "materia_id": 61920,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61952,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61864,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61865,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61866,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61867,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61868,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61870,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61871,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61872,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61873,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61874,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61875,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61876,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61877,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61931,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1551,
+   "materia_id": 61933,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1550,
+   "materia_id": 61896,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1550,
+   "materia_id": 61741,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1549,
+   "materia_id": 61795,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1549,
+   "materia_id": 61495,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1549,
+   "materia_id": 61660,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1549,
+   "materia_id": 61709,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1549,
+   "materia_id": 61741,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1549,
+   "materia_id": 61792,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1549,
+   "materia_id": 61826,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1548,
+   "materia_id": 61660,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1548,
+   "materia_id": 61765,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1547,
+   "materia_id": 61698,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1547,
+   "materia_id": 61678,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1547,
+   "materia_id": 61723,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1547,
+   "materia_id": 61727,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1547,
+   "materia_id": 61624,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1547,
+   "materia_id": 61707,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1546,
+   "materia_id": 61657,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1546,
+   "materia_id": 61540,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1546,
+   "materia_id": 61424,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1546,
+   "materia_id": 61490,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1546,
+   "materia_id": 61624,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61582,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61600,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61540,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61424,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61490,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61520,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61535,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1545,
+   "materia_id": 61603,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1544,
+   "materia_id": 61514,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1544,
+   "materia_id": 61515,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1544,
+   "materia_id": 61552,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1544,
+   "materia_id": 61557,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1543,
+   "materia_id": 61492,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1543,
+   "materia_id": 61443,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1543,
+   "materia_id": 61470,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1543,
+   "materia_id": 61324,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1543,
+   "materia_id": 61446,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1543,
+   "materia_id": 61468,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61412,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61396,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61397,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61273,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61324,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61392,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61410,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1542,
+   "materia_id": 61416,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61123,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61139,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61140,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61273,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61342,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61351,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61353,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1539,
+   "materia_id": 61355,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1537,
+   "materia_id": 61268,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1537,
+   "materia_id": 61294,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1537,
+   "materia_id": 61123,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1537,
+   "materia_id": 61139,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1537,
+   "materia_id": 61140,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1537,
+   "materia_id": 61295,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1537,
+   "materia_id": 61297,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1535,
+   "materia_id": 61165,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1535,
+   "materia_id": 61170,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1535,
+   "materia_id": 61172,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1535,
+   "materia_id": 60955,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1535,
+   "materia_id": 61111,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1535,
+   "materia_id": 61150,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 61021,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 61032,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 61085,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 60682,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 60955,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 61003,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 61005,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 61073,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1534,
+   "materia_id": 61075,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 61000,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 61001,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60682,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60691,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60867,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60868,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60951,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60953,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60975,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60988,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1533,
+   "materia_id": 60990,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60924,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60921,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60922,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60925,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60930,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60941,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60680,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60690,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60691,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1532,
+   "materia_id": 60935,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1531,
+   "materia_id": 60838,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1531,
+   "materia_id": 60873,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1531,
+   "materia_id": 60680,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1531,
+   "materia_id": 60686,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1531,
+   "materia_id": 60690,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1531,
+   "materia_id": 60791,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1531,
+   "materia_id": 60792,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1530,
+   "materia_id": 60754,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1530,
+   "materia_id": 60607,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1530,
+   "materia_id": 60670,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1530,
+   "materia_id": 60697,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1530,
+   "materia_id": 60746,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1530,
+   "materia_id": 60684,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1656,
+   "materia_id": 66438,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66325,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66373,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66405,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66409,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66410,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66424,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66386,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66450,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66462,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66257,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66382,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66191,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66298,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 65881,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 65895,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66101,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66157,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66212,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66222,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66224,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1654,
+   "materia_id": 66226,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66303,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66311,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66273,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66288,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66378,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 65940,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66105,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 65881,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 65895,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66101,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66157,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66212,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66222,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66224,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1653,
+   "materia_id": 66226,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66172,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66179,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66180,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66181,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66193,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66198,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66201,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66187,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66197,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66113,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66131,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66104,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66132,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66093,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66195,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66015,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66077,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66079,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66081,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66086,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66050,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 65940,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1651,
+   "materia_id": 66105,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66106,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66109,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66110,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66114,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66042,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66057,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66059,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66070,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66072,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66083,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66015,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66077,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66079,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66081,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66086,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1648,
+   "materia_id": 66050,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1647,
+   "materia_id": 66068,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1647,
+   "materia_id": 66031,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1647,
+   "materia_id": 66091,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1647,
+   "materia_id": 66092,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1646,
+   "materia_id": 65982,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1646,
+   "materia_id": 65983,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1646,
+   "materia_id": 65860,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1646,
+   "materia_id": 65868,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1646,
+   "materia_id": 65906,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1646,
+   "materia_id": 65923,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1644,
+   "materia_id": 65953,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1644,
+   "materia_id": 65648,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1644,
+   "materia_id": 65860,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1644,
+   "materia_id": 65862,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1644,
+   "materia_id": 65868,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1644,
+   "materia_id": 65906,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65888,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65890,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65894,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 64519,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65232,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65648,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65721,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65730,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65733,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65735,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65738,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65748,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65752,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65755,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65757,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65759,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65761,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1643,
+   "materia_id": 65790,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65840,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65737,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 64519,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65232,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65426,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65721,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65730,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65733,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65735,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65738,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65748,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65752,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65755,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65757,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65759,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65761,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1642,
+   "materia_id": 65790,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1641,
+   "materia_id": 65776,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1641,
+   "materia_id": 65426,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1641,
+   "materia_id": 65516,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1640,
+   "materia_id": 65388,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1640,
+   "materia_id": 65516,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1640,
+   "materia_id": 65519,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1640,
+   "materia_id": 65659,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1638,
+   "materia_id": 65635,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1638,
+   "materia_id": 65615,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1638,
+   "materia_id": 65519,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1638,
+   "materia_id": 65522,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1637,
+   "materia_id": 65136,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1637,
+   "materia_id": 65401,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1637,
+   "materia_id": 65480,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1637,
+   "materia_id": 65486,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1635,
+   "materia_id": 65476,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1635,
+   "materia_id": 65136,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1635,
+   "materia_id": 65401,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1635,
+   "materia_id": 65480,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1635,
+   "materia_id": 65486,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1633,
+   "materia_id": 65459,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1633,
+   "materia_id": 65462,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1633,
+   "materia_id": 65391,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1633,
+   "materia_id": 64600,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1633,
+   "materia_id": 65371,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 65394,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 65420,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 65396,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 65397,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 65414,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 64600,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 65365,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1631,
+   "materia_id": 65371,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1630,
+   "materia_id": 65367,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1630,
+   "materia_id": 65343,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1630,
+   "materia_id": 65134,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65272,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65302,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65311,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65323,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65123,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65115,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65140,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65221,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1629,
+   "materia_id": 65134,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1628,
+   "materia_id": 65252,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1628,
+   "materia_id": 64977,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1628,
+   "materia_id": 64566,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1628,
+   "materia_id": 64913,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65148,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65152,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65175,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65179,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65195,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65196,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65199,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65166,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65167,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65168,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65169,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65170,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65172,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65180,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65181,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65184,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65185,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65186,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1627,
+   "materia_id": 65187,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64974,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 65015,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 65016,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 65031,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 65046,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 65007,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 65009,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64935,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64829,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64830,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64831,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64893,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64902,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64566,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1625,
+   "materia_id": 64913,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1626,
+   "materia_id": 65047,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64924,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64930,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64931,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64953,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64976,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64811,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64880,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64882,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64895,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64904,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64907,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64951,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64987,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64769,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64792,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64808,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64829,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64830,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64831,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64893,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1624,
+   "materia_id": 64902,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64848,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64850,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64851,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64855,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64888,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64891,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64744,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64746,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64317,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64609,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64633,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64665,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64709,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64769,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64792,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1619,
+   "materia_id": 64808,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64734,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64741,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64751,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64772,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64775,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64788,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64789,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64537,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64540,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64568,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64569,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64617,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64317,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64609,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64633,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64665,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1618,
+   "materia_id": 64709,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1622,
+   "materia_id": 64669,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1621,
+   "materia_id": 64667,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1620,
+   "materia_id": 64797,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64683,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64696,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64701,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64682,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64718,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64537,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64540,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64543,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64568,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64569,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1617,
+   "materia_id": 64617,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1616,
+   "materia_id": 64636,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1615,
+   "materia_id": 64222,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1615,
+   "materia_id": 64436,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1615,
+   "materia_id": 64447,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1615,
+   "materia_id": 64457,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64525,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64526,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64222,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64346,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64412,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64436,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64443,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64447,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1614,
+   "materia_id": 64457,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64469,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64473,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64435,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64470,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64476,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64393,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64344,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64256,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64346,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64380,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64381,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1612,
+   "materia_id": 64412,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1613,
+   "materia_id": 64433,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1611,
+   "materia_id": 64384,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1611,
+   "materia_id": 64396,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1611,
+   "materia_id": 64400,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1611,
+   "materia_id": 64402,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1611,
+   "materia_id": 64256,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1609,
+   "materia_id": 64366,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1609,
+   "materia_id": 64325,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1609,
+   "materia_id": 64331,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1609,
+   "materia_id": 64352,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1609,
+   "materia_id": 64286,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1609,
+   "materia_id": 64248,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1609,
+   "materia_id": 64262,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1608,
+   "materia_id": 64272,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1608,
+   "materia_id": 64260,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1608,
+   "materia_id": 64268,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1608,
+   "materia_id": 64273,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1608,
+   "materia_id": 64274,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1610,
+   "materia_id": 64200,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 64242,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 64243,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 64165,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 63922,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 63924,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 64107,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 64136,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 64139,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1607,
+   "materia_id": 64200,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1606,
+   "materia_id": 64159,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1606,
+   "materia_id": 64172,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1606,
+   "materia_id": 63772,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1606,
+   "materia_id": 63922,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1606,
+   "materia_id": 63924,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1606,
+   "materia_id": 64107,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64102,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64103,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64105,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64108,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64126,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 63772,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64057,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64059,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1605,
+   "materia_id": 64010,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 63944,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 63958,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 63961,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64017,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64018,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64023,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64030,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 63998,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64001,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64005,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 63566,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64020,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64045,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64048,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64052,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64055,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1604,
+   "materia_id": 64063,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63847,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63872,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63899,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63910,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63914,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63915,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63959,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63968,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63911,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63912,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63891,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63566,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63905,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1603,
+   "materia_id": 63974,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63878,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63886,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63887,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63472,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63807,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63811,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63816,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63833,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63835,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1601,
+   "materia_id": 63868,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1600,
+   "materia_id": 63472,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1600,
+   "materia_id": 63672,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1600,
+   "materia_id": 63676,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1600,
+   "materia_id": 63792,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1600,
+   "materia_id": 63796,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63605,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63623,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63654,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63682,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63684,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63710,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63740,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63741,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63742,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63752,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1598,
+   "materia_id": 63392,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1597,
+   "materia_id": 63515,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1597,
+   "materia_id": 63401,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1597,
+   "materia_id": 63459,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1597,
+   "materia_id": 63524,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1597,
+   "materia_id": 63658,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1597,
+   "materia_id": 63660,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1597,
+   "materia_id": 63392,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63557,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63631,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63651,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63645,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63655,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63523,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63482,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63486,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63671,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63363,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63384,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63386,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1595,
+   "materia_id": 63426,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63511,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63534,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63539,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63540,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63547,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63363,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63384,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63386,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63426,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63543,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63548,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63553,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1594,
+   "materia_id": 63563,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1596,
+   "materia_id": 63560,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1591,
+   "materia_id": 63318,
+   "sim": null,
+   "nao": null
+  },
+  {
+   "sessao_id": 1591,
+   "materia_id": 63474,
+   "sim": null,
+   "nao": null
   }
- ],
- "amostra": true
+ ]
 }

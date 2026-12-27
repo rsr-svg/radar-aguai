@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sessões Plenárias - Câmara Municipal de Aguaí</title>
+
+	<link rel="stylesheet" href="/_css/principal.css?vs=1" type="text/css">
+
+	<style>
+		body#pai {
+			overflow-x: hidden;
+		}
+		main {
+			padding: 0 0 0 3%;
+			width: 94%;
+			min-height: calc(100vh - 262px);
+		}
+
+		h5 {
+			color: #333;
+			padding: 5px;
+		}
+
+		label {
+			margin-left: 1%;
+		}
+
+		select {
+			padding: 4px 8px;
+		}
+
+		.btn3 {
+			margin-left: 2%;
+		}
+
+		.tab {
+			width: 98%;
+			margin: 20px 0 20px 1%;
+			border: 1px solid #666;
+			border-radius: 5px;
+			float: left;
+			padding: 2px;
+		}
+
+		.tab .tit {
+			background-color: #069;
+			float: left;
+			width: 100%;
+			border-bottom: 1px solid #2f2f2e;
+		}
+
+		.tab .tit div {
+			color: #fff !important;
+		}
+
+		.tab .lin div {
+			float: left;
+			padding: 4px 0;
+			color: #444;
+			width: 9%;
+			text-align: center;
+		}
+
+		.par {
+			background-color: #dedede;
+		}
+
+		
+
+		.tab .lin div.ev {
+			width: 25%;
+			text-align: left;
+			padding-left: 1% !important;
+		}
+
+		.tab .lin div.obs {
+			width: 18%;
+			text-align: left;
+			padding-left: .5% !important;
+		}
+		
+		.tab .lin div.obs a{
+			color: #333;
+			cursor:help;
+		}
+		.tab .lin div.obs i {
+			color: #666;
+			cursor: help;
+			display: inline-block;
+			height: 20px;
+			width: 100%;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.tab .lin div.obs u{
+			display: none;
+		}
+
+		.tab .lin {
+			float: left;
+			width: 100%;
+			border-bottom: 1px solid #ccc;
+		}
+
+		.tab .lin:last-child {
+			border-bottom: 0;
+		}
+
+
+		.tab .tit a:hover {
+			color: #9cf;
+		}
+
+
+		.tab .lin div+div {
+			border-left: 1px solid #eee;
+		}
+
+		.tab .tel img {
+			vertical-align: middle;
+			width: 16px;
+			height: 16px;
+		}
+
+
+
+
+
+
+
+
+
+
+
+		a.linkSessao,
+		#grid a {
+			color: #026;
+		}
+
+		a.linkSessao:hover,
+		#grid a:hover {
+			color: #39C;
+		}
+
+		i.sprite-infoI {
+			float: none;
+			display: inline-block;
+			vertical-align: middle;
+		}
+
+
+		@media screen and (max-width: 1250px) {
+			
+
+			main {
+				width: 100%;
+				padding: 0;
+			}
+
+			.tab .lin div.ev {
+				width: 30%;
+			}
+
+			.tab .lin div.obs {
+				width: 13%;
+			}
+		}
+
+		
+
+
+
+		@media screen and (max-width: 950px) {
+			.tab .lin div {
+				width: 10%;
+			}
+			.tab .lin div.ev {
+				width: 32%;
+			}
+
+			.tab .lin div.obs {
+				width: 5%;
+			}
+		}
+
+
+		/*balão flutuenta*/
+		@media screen and (min-width: 790px) {
+			a.comBalao {
+				position: relative;
+				display: inline;
+			}
+
+			a.comBalao span {
+				position: absolute;
+				margin-left: -112px;
+				bottom: 30px;
+				left: 50%;
+				visibility: hidden;
+				color: #000;
+				border-radius: 6px;
+				padding: 6px 10px;
+				line-height: 19px;
+				border: 2px solid #777;
+				z-index: 999;
+				text-align: center;
+
+				width: 200px;
+				color: #000;
+				background: #FFF;
+				box-shadow: 2px 2px 5px #789;
+			}
+
+			a.comBalao span:after {
+				content: '';
+				position: absolute;
+				top: 100%;
+				left: 50%;
+				margin-left: -8px;
+				border-top: 8px solid #525252;
+				border-right: 8px solid transparent;
+				border-left: 8px solid transparent;
+			}
+
+			a:hover.comBalao span {
+				margin-left: -110px;
+				visibility: visible;
+				opacity: 1;
+			}
+
+
+			.comBalao span img {
+				vertical-align: top;
+				margin-right: 5px;
+			}
+
+			a:hover.comBalao span {
+				margin-left: -110px;
+				opacity: 1;
+			}
+		}
+
+		@media screen and (max-width: 789px) {
+			h5 img {
+				display: none;
+			}
+			form#form {
+    			text-align: center;
+			}
+
+			select {
+    			margin-bottom: 12px;
+			}
+			
+			.lin.tit {
+				display: none;
+			}
+
+			.tab .lin {
+    			padding-bottom: 25px;
+			}
+
+			.tab .lin div.ev {
+				padding: 4px 0% !important;
+				font-size: 16px;
+				background-color: #069;
+				width: 100%;
+				text-align: center;
+			}
+
+			.tab .lin div.ev a {
+				color: #fff;
+			}
+
+
+			.tab .lin div.ev a:hover {
+				color:#6cf;
+			}
+
+			.tab .lin div.obs {
+        		width: 100%;
+    		}
+
+			.tab .lin div.obs i {
+				cursor: default;
+				height: auto;
+				white-space: normal;
+				margin: 5px 2px 0 10px;
+			}
+
+			.tab .lin div.obs span {
+        		display: none;
+    		}
+
+			.tab .lin div {
+				width: auto;
+			}
+
+			.c a.comBalao {
+				border: 1px solid #8c94ac;
+				padding: 2px 12px 2px 0;
+				margin: 10px 0 0 10px;
+				display: inline-block;
+				border-radius: 7px;
+				background-color: #fbf8ec;
+				color: #346;
+			}
+			.c a.comBalao:hover {
+				color: #39C;
+			}
+
+			.c a.comBalao span {
+				border-right: 1px solid #999;
+				padding: 3px 3px 3px 8px;
+				margin-right: 4px;
+				display: inline-block;
+				height: 24px;
+				width: 150px;
+			}
+
+			.c a.comBalao span img {
+				float: left;
+        		margin: 2px;
+			}
+			.c a.comBalao img:first-child {
+				margin: 0!important;
+			}
+			.c a.comBalao img {
+				margin:0;
+				vertical-align: middle;
+			}
+		}
+
+		@media screen and (max-width: 534px) {
+			label {
+				display: none;
+			}
+		}
+		@media screen and (max-width: 534px) {
+			.tab {
+				padding: 2px .5%;
+				margin-left: .5%;
+			}
+			label {
+				display: none;
+			}
+			select{
+				width: 90%;
+				text-align: center;
+				padding: 8px 0;
+				margin-bottom: 8px;
+			}
+			.btn3 {
+				margin-left: 0;
+				padding: 5px 32%;
+			}
+		}
+	</style>
+
+	<script src="/_js/jquery-3.3.1.min.js"></script>
+	<script src="/_js/ScriptGeral.js"> </script>
+
+	<script>
+		$(document).ready(function() {
+
+			//Busca de dados
+			$('.btn3').click(function() {
+				BuscaDados();
+			});
+
+			function BuscaDados() {
+				$("#frame").html('<p class="alinhaCentro"><br><br>&nbsp; <img src="/img/carregando.gif" alt="carregando" width="32" height="32" align="absmiddle"> &nbsp; Buscando dados </p>');
+				$("#frame").load(encodeURI("index_frame.php?tipo=" + $("#tipo").val() + "&ano=" + $("#ano").val() + "&ord=" + $("#ord").val()));
+			}
+			BuscaDados();
+
+			$('#frame').on('click', '.lkPauta', function(e) {
+				e.preventDefault();
+				url = $(this).attr('href');
+				popup(url, 800, 600, 'Pauta');
+			});
+
+			corrigeNumPresentes = function(idEvento,np){
+					$("#l"+idEvento+" n").text(np);
+					console.log("Número de presentes atualizado! - $('#l'+idEvento+' n').text(np);");
+			}
+
+		});
+	</script>
+</head>
+
+<body id="pai">
+	<div id="mask"></div>
+<div id="dialog" class="dialog">
+    <a class="dialogClose">✖</a>
+    <div class="dialogMain"></div>
+</div>
+
+<!-- Acessibilidade -->
+<div id="dialogAcessibilidade" class="dialog">
+    <a class="dialogClose">✖</a>
+    <div class="dialogMain"></div>
+</div>
+<div id="acessibilidadeSup">
+     Acessibilidade: 
+    <button title="Aumentar Fonte" class="acessibilidade">A+</button>
+    <button onclick="toggleContraste()" title="Alto Contraste" style="font-size: 17px;">◐</button>
+    <button title="Libras" class="acessibilidade">✌🏻</button>
+    <button onclick="lerPagina()" title="Ouvir Página">🔊</button>
+</div>
+<a href="#" id="acessibilidade" class="acessibilidade">
+    <span>ACESSIBILIDADE</span>
+    <img src="/img/transparencia/acessibilidadeB4.png" alt="">
+</a>
+
+<!-- Página Pai -->
+<div id="backPai">
+    <div id="divPai">
+        <header>
+
+            <div class="cabec">
+                <a href="/"><i id="brasao"></i></a>
+                <!--<a href="/"><img src="/img/txt_camaradeaguai.png" alt=""/></a> -->
+                <span id="txt_camaraAguai">Câmara Municipal de Aguaí</span>
+                <span id="txt_estSP">Estado de São Paulo</span>
+            </div>
+            <!-- xxx MENU xxx  -->
+            <div class="exibeEmMobile btnMenu">
+                <div></div>
+            </div>
+            <nav>
+
+                <ul class="mn">
+                    <li>
+                        <span class="label icon-search"></span>
+                        <div id="mn_busca" class="caixa_mn" style="padding-top: 15px;">
+                            <div class="btn_mn"><a href="/"><i class="sprite-home"></i> Página Inicial</a></div>
+                            <div class="btn_mn"><a href="/home/MapaDoSite.php"><i class="sprite-mapaSite"></i> Mapa do
+                                    Site</a></div>
+                            <h2 id="bscSite">Buscar no site</h2>
+                            <form action="/home/buscar.php" method="get" id="frmBuscaNoSite">
+                                <input type="text"  name="q" id="txtBuscaNoSite" value=""  maxlength="50" class="caixaTxt" list="termos">
+                                
+                                
+                                <datalist id="termos">
+                                    <option value="Fele Conosco, Atendimento">/FaleConosco/</option>
+                                    <option value="Contatos, e-mail, email">/FaleConosco/?p=msg</option>
+                                    <option value="Acesso a Informação, e-Sic">/FaleConosco/?p=esic</option>
+                                    <option value="Leis, portarias, decretos, resolução, normas">/Docs/normas/</option>
+                                    <option value="Matérias Legislativas, projetos, indicação, moção, requerimento, proposituras">/Docs/materias/</option>
+                                    <option value="TV Câmara - Transmissão ao vivo das sessões - vídeo, pauta, ata">/Sessoes/TVCMA/</option>
+                                    <option value="Sessão Plenária Legislativa - vídeo, pauta, ata">/Sessoes/TVCMA/</option>
+                                    <option value="Vereadores, dados e ações, votos, propostas, partido">/Vereadores/</option>
+                                    <option value="Funcionários, funções, atribuições">/Camara/funcionarios.php</option>
+                                    <option value="Portal Transparência, LGPD - proteção de dados, carta de serviços">/Transparencia/</option>
+                                    
+                                    <option value="Estrutura Administrativa, organograma">/Camara/camara.php</option>
+                                    <option value="telefones">/FaleConosco/?p=tel</option>
+                                    <option value="Comissões">/Vereadores/comissoes.php</option>
+                                    <option value="Mesa Disretora, Administração">/Camara/mesa.php</option>
+                                    <option value="Galeria de Presidentes">/Camara/GaleriaPresident.php</option>
+                                    <option value="Aguaí">/Cidade/AspectosGerais.php</option>
+                                    <option value="Aguaí, história">/Cidade/Historico.php</option>
+                                    <option value="Prefeito">/Cidade/Executivo.php</option>
+                                    <option value="Símbolo, brasão, bandeira">/Cidade/Simbolos.php</option>
+
+                                    <option value="Transparência — Compras, Contratações e Concursos Públicos">/Transparencia/Compras/</option>
+                                    <option value="Transparência — Plano Anual de Contratações">/Transparencia/ComprasPlanoAnual/</option>
+                                    <option value="Contratos - Transparência">/Transparencia/Contratos/</option>
+                                    <option value="Julgamento - Contas da Prefeitura">/Transparencia/julgamentoExecutivo/</option>
+                                    <option value="Julgamento - Contas da Câmara">/Transparencia/julgamentoLegislativo/</option>
+                                    <option value="Relatórios de Atividades e Prestação de Contas">/Transparencia/rel_atividades_prestacao_contas/</option>
+                                    <option value="Símbolo, brasão, bandeira">/Cidade/Simbolos.php</option>
+
+
+                                    <option value="Carta de serviços ao usuário">https://aguai.sp.leg.br/Transparencia/carta_servicos_aguai.html</option>
+
+                                    <option value="Diário Oficial, publicações, imprensa">https://imprensaoficialmunicipal.com.br/aguai</option>
+
+                                    <option value="Leis Compiladas">https://aguai.cespro.com.br/</option>
+                                    <option value="Regimento Interno">https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=2007007?cdMunicipio=8614&cdTipoDiploma=25006</option>
+                                    <option value="Lei Orgânica">https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=99992?cdMunicipio=8614&cdTipoDiploma=25005</option>
+
+                                    
+                                    <option value="Relatório de Gestão Fiscal - RGF">https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA==/consulta/320031</option>
+                                    <option value="Dados abertos">https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA==/dados-abertos</option>
+                                    
+                                    <option value="Remuneração dos Servidores - funcionários, salários">https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA==/consulta/320033</option>
+
+
+                                </datalist>
+                                
+                                
+                                <input type="button" name="bq" value="Buscar" class="btn" style=" float:none" id="btnBuscaNoSite">
+                            </form>
+
+                        </div>
+                    </li>
+
+                    <li><span class="label">A Câmara</span>
+                        <div id="mn_cam" class="caixa_mn">
+
+                            <div class="btn_mn"><a href="/Camara/camara.php"><i class="sprite-home"></i> Quem Somos</a>
+                            </div>
+                            <div class="btn_mn"><a href="/Vereadores/"><i class=" sprite-mn_ver"></i> Vereadores</a>
+                            </div>
+                            <div class="btn_mn"><a href="/Camara/funcionarios.php"><i class="sprite-mn_func"></i>
+                                    Funcionários</a></div>
+                            <div class="btn_mn"><a href="/Vereadores/comissoes.php"><i class="sprite-mn_veread"></i>
+                                    Comissões</a></div>
+                            <div class="btn_mn"><a href="/Camara/mesa.php"><i class="sprite-mn_veread"></i> Mesa
+                                    Diretora</a></div>
+                            <div class="btn_mn"><a href="/Camara/GaleriaPresident.php"><i class="sprite-mn_retrat"></i>
+                                    Galeria Presidentes</a></div>
+                        </div>
+                    </li>
+
+
+
+                    <li><span class="label">A Cidade</span>
+                        <div class="caixa_mn">
+
+                            <div class="btn_mn"><a href="/Cidade/AspectosGerais.php"><i class="sprite-mn_estatist"></i>
+                                    Dados Gerais</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Historico.php"><i class="sprite-mn_historia"></i>
+                                    História</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Executivo.php"><i class="sprite-mn_retrat"></i>
+                                    Prefeitos</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Simbolos.php"><i class="sprite-mn_estrela"></i>
+                                    Símbolos</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Fotos/" target="_blank"><i class="sprite-mn_fotos"></i>
+                                    Galeria de Fotos</a></div>
+
+                        </div>
+                    </li>
+
+
+
+
+
+
+
+                    <li><span class="label">Sessões</span><!-- Menu Usuáio -->
+                        <div class="caixa_mn">
+
+                            <div class="btn_mn"><a href="/Sessoes/TVCMA/"><i class="sprite-mn_tv"></i>Assistir reunião</a></div>
+                            <div class="btn_mn"><a href="/Sessoes/"><i class="sprite-mn_eventos"></i>Listar Todas</a>
+                            </div>
+
+                        </div>
+
+                    </li>
+
+                    <li><span class="label">Publicações</span><!-- Menu Usuáio -->
+                        <div id="mn_docs" class="caixa_mn">
+                            <div class="btn_mn"><a href="/Docs/materias/"><i class="sprite-mn_materias"></i> Matérias Legislativas</a></div>
+                            <div class="btn_mn"><a href="/Docs/normas/"><i class="sprite-script_text"></i> Consultar Leis / Normas</a></div>
+                            <div class="btn_mn"><a href="https://imprensaoficialmunicipal.com.br/aguai" target="_blank">🔗 Diário Oficial do Município</a></div>
+                            <div class="btn_mn" style="background-color: #966969;"><a href="https://aguai.cespro.com.br/" target="_blank" style="color: #fff; text-shadow: none;">🔗 Leis Compiladas - Cespro</a></div>
+                            <div class="btn_mn"><a href="https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=20070077?cdMunicipio=8614&cdTipoDiploma=25006" target="_blank">🔗 Regimento Interno </a></div>
+                            <div class="btn_mn"><a href="https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=9999" target="_blank">🔗  Lei Orgânica</a></div>
+
+                            
+
+                        </div>
+                    </li>
+
+                    <li><span class="label">Transparência</span>
+                        <div id="mnTransparencia" class="caixa_mn">
+                            
+                            <div class="btn_mn"><a href="/Transparencia/Compras/"> 🔨 Compras e Contratações</a></div>
+                            <div class="btn_mn"><a href="/Transparencia/ComprasPlanoAnual/"> 📆 Plano Anual Contratação</a></div>
+                            <div class="btn_mn"><a href="/Transparencia/Contratos/"> 📝 Contratos</a></div>
+                            <div class="btn_mn"><a href="/Transparencia/"> 🕵️ Transparência (ver tudo)</a></div>
+                            <div class="btn_mn" style="background-color: #728f9f;"><a style="color: #fff; text-shadow: none;"
+                                    href="https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA=="
+                                    target="_blank">🔗 Transparência - Betha</a></div>
+                        </div>
+                    </li>
+
+                    <li><span class="label">Contato</span>
+                        <div id="mn_faleconosco" class="caixa_mn">
+
+                            <h2>Você é Bem Vindo</h2>
+
+
+                            <div class="col_1">
+                                <div class="btn_mn"><a href="https://aguai.sp.leg.br/FaleConosco/" target="_blank"><img
+                                            src="/img/FaleConoscoP.png"
+                                            style="margin: 0px 6px 0 4px;   vertical-align: sub;" alt="">Fale
+                                        Conosco</a></div>
+                                <div class="btn_mn"><a href="https://aguai.sp.leg.br/FaleConosco/?p=esic"
+                                        target="_blank"><i class="sprite-info" style="margin: 4px 6px 0 2px;"></i> pedir
+                                        informação</a></div>
+                                <div class="btn_mn"><a href="/Transparencia/faq/"> perguntas frequentes</a></div>
+                            </div>
+
+
+                            <div class="col_1 nossTel">
+                                <span> nosso telefone é: <br>(19) 3653-7070</span>
+                                <br>
+                                <a href="https://aguai.sp.leg.br/FaleConosco/?p=tel" target="_blank">Ver <span
+                                        class="exibeEmMobile">todos os </span>departamentos!</a>
+
+                            </div>
+
+                            <h2>Sobre o Portal</h2>
+
+                            <p>Página com erro ou dificuldade para navegar?</p>
+
+                            <p> Fale com o desenvolvedor:<br>
+                                Tel: 0800-772-6311 (op. 5)<br>
+                                <a href="/FaleConosco/?s=201" target="_blank" style="font-size: 1em;">Enviar
+                                    mensagem</a><br>
+
+
+                            </p>
+                        </div>
+                    </li>
+
+
+                </ul>
+            </nav>
+            <!-- xx FIM MENU xx  -->
+        </header>
+	<main>
+		<p class="linha1"><a href="/">Página inicial</a> / Sessões</p>
+
+		<div id="filtros">
+			<h5><a href="/Sessoes/TVCMA/"><img src="/img/aovivo.jpg" alt="Transmissão ao vivo" title="Assista as sessões na integra e em tempo real." style="    float: right;"></a>
+
+				Acompanhe na integra as reuniões do legislativo.
+
+			</h5>
+
+			<form action="#" name="form" id="form">
+				<label for="tipo">Evento:</label>
+				<select name="tipo" id="tipo">
+					<option value="0" selected="selected">Todos</option>
+					<option value="3">Sessão Solene</option>
+					<option value="1">Sessão Ordinaria</option>
+					<option value="2">Sessão Extraord.</option>
+					<option value="4">Sessão Especial</option>
+					<option value="5">Audiência Pública </option>
+				</select>
+				<label for="ano">Ano:</label>
+				<select name="ano" id="ano">
+					<option selected="selected">2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option>				</select>
+				<label for="ord">Ordenar:</label>
+				<select name="ord" id="ord">
+					<option value="d" selected="selected">mais recente</option>
+					<option value="c">mais antigo</option>
+				</select>
+				<div class="btn3">Buscar <i class="sprite-mn_lupa"></i></div>
+			</form>
+		</div>
+
+		<div class="tab">
+			<div class="lin tit">
+				<div class="ev">Data - Evento</div>
+				<div class="obs">obs.</div>
+				<div class="c">Expediente</div>
+				<div class="c">Votação</div>
+				<div class="c">Pauta</div>
+				<div class="c">Assistir</div>
+				<div class="c">Presentes</div>
+				<div class="c">Ata</div>
+			</div>
+
+			<div id="frame">
+
+			</div>
+		</div>
+		<p style=" width: 98%; margin-left: 1%;font-style: italic;  color: #777;">* Pare o mouse sobre as imagens para visualizar mais informações. </p>	</main>
+
+
+
+
+
+
+	</p>
+
+
+	        <footer>
+            <hr>
+            <div class="t">
+                <div class="c1">
+                    <div> Av. Olinda Silveira Cruz Braga, nº 235 - </div>
+                    <div>
+                        <div>Parque Interlagos - Aguaí/SP - CEP:13863-230 </div> -
+                        <div> Telefone: 0800 772.63.11</div>
+                        </div>
+                </div>
+                <a href="/home/MapaDoSite.php" class="c2"><i class="sprite-mapaSite"></i> Mapa do Site</a>
+            </div>
+        </footer>
+    </div>
+</div>
+<!--fim div pai e backPai--></body>
+
+</html>

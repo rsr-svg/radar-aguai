@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Proposituras - Câmara Municipal de Aguaí</title>
+	<link rel="stylesheet" href="/_css/principal.css?vs=2" type="text/css">
+	<link rel="stylesheet" href="/img/doc/splitDocs.css" type="text/css" />
+
+	<style>
+		main {
+			min-height: 1800px;
+		}
+
+		.caixaFiltros .bt {
+			width: 19%
+		}
+
+		.caixaFiltros .bnum {
+			width: 7%
+		}
+
+		.caixaFiltros .ba {
+			width: 7%
+		}
+
+		.caixaFiltros .bau {
+			width: 18%
+		}
+
+		.caixaFiltros .bs,
+		.caixaFiltros .bo {
+			width: 10%
+		}
+
+		.caixaFiltros .bp {
+			width: 15%;
+			height: 50px;
+		}
+
+		.caixaFiltros .bb {
+			width: 10%
+		}
+
+		.caixaFiltros .caixaTxt {
+			margin: 2px 0 6px;
+			padding-left: 1px;
+			background-color: rgba(255, 255, 255, 0.9);
+		}
+
+		#frame {
+			float: left;
+			width: 100%;
+			margin: 10px 0;
+		}
+
+
+		.caixaFiltros {
+			background-color: #DDEEE7;
+			color: #333;
+		}
+
+		.grid .lin .colSituacao {
+			font-size: .88em;
+			font-family: sans-serif;
+		}
+
+		.grid .colSituacao {
+			width: 8%;
+			padding: 3px 0 0 2px;
+		}
+
+		.grid .autor {
+			float: left;
+			margin-top: 10px;
+			color: #777;
+		}
+
+
+
+		@media screen and (max-width: 854px) {
+
+			h3 {
+				padding-left: 0px;
+			}
+
+			.caixaFiltros .b {
+				margin-left: 0.8%
+			}
+
+			.caixaFiltros .bt {
+				width: 33%
+			}
+
+			.caixaFiltros .bnum {
+				width: 13%
+			}
+
+			.caixaFiltros .ba {
+				width: 15%
+			}
+
+			.caixaFiltros .bau {
+				width: 35%
+			}
+
+			.caixaFiltros .bs,
+			.caixaFiltros .bo {
+				width: 20%
+			}
+
+			.caixaFiltros .bp {
+				width: 40%;
+			}
+
+			.caixaFiltros .bb {
+				width: 17%
+			}
+
+			.grid .colEmenta {
+				width: 86%;
+			}
+
+			.grid .colSituacao {
+				width: 11.5%;
+			}
+		}
+
+		@media screen and (max-width: 540px) {
+			h3 {
+				margin-top: 46px;
+			}
+
+			.caixaFiltros {
+				margin-left: 3%;
+				width: 92%;
+			}
+
+			.caixaFiltros .bt,
+			.caixaFiltros .bau,
+			.caixaFiltros .bp,
+			.caixaFiltros .bb {
+				width: 98%
+			}
+
+			.caixaFiltros .bnum,
+			.caixaFiltros .ba,
+			.caixaFiltros .bs,
+			.caixaFiltros .bo {
+				width: 48%
+			}
+
+			.caixaFiltros #btnBuscar {
+				display: block;
+				margin: auto;
+				margin-bottom: 10px;
+				width: 50%;
+			}
+
+
+			.headerGradiente .colSituacao {
+				display: none;
+			}
+
+			.grid .colEmenta {
+				width: 98%;
+			}
+
+			.grid .autor {
+				float: none;
+			}
+
+			.grid .dow {
+				width: 170px;
+				position: absolute;
+				line-height: 26px;
+			}
+
+			.grid .lin .colSituacao {
+				float: right;
+				width: 90px;
+				margin: 20px 4px;
+			}
+
+			.grid .hide480 {
+				display: none;
+			}
+
+			.dow a,
+			.dow span {
+				float: left;
+				margin-left: 5px;
+			}
+
+			.dow span {
+				margin-right: 40px;
+			}
+
+			a.tooltips span {
+				left: -90px
+			}
+
+			a.tooltips span:after {
+				left: 95%
+			}
+		}
+	</style>
+
+	<script src="/_js/jquery-1.11.0.min.js"></script>
+	<script src="/_js/ScriptGeral.js"> </script>
+	<script>
+		//
+		$(document).ready(function() {
+
+			function BuscaDados(pag, numLinhas) {
+				$("#frame").html('<p class="alinhaCentro"><br /><br />&nbsp; <img src="/img/carregando.gif" alt="carregando" width="32" height="32" align="absmiddle" /> &nbsp; Buscando dados </p>');
+				$("#frame").load(encodeURI("index_frame.php?t=" + $("#t").val() + "&autor=" + $("#autor").val() + "&num=" + $("#num").val() + "&a=" + $("#a").val() + "&s=" + $("#s").val() + "&p=" + $("#p").val() + "&o=" + $("#o").val() + "&pag=" + pag + "&numLinhas=" + numLinhas) + '&z=' + Math.random(), function() {
+					//se não encontrar registros destaca os filtros selecionados
+					if ($("#numLinhas").text() == "") {
+						$("#t").addClass('marca');
+						if ($("#num").val() != "") $("#num").addClass('marca');
+						if ($("#a").val() != "0") $("#a").addClass('marca');
+						if ($("#autor").val() != "n") $("#autor").addClass('marca');
+						if ($("#s").val() != "n") $("#s").addClass('marca');
+						if ($("#p").val() != "") $("#p").addClass('marca');
+					}
+				});
+			}
+
+			$("#btnBuscar").click(function() {
+				$('html, body').animate({
+					scrollTop: $("main").offset().top
+				}, 500);
+				BuscaDados(1, "");
+			});
+
+			$('#frame').on('click', '.paginacao a', function(e) {
+				e.preventDefault();
+				if ($(document).scrollTop() > 200) $('html, body').animate({
+					scrollTop: $("#frame").offset().top
+				}, 1000);
+				BuscaDados($(this).attr('href'), $("#numLinhas").text());
+			});
+
+			$('#num').keypress(function(e) {
+				if (e.which == 13) BuscaDados(1, "");
+			});
+			$('#p').keypress(function(e) {
+				if (e.which == 13) BuscaDados(1, "");
+			});
+
+			$('.caixaFiltros').on('change', '.marca', function() {
+				$(".marca").removeClass('marca');
+			});
+
+			/**************************************************************************/
+
+			$('#frame').on('click', '.det', function(e) { // mais info
+				e.preventDefault();
+				openMateria($(this).attr('href'));
+			});
+
+			$('#frame').on('click', '.des', function(e) { // mais info
+				e.preventDefault();
+				id = $(this).attr('href');
+				popup('../arq/doc_curtir.php?doc=' + id + '&retornarPara=doc_curtir_msg.php%3Fid%3D', '560', '500', "v" + id);
+
+							});
+
+			$('#frame').on('click', '.destacPor', function(e) { // mais info
+				e.preventDefault();
+				id = $(this).attr('href');
+				popup('../arq/doc_apoiadores.php?doc=' + id, '500', '350', "U" + id);
+
+
+			});
+
+			$('#frame').on('click', '.desNo', function(e) { // mais info
+				e.preventDefault();
+			});
+
+			$('div#SobreInfo').click(function(e) {
+				e.preventDefault();
+				popup('../Sobre_Info.htm', '700', '130');
+			});
+
+			
+
+		});
+		//		-->
+	</script>
+</head>
+
+<body id="pai">
+	<div id="mask"></div>
+<div id="dialog" class="dialog">
+    <a class="dialogClose">✖</a>
+    <div class="dialogMain"></div>
+</div>
+
+<!-- Acessibilidade -->
+<div id="dialogAcessibilidade" class="dialog">
+    <a class="dialogClose">✖</a>
+    <div class="dialogMain"></div>
+</div>
+<div id="acessibilidadeSup">
+     Acessibilidade: 
+    <button title="Aumentar Fonte" class="acessibilidade">A+</button>
+    <button onclick="toggleContraste()" title="Alto Contraste" style="font-size: 17px;">◐</button>
+    <button title="Libras" class="acessibilidade">✌🏻</button>
+    <button onclick="lerPagina()" title="Ouvir Página">🔊</button>
+</div>
+<a href="#" id="acessibilidade" class="acessibilidade">
+    <span>ACESSIBILIDADE</span>
+    <img src="/img/transparencia/acessibilidadeB4.png" alt="">
+</a>
+
+<!-- Página Pai -->
+<div id="backPai">
+    <div id="divPai">
+        <header>
+
+            <div class="cabec">
+                <a href="/"><i id="brasao"></i></a>
+                <!--<a href="/"><img src="/img/txt_camaradeaguai.png" alt=""/></a> -->
+                <span id="txt_camaraAguai">Câmara Municipal de Aguaí</span>
+                <span id="txt_estSP">Estado de São Paulo</span>
+            </div>
+            <!-- xxx MENU xxx  -->
+            <div class="exibeEmMobile btnMenu">
+                <div></div>
+            </div>
+            <nav>
+
+                <ul class="mn">
+                    <li>
+                        <span class="label icon-search"></span>
+                        <div id="mn_busca" class="caixa_mn" style="padding-top: 15px;">
+                            <div class="btn_mn"><a href="/"><i class="sprite-home"></i> Página Inicial</a></div>
+                            <div class="btn_mn"><a href="/home/MapaDoSite.php"><i class="sprite-mapaSite"></i> Mapa do
+                                    Site</a></div>
+                            <h2 id="bscSite">Buscar no site</h2>
+                            <form action="/home/buscar.php" method="get" id="frmBuscaNoSite">
+                                <input type="text"  name="q" id="txtBuscaNoSite" value=""  maxlength="50" class="caixaTxt" list="termos">
+                                
+                                
+                                <datalist id="termos">
+                                    <option value="Fele Conosco, Atendimento">/FaleConosco/</option>
+                                    <option value="Contatos, e-mail, email">/FaleConosco/?p=msg</option>
+                                    <option value="Acesso a Informação, e-Sic">/FaleConosco/?p=esic</option>
+                                    <option value="Leis, portarias, decretos, resolução, normas">/Docs/normas/</option>
+                                    <option value="Matérias Legislativas, projetos, indicação, moção, requerimento, proposituras">/Docs/materias/</option>
+                                    <option value="TV Câmara - Transmissão ao vivo das sessões - vídeo, pauta, ata">/Sessoes/TVCMA/</option>
+                                    <option value="Sessão Plenária Legislativa - vídeo, pauta, ata">/Sessoes/TVCMA/</option>
+                                    <option value="Vereadores, dados e ações, votos, propostas, partido">/Vereadores/</option>
+                                    <option value="Funcionários, funções, atribuições">/Camara/funcionarios.php</option>
+                                    <option value="Portal Transparência, LGPD - proteção de dados, carta de serviços">/Transparencia/</option>
+                                    
+                                    <option value="Estrutura Administrativa, organograma">/Camara/camara.php</option>
+                                    <option value="telefones">/FaleConosco/?p=tel</option>
+                                    <option value="Comissões">/Vereadores/comissoes.php</option>
+                                    <option value="Mesa Disretora, Administração">/Camara/mesa.php</option>
+                                    <option value="Galeria de Presidentes">/Camara/GaleriaPresident.php</option>
+                                    <option value="Aguaí">/Cidade/AspectosGerais.php</option>
+                                    <option value="Aguaí, história">/Cidade/Historico.php</option>
+                                    <option value="Prefeito">/Cidade/Executivo.php</option>
+                                    <option value="Símbolo, brasão, bandeira">/Cidade/Simbolos.php</option>
+
+                                    <option value="Transparência — Compras, Contratações e Concursos Públicos">/Transparencia/Compras/</option>
+                                    <option value="Transparência — Plano Anual de Contratações">/Transparencia/ComprasPlanoAnual/</option>
+                                    <option value="Contratos - Transparência">/Transparencia/Contratos/</option>
+                                    <option value="Julgamento - Contas da Prefeitura">/Transparencia/julgamentoExecutivo/</option>
+                                    <option value="Julgamento - Contas da Câmara">/Transparencia/julgamentoLegislativo/</option>
+                                    <option value="Relatórios de Atividades e Prestação de Contas">/Transparencia/rel_atividades_prestacao_contas/</option>
+                                    <option value="Símbolo, brasão, bandeira">/Cidade/Simbolos.php</option>
+
+
+                                    <option value="Carta de serviços ao usuário">https://aguai.sp.leg.br/Transparencia/carta_servicos_aguai.html</option>
+
+                                    <option value="Diário Oficial, publicações, imprensa">https://imprensaoficialmunicipal.com.br/aguai</option>
+
+                                    <option value="Leis Compiladas">https://aguai.cespro.com.br/</option>
+                                    <option value="Regimento Interno">https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=2007007?cdMunicipio=8614&cdTipoDiploma=25006</option>
+                                    <option value="Lei Orgânica">https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=99992?cdMunicipio=8614&cdTipoDiploma=25005</option>
+
+                                    
+                                    <option value="Relatório de Gestão Fiscal - RGF">https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA==/consulta/320031</option>
+                                    <option value="Dados abertos">https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA==/dados-abertos</option>
+                                    
+                                    <option value="Remuneração dos Servidores - funcionários, salários">https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA==/consulta/320033</option>
+
+
+                                </datalist>
+                                
+                                
+                                <input type="button" name="bq" value="Buscar" class="btn" style=" float:none" id="btnBuscaNoSite">
+                            </form>
+
+                        </div>
+                    </li>
+
+                    <li><span class="label">A Câmara</span>
+                        <div id="mn_cam" class="caixa_mn">
+
+                            <div class="btn_mn"><a href="/Camara/camara.php"><i class="sprite-home"></i> Quem Somos</a>
+                            </div>
+                            <div class="btn_mn"><a href="/Vereadores/"><i class=" sprite-mn_ver"></i> Vereadores</a>
+                            </div>
+                            <div class="btn_mn"><a href="/Camara/funcionarios.php"><i class="sprite-mn_func"></i>
+                                    Funcionários</a></div>
+                            <div class="btn_mn"><a href="/Vereadores/comissoes.php"><i class="sprite-mn_veread"></i>
+                                    Comissões</a></div>
+                            <div class="btn_mn"><a href="/Camara/mesa.php"><i class="sprite-mn_veread"></i> Mesa
+                                    Diretora</a></div>
+                            <div class="btn_mn"><a href="/Camara/GaleriaPresident.php"><i class="sprite-mn_retrat"></i>
+                                    Galeria Presidentes</a></div>
+                        </div>
+                    </li>
+
+
+
+                    <li><span class="label">A Cidade</span>
+                        <div class="caixa_mn">
+
+                            <div class="btn_mn"><a href="/Cidade/AspectosGerais.php"><i class="sprite-mn_estatist"></i>
+                                    Dados Gerais</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Historico.php"><i class="sprite-mn_historia"></i>
+                                    História</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Executivo.php"><i class="sprite-mn_retrat"></i>
+                                    Prefeitos</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Simbolos.php"><i class="sprite-mn_estrela"></i>
+                                    Símbolos</a></div>
+                            <div class="btn_mn"><a href="/Cidade/Fotos/" target="_blank"><i class="sprite-mn_fotos"></i>
+                                    Galeria de Fotos</a></div>
+
+                        </div>
+                    </li>
+
+
+
+
+
+
+
+                    <li><span class="label">Sessões</span><!-- Menu Usuáio -->
+                        <div class="caixa_mn">
+
+                            <div class="btn_mn"><a href="/Sessoes/TVCMA/"><i class="sprite-mn_tv"></i>Assistir reunião</a></div>
+                            <div class="btn_mn"><a href="/Sessoes/"><i class="sprite-mn_eventos"></i>Listar Todas</a>
+                            </div>
+
+                        </div>
+
+                    </li>
+
+                    <li><span class="label">Publicações</span><!-- Menu Usuáio -->
+                        <div id="mn_docs" class="caixa_mn">
+                            <div class="btn_mn"><a href="/Docs/materias/"><i class="sprite-mn_materias"></i> Matérias Legislativas</a></div>
+                            <div class="btn_mn"><a href="/Docs/normas/"><i class="sprite-script_text"></i> Consultar Leis / Normas</a></div>
+                            <div class="btn_mn"><a href="https://imprensaoficialmunicipal.com.br/aguai" target="_blank">🔗 Diário Oficial do Município</a></div>
+                            <div class="btn_mn" style="background-color: #966969;"><a href="https://aguai.cespro.com.br/" target="_blank" style="color: #fff; text-shadow: none;">🔗 Leis Compiladas - Cespro</a></div>
+                            <div class="btn_mn"><a href="https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=20070077?cdMunicipio=8614&cdTipoDiploma=25006" target="_blank">🔗 Regimento Interno </a></div>
+                            <div class="btn_mn"><a href="https://aguai.cespro.com.br/visualizarDiploma.php?cdMunicipio=8614&cdDiploma=9999" target="_blank">🔗  Lei Orgânica</a></div>
+
+                            
+
+                        </div>
+                    </li>
+
+                    <li><span class="label">Transparência</span>
+                        <div id="mnTransparencia" class="caixa_mn">
+                            
+                            <div class="btn_mn"><a href="/Transparencia/Compras/"> 🔨 Compras e Contratações</a></div>
+                            <div class="btn_mn"><a href="/Transparencia/ComprasPlanoAnual/"> 📆 Plano Anual Contratação</a></div>
+                            <div class="btn_mn"><a href="/Transparencia/Contratos/"> 📝 Contratos</a></div>
+                            <div class="btn_mn"><a href="/Transparencia/"> 🕵️ Transparência (ver tudo)</a></div>
+                            <div class="btn_mn" style="background-color: #728f9f;"><a style="color: #fff; text-shadow: none;"
+                                    href="https://transparencia.betha.cloud/#/9bxLKoVED9Lnkp2n_SrGJA=="
+                                    target="_blank">🔗 Transparência - Betha</a></div>
+                        </div>
+                    </li>
+
+                    <li><span class="label">Contato</span>
+                        <div id="mn_faleconosco" class="caixa_mn">
+
+                            <h2>Você é Bem Vindo</h2>
+
+
+                            <div class="col_1">
+                                <div class="btn_mn"><a href="https://aguai.sp.leg.br/FaleConosco/" target="_blank"><img
+                                            src="/img/FaleConoscoP.png"
+                                            style="margin: 0px 6px 0 4px;   vertical-align: sub;" alt="">Fale
+                                        Conosco</a></div>
+                                <div class="btn_mn"><a href="https://aguai.sp.leg.br/FaleConosco/?p=esic"
+                                        target="_blank"><i class="sprite-info" style="margin: 4px 6px 0 2px;"></i> pedir
+                                        informação</a></div>
+                                <div class="btn_mn"><a href="/Transparencia/faq/"> perguntas frequentes</a></div>
+                            </div>
+
+
+                            <div class="col_1 nossTel">
+                                <span> nosso telefone é: <br>(19) 3653-7070</span>
+                                <br>
+                                <a href="https://aguai.sp.leg.br/FaleConosco/?p=tel" target="_blank">Ver <span
+                                        class="exibeEmMobile">todos os </span>departamentos!</a>
+
+                            </div>
+
+                            <h2>Sobre o Portal</h2>
+
+                            <p>Página com erro ou dificuldade para navegar?</p>
+
+                            <p> Fale com o desenvolvedor:<br>
+                                Tel: 0800-772-6311 (op. 5)<br>
+                                <a href="/FaleConosco/?s=201" target="_blank" style="font-size: 1em;">Enviar
+                                    mensagem</a><br>
+
+
+                            </p>
+                        </div>
+                    </li>
+
+
+                </ul>
+            </nav>
+            <!-- xx FIM MENU xx  -->
+        </header>
+			<main>
+			<div class="link" id="SobreInfo"><a href="#"> <i class="sprite-infoI"></i> sobre as informações</a></div>
+			<p class="linha1"><a href="/">Página inicial</a> / Consultar</p>
+				
+				<h3>Consulta a Matérias Legislativas</h3>
+
+				<div class="caixaFiltros">
+					<div class="bt">&nbsp;Matéria:<br>
+						<select name="t" id="t" class="caixaTxt">
+							<option value="0">PROJETO DE LEI</option>
+<option value="58">PROP. EMENDA A L.O.M.</option>
+<option value="54">PROJETO DE LEI COMPLEMENTAR</option>
+<option value="53">PROJETO DE LEI ORDINÁRIA</option>
+<option value="64">PROJETO SUBSTITUTIVO</option>
+<option value="56">PROJETO DE RESOLUÇÃO</option>
+<option value="55">PROJETO DE DECRETO LEGISLATIVO</option>
+<option value="59">EMENDA</option>
+<option value="61">SUBEMENDA</option>
+<option value="57">REQUERIMENTO</option>
+<option value="51">INDICAÇÃO</option>
+<option value="52">MOÇÃO</option>
+<option value="60">VETO</option>
+						</select>
+					</div>
+					<div class="bnum">&nbsp;Número:<br> <input name="num" type="number" max="9999999" class="caixaTxt" id="num" size="5" maxlength="6" placeholder="todos" /></div>
+					<div class="ba">&nbsp;Ano:<br>
+						<select name="a" id="a" class="caixaTxt">
+							<option value="0">Todos</option>
+							<option selected="selected">2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option>						</select>
+					</div>
+					<div class="bau">&nbsp;Autor:<br>
+						<select name="autor" id="autor" class="caixaTxt">
+							<option value="n" selected="selected">todos</option>
+							
+									<option value="43">Adalberto Fassina</option>
+									<option value="44">Aguinaldo Mariano dos Santos</option>
+									<option value="129">Aline de Souza Lima</option>
+									<option value="108">Amauri Dutra dos Santos</option>
+									<option value="28">Anesio Rodrigues Pancieri</option>
+									<option value="2">Angelo Selber</option>
+									<option value="30">Antonio de Jesus Lima</option>
+									<option value="27">Antonio Luciano Garzao</option>
+									<option value="138">Armando Geraldo Gaspar</option>
+									<option value="121">Benedito Donizetti Martins da Silva</option>
+									<option value="112">Benedito Faria Ferreira</option>
+									<option value="17">Câmara Municipal</option>
+									<option value="123">Carlos José dos Santos</option>
+									<option value="120">Celso Augusto Castello de Moraes</option>
+									<option value="113">Claudinei FelíCio de Assis</option>
+									<option value="126">Clayton Paulo Ribeiro</option>
+									<option value="136">Diego Buson Souza Oliveira</option>
+									<option value="122">Edilson Ricardo Ferreira Gnann</option>
+									<option value="124">Edmundo Marti Gonzalez Junior</option>
+									<option value="139">Edson Gaspar Carvalho</option>
+									<option value="133">Edvaldo Cesar Cardoso</option>
+									<option value="31">Elizandra Melo Pancieri</option>
+									<option value="114">Emerson Marques Valim</option>
+									<option value="141">Enoque Rodrigues da Costa</option>
+									<option value="1">Executivo</option>
+									<option value="131">Fernando Henrique Maschio Junqueira</option>
+									<option value="29">Flavio Jose Legaspe Mamede</option>
+									<option value="45">Gutemberg Adrian de Oliveira</option>
+									<option value="137">Henrique de Camargo Settanni</option>
+									<option value="127">Henrique Nascimento Pozer</option>
+									<option value="125">Higor Port</option>
+									<option value="104">Ines Motta Moro e Vaz de Lima</option>
+									<option value="23">Izaias Pedro da Silva</option>
+									<option value="33">Joao Batista da Silva</option>
+									<option value="3">Joao Batista de Oliveira</option>
+									<option value="32">Joao Batista Pires da Rosa</option>
+									<option value="4">Jose Alexandre P. de Araujo</option>
+									<option value="105">José Anízio Gaspar Oliveira</option>
+									<option value="5">José Lázaro Pereira de Oliveira</option>
+									<option value="34">Jose Roberto Amancio da Silva</option>
+									<option value="6">Jose Roberto Martins Silva</option>
+									<option value="7">Jose Roberto Simon Castello</option>
+									<option value="119">Juan Landiva Espogino</option>
+									<option value="130">Leandro Crepaldi de Lira</option>
+									<option value="128">Leandro Justino Martins</option>
+									<option value="115">Lourival Inacio da Silva</option>
+									<option value="35">Luiz Antônio Milanez</option>
+									<option value="46">Luiz Carlos Landiva</option>
+									<option value="8">Luiz Carlos Marreiro</option>
+									<option value="36">Luiz Celso Mafra de Souza</option>
+									<option value="37">Luiz Donizetti Leme</option>
+									<option value="118">Luiz Gonzaga dos Santos</option>
+									<option value="9">Marcos Rodrigues da Silva</option>
+									<option value="24">Mesa Diretora</option>
+									<option value="10">Milton de Sousa Pinto</option>
+									<option value="11">Nivaldo Darcadia Vallim</option>
+									<option value="116">Odair Costa da Silva</option>
+									<option value="12">Orestes Marques</option>
+									<option value="38">Paulo Cesar Almeida Grillo</option>
+									<option value="39">Paulo Cesar Gandolfe Ienon</option>
+									<option value="140">Pedro Aldy Uchoa Biazzo</option>
+									<option value="13">Pedro Biazzo Filho</option>
+									<option value="135">Rafael Garcia Campos</option>
+									<option value="109">Renzo Feitosa Ruiz</option>
+									<option value="40">Ronaldo Molles</option>
+									<option value="14">Sadrack Sorence Borges</option>
+									<option value="111">Sérgio Luís de Alcântara Martucci</option>
+									<option value="110">Thiago Roberto Maia de Souza</option>
+									<option value="117">Valdir Roberlei Garcia Pozzer</option>
+									<option value="134">Valter Juscelino de Barros</option>
+									<option value="132">Wagner Luís Barbosa Gockos</option>
+									<option value="15">Wilson Correia Silva</option>						</select>
+					</div>
+					<div class="bs">
+						&nbsp;Situação:<br>
+						<select name="s" id="s" class="caixaTxt">
+							<option value="n" selected="selected">todos</option>
+<option value="*">Tramitando</option>
+<option value="74">Rejeitado</option>
+<option value="*80">Aprovado</option>
+<option value="95">Tranf. Norma</option>
+<option value="92">Respondido</option>
+<option value="83">Encaminhado</option>
+<option value="58">Retirado</option>
+<option value="67">Prejudicado</option>
+<option value="60">Arquivado</option>
+<option value="90">Vetado</option>
+
+<!--
+	//Tramitando *
+	<option value="55">Pronto P/ Expediente</option>
+	<option value="63">No Expediente</option>
+	<option value="65">Aguardando Parecer</option>
+	<option value="77">Aprovado em 1º Turno</option>
+	<option value="70">Aguardando Votação</option>
+	<option value="72">Na Ordem do Dia</option>
+	<option value="85">Aguardando Resposta</option>
+	<option value="88">Aguardando Promulgar</option>
+	
+	//Aprovado *80
+	<option value="80">Aprovado</option>
+	<option value="92">Respondido</option>
+	<option value="95">Tranf. Norma</option>
+	<option value="83">Encaminhado</option>
+	-->							
+						</select>
+					</div>
+					<div class="bo">&nbsp;Ordenar:<br>
+						<select name="o" id="o" class="caixaTxt">
+							<option value="d" selected="selected">+ recente</option>
+							<option value="c">+ antigo</option>
+							<option value="r">relevância</option>
+							<option value="w">downloads</option>
+						</select>
+					</div>
+					<div class="bp">&nbsp;Pesquisa:<br> <input name="p" type="text" class="caixaTxt" id="p" size="25" maxlength="25" /></div>
+
+					<div class="bb"> <br>
+						<div id="btnBuscar" class="btn3">Buscar <i class="sprite-mn_lupa"></i></div>
+					</div>
+				</div>
+
+
+				<div id="frame">
+					<p class="resultBuscaImg">
+						<img src="/img/doc/tela_1.png" alt="" />
+						<img src="/img/doc/tela_2.png" alt="" />
+					</p>
+				</div>
+
+
+			</main>
+
+	        <footer>
+            <hr>
+            <div class="t">
+                <div class="c1">
+                    <div> Av. Olinda Silveira Cruz Braga, nº 235 - </div>
+                    <div>
+                        <div>Parque Interlagos - Aguaí/SP - CEP:13863-230 </div> -
+                        <div> Telefone: 0800 772.63.11</div>
+                        </div>
+                </div>
+                <a href="/home/MapaDoSite.php" class="c2"><i class="sprite-mapaSite"></i> Mapa do Site</a>
+            </div>
+        </footer>
+    </div>
+</div>
+<!--fim div pai e backPai-->
+</body>
+
+</html>
