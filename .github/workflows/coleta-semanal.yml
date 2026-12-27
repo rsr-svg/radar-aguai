@@ -62,17 +62,51 @@ jobs:
           print("coleta ok:", len(d["materias"]), "materias,", len(d["sessoes"]), "sessoes")
           PY
 
-      - name: Comitar dado novo
+      - name: Resumo da coleta
+        # Fica no topo da pagina do run, para dar para ver num relance se as
+        # materias vieram mesmo ou se o site ficou com as da semana passada.
+        if: always()
         run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("dados.json"))
+          a = d["agregados"]
+          print("## Coleta\n")
+          print(f"- **{len(d['materias'])}** materias")
+          print(f"- **{len(d['sessoes'])}** sessoes, {len(d['vereadores'])} vereadores")
+          print(f"- **{a['votacoes']}** votacoes "
+                f"({a.get('votacoes_com_placar', 0)} com placar lido)")
+          com_partido = sum(1 for v in d["vereadores"] if v.get("partido"))
+          com_foto = sum(1 for v in d["vereadores"] if v.get("foto"))
+          print(f"- fichas: {com_partido} com partido, {com_foto} com foto")
+          print(f"- endereco extraido em {a['taxa_extracao']}% dos pedidos")
+          PY
+
+      - name: Comitar dado novo
+        # O commit e so para guardar historico e dar memoria ao --incremental.
+        # Quem publica o site e o upload-pages-artifact abaixo, que nao depende
+        # disto. Por isso este passo avisa mas nunca derruba o job: ja aconteceu
+        # de uma falha aqui impedir a publicacao de uma coleta boa.
+        continue-on-error: true
+        run: |
+          set -x
           git config user.name  "radar-aguai-bot"
           git config user.email "actions@github.com"
-          git add dados_brutos.json dados.json site/ bruto/ || true
+          git add dados_brutos.json dados.json site 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "nada mudou nesta semana"
-          else
-            git commit -m "coleta de $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
+          git commit -m "coleta de $(date -u +%Y-%m-%d)"
+          # alguem pode ter enviado arquivo pelo site do GitHub enquanto o robo
+          # rodava; sem isto o push volta como non-fast-forward
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME" || true
+          git push origin "HEAD:$GITHUB_REF_NAME" || {
+            echo "::warning::Nao consegui gravar o commit. O site foi publicado assim mesmo."
+            echo "::warning::Se repetir: Settings > Actions > General > Workflow permissions"
+            echo "::warning::> marque 'Read and write permissions' e salve."
+            exit 0
+          }
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -87,4 +121,3 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
-
